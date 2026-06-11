@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: okular\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2022-04-09 00:43+0000\n"
-"PO-Revision-Date: 2022-12-28 05:11+0100\n"
+"POT-Creation-Date: 2024-08-16 00:38+0000\n"
+"PO-Revision-Date: 2024-08-16 05:12+0200\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.2.2\n"
+"X-Generator: Poedit 3.3.2\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -40,6 +40,14 @@ msgid ""
 "em> program.</p><p>Hint to the perplexed system administrator: Okular uses "
 "the PATH environment variable when looking for programs.</p></qt>"
 msgstr ""
+"<qt><p>Okular-მა თქვენს კომპიუტერზე პროგრამა <em>dvipdfm</em> ვერ იპოვა. ეს "
+"პროგრამა აუცილებელია გატანის ფუნქციის სამუშაოდ. მაგრამ თქვენ შეგიძლიათ, DVI "
+"ფაილები, PDF-ში, Okular-ის ბეჭდვის ფუნქციით გადაიტანოთ, რომელიც ხშირად ქმნის "
+"დოკუმენტებს, რომლებიც ნორმალურად იბეჭდება, მაგრამ უფრო დაბალი ხარისხისაა, თუ "
+"მათ Acrobat Reader-ში გახსნით. უკეთესი იქნებოდა, თუ განაახლებდით TeX-ის "
+"დისტრიბუტივის ვერსიას რომელიც </em>dvipdfm</em> პროგრამას შეიცავს.</p><p> "
+"შენიშვნა დაბნეული სისტემური ადმინისტრატორებისთვის: Okular პროგრამების "
+"მოსაძებნად გარემოს ცვლად PATH-ს იყენებს. </p></qt>"
 
 #: dviexport.cpp:142
 #, kde-format
@@ -49,6 +57,10 @@ msgid ""
 "dialog</strong> which you will find in the File-Menu for a precise error "
 "report.</qt>"
 msgstr ""
+"<qt>გარე პროგრამა 'dvipdfm', რომელიც გამოყენებული იყო ფაილის გატანისთვის, "
+"ავარიულად დასრულდა. შეცდომის მეტი დეტალების გასაგებად, შეგიძლიათ, შეხედოთ "
+"<strong>დოკუმენტის ინფორმაციის დიალოგს</strong> რომელიც, შეგიძლიათ, ფაილის "
+"მენიუში იხილოთ.</qt>"
 
 #: dviexport.cpp:168
 #, kde-format
@@ -59,6 +71,11 @@ msgid ""
 "functionality that you require is therefore unavailable in this version of "
 "Okular.</qt>"
 msgstr ""
+"<qt>ეს DVI ფაილი მიმართავს გარე გრაფიკულ ფაილებს, რომლებიც PostScript "
+"ფორმატში არაა და ამიტომ ვერ დამუშავდება <em>dvips</em> პროგრამის მიერ, "
+"რომელსაც Okular იყენებს დასაბეჭდად და PostScript-ში გასატანად. ამიტომ "
+"ფუნქციონალი, რომელსაც ის მოითხოვს, ხელმიუწვდომელია Okular-ის ამ ვერსიაში.</"
+"qt>"
 
 #: dviexport.cpp:176
 #, kde-format
@@ -68,6 +85,10 @@ msgid ""
 "perplexed system administrator: Okular uses the PATH environment variable "
 "when looking for programs.</p></qt>"
 msgstr ""
+"<qt><p>Okular-მა თქვენს კომპიუტერზე პროგრამა <em>dvips</em> ვერ იპოვა. ეს "
+"პროგრამა აუცილებელია გატანის ფუნქციის სამუშაოდ. <p> შენიშვნა დაბნეული "
+"სისტემური ადმინისტრატორებისთვის: Okular პროგრამების მოსაძებნად გარემოს ცვლად "
+"PATH-ს იყენებს. </p></qt>"
 
 #: dviexport.cpp:270
 #, kde-format
@@ -77,6 +98,10 @@ msgid ""
 "dialog</strong> which you will find in the File-Menu for a precise error "
 "report.</qt>"
 msgstr ""
+"<qt>გარე პროგრამა 'dvips', რომელიც გამოყენებული იყო ფაილის გატანისთვის, "
+"ავარიულად დასრულდა. შეცდომის მეტი დეტალების გასაგებად, შეგიძლიათ, შეხედოთ "
+"<strong>დოკუმენტის ინფორმაციის დიალოგს</strong> რომელიც, შეგიძლიათ, ფაილის "
+"მენიუში იხილოთ.</qt>"
 
 #: dviFile.cpp:91
 #, kde-format
@@ -90,27 +115,31 @@ msgid ""
 "Hint: If you use the typesetting system Omega, you have to use a special "
 "program, such as oxdvi."
 msgstr ""
+"DVI ფაილი ამ პროგრამისთვის არასწორ ვერსიას შეიცავს. მინიშნება. თუ იყენებთ "
+"Omega-ს, oxdvi-ის მსგავსი სპეციალური პროგრამა დაგჭირდებათ."
 
 #: dviFile.cpp:134
 #, kde-format
 msgid ""
 "The DVI file is badly corrupted. Okular was not able to find the postamble."
 msgstr ""
+"DVI ფაილი სასიკვდილოდაა დაჭრილი და სულს ღაფავს. Okular-მა მისი პოსტამბულაც "
+"კი ვერ იპოვა."
 
 #: dviFile.cpp:148
 #, kde-format
 msgid "The postamble does not begin with the POST command."
-msgstr ""
+msgstr "პოსტამბულა POST ბრძანებით არ იწყება."
 
 #: dviFile.cpp:202
 #, kde-format
 msgid "The postamble contained a command other than FNTDEF."
-msgstr ""
+msgstr "პოსტამბულა FNTDEF-ის გარდა სხვა ბრძანებასაც შეცავდა."
 
 #: dviFile.cpp:240
 #, kde-format
 msgid "The page %1 does not start with the BOP command."
-msgstr ""
+msgstr "გვერდი %1 BOP ბრძანებით არ იწყება."
 
 #: dviFile.cpp:351
 #, kde-format
@@ -127,6 +156,16 @@ msgid ""
 "strong> from the command line to check if it really works.</p><p><em>PATH:</"
 "em> %2</p></qt>"
 msgstr ""
+"<qt><p>გარე პროგრამა <strong>pdf2ps</strong> ვერ გავუშვი. შედეგად, PDF-ფაილი "
+"%1 PostScript-ში ვერ გადავიყვანე. თქვენი დოკუმენტის ზოგიერთი გრაფიკული "
+"ელემენტი ნაჩვენები არ იქნება.</p><p><b>შესაძლო მიზეზი:</b> პროგრამა "
+"<strong>pdf2ps</strong> შეიძლება, დაყენებული არ გაქვთ, ან მიმდინარე ძებნის "
+"ბილიკში არაა.</p><p><b>რა შეგძლიათ, გააკეთოთ:</b> პროგრამა <strong>pdf2ps</"
+"strong> დისტრიბუტივებში, ჩვეულებრივ, ghostscript PostScript სისტემის "
+"ნაწილია. თუ ghostscript დაყენებული არ გაქვთ, დააყენეთ ის. თუ დარწმუნებული "
+"ბრძანდებით, რომ ghostscript დაყენებული გავთ, სცადეთ, <strong>pdf2ps</strong> "
+"ბრძანების სტრიქონიდან გაუშვათ, რომ შეამოწმოთ, მუშაობს თუ არა ის.</"
+"p><p><em>ბილიკი:</em> %2</p></qt>"
 
 #: dviFile.cpp:410
 #, kde-format
@@ -137,6 +176,11 @@ msgid ""
 "This is the output of the <strong>pdf2ps</strong> program that Okular used:</"
 "p><p><strong>%2</strong></p></qt>"
 msgstr ""
+"<qt><p>PDF ფაილი %1 PostScript-ში ვერ გადავიყვანე. ამიტომ, თქვენი დოკუმენტის "
+"ზოგიერთი გრაფიკული ელემენტი ნაჩვენები არ იქნება.</p><p><b>შესაძლო მიზეზი: </"
+"b> ფაილი %1 შეიძლება, დაზიანებულია ან შეიძლება საერთოდ არაა PDF ფაილი. ეს "
+"ტექსტი გამოიტანა <strong>pdf2ps</strong> პროგრამამ, რომელსაც Okular იყენებს:"
+"</p><p><strong>%2</strong></p></qt>"
 
 #: dviRenderer.cpp:203 dviRenderer.cpp:435
 #, kde-format
@@ -146,12 +190,12 @@ msgstr "ფაილი დაზიანებულია: %1"
 #: dviRenderer.cpp:326
 #, kde-format
 msgid "Not all PostScript files could be embedded into your document. %1"
-msgstr ""
+msgstr "თქვენ დოკუმენტში ყველა PostScript-ის ფაილის ჩასმა შეუძლებელია. %1"
 
 #: dviRenderer.cpp:329
 #, kde-format
 msgid "All external PostScript files were embedded into your document."
-msgstr ""
+msgstr "ყველა გარე PostScript-ის ფაილი ახლა თქვენს დოკუმენტშია ჩაშენებული."
 
 #: dviRenderer.cpp:419
 #, kde-format
@@ -165,6 +209,9 @@ msgid ""
 "to line %1 in the TeX-file %2. It seems, however, that the DVI file does not "
 "contain the necessary source file information. "
 msgstr ""
+"თქვენ ჰკითხეთ Okular-ს, იპოვოს ადგილი DVI ფაილში, რომელიც შეესაბამება ხაზს "
+"%1 Tex ფაილში %2. როგორც ჩანს, DVI ფაილი შესაბამის კოდის ფაილის ინფორმაციას "
+"არ შეიცავს. "
 
 #: dviRenderer.cpp:604
 #, kde-format
@@ -172,31 +219,33 @@ msgid ""
 "Okular was not able to locate the place in the DVI file which corresponds to "
 "line %1 in the TeX-file %2."
 msgstr ""
+"Okular-მა ვერ იპოვა ადგილი DVI ფაილში, რომელიც შეესაბამება ხაზს %1 TeX-"
+"ფაილში %2."
 
 #: dviRenderer_draw.cpp:243
 #, kde-format
 msgid "The DVI code set a character of an unknown font."
 msgstr "DVI კოდის ფონტი უცნობ კოდირებას მიუთითებს."
 
-#: dviRenderer_draw.cpp:270 dviRenderer_prescan.cpp:668
+#: dviRenderer_draw.cpp:270 dviRenderer_prescan.cpp:667
 #, kde-format
 msgid "The DVI code referred to font #%1, which was not previously defined."
-msgstr ""
+msgstr "DVI კოდი მიმართავს ფონტს #%1, რომელიც აღწერილი არ ყოფილა."
 
 #: dviRenderer_draw.cpp:353
 #, kde-format
 msgid "The stack was not empty when the EOP command was encountered."
-msgstr ""
+msgstr "EOP ბრძანების შესრულებისას სტეკი ცარიელი არ იყო."
 
 #: dviRenderer_draw.cpp:365
 #, kde-format
 msgid "The stack was empty when a POP command was encountered."
-msgstr ""
+msgstr "POP ბრძანების შესრულებისას სტეკი ცარიელი იყო."
 
 #: dviRenderer_draw.cpp:489 dviRenderer_draw.cpp:498
 #, kde-format
 msgid "The DVI code referred to a font which was not previously defined."
-msgstr ""
+msgstr "DVI კოდი მიმართავს ფონტს, რომელიც აღწერილი არ ყოფილა."
 
 #: dviRenderer_draw.cpp:539
 #, kde-format
@@ -219,17 +268,18 @@ msgid ""
 "Page %1: The PDF file <strong>%2</strong> could not be converted to "
 "PostScript.<br>"
 msgstr ""
+"გვერდი %1: PDF ფაილი <strong>%2</strong> PostScript-ში ვერ გადავიყვანე.<br>"
 
 #: dviRenderer_prescan.cpp:107
 #, kde-format
 msgid ""
 "Page %1: The PostScript file <strong>%2</strong> could not be found.<br>"
-msgstr ""
+msgstr "გვერდი %1: PostScript ფაილი <strong>%2</strong> ვერ ვიპოვე.<br>"
 
 #: dviRenderer_prescan.cpp:261
 #, kde-format
 msgid "The papersize data '%1' could not be parsed."
-msgstr ""
+msgstr "ფურცლის მონაცემების ('%1') დამუშავება შეუძლებელია."
 
 #: fontpool.cpp:209
 #, kde-format
@@ -238,6 +288,9 @@ msgid ""
 "to display the current DVI file. Your document might be unreadable.</"
 "p><p><small><b>PATH:</b> %1</small></p><p><small>%2</small></p></qt>"
 msgstr ""
+"<qt><p>Okular-მა ვერ იპოვა ყველა ფონტს ფაილი, რომელიც მიმდინარე DVI ფაილის "
+"საჩვენებლადაა საჭირო. თქვენი დოკუმენტი, შეძლება, ვერ წავიკითხო.</"
+"p><p><small><b>ბილიკი:</b> %1</small></p><p><small>%2</small></p></qt>"
 
 #: fontpool.cpp:284
 #, kde-format
@@ -248,6 +301,11 @@ msgid ""
 "your system, or it cannot be found in the current search path.</"
 "p><p><small><b>PATH:</b> %1</small></p><p><small>%2</small></p></qt>"
 msgstr ""
+"<qt><p>პრობლემა <em>kpsewhich</em> პროგრამის გაშვებისას. შედეგად, ზოგიერთი "
+"ფონტის ფაილი აღმოჩენილი არ იქნება და თქვენი დოკუმენტის წაკითხვა, შეიძლება, "
+"ვერ შეძლოთ.<br/> შესაძლო მიზეზი: <em>kpsewhich</em> პროგრამა, შეიძლება, "
+"დაყენებული არც გაქვთ, ან ის მიმდინარე ძებნის ბილიკში არაა. </"
+"p><p><small><b>ბილიკი:</b> %1</small> <p><p></small>%2</small></p></qt>"
 
 #: fontpool.cpp:305
 #, kde-format
@@ -256,21 +314,39 @@ msgid ""
 "error %2). As a result, some font files could not be located, and your "
 "document might be unreadable.</qt>"
 msgstr ""
+"<qt> ფონტების გენერაცია <em>kpsewhich</em>-ის მიერ ავარიულად დასრულდა "
+"(გამოსვლის კოდი %1, შეცდომა %2). შედეგად, ზოგიერთი ფონტის ფაილის მოძებნა "
+"შეუძლებელია და თქვენი დოკუმენტის წაკითხვა, შეიძლება, ვერ შეძლოთ.</qt>"
 
-#: fontpool.cpp:481
+#: fontpool.cpp:482
 #, kde-format
 msgid "Currently generating %1 at %2 dpi..."
-msgstr ""
+msgstr "მიმდინარეობს გენერაცია %1 %2 dpi-ით..."
 
-#: generator_dvi.cpp:293
+#: generator_dvi.cpp:287
 #, kde-format
 msgid "Generator/Date"
 msgstr "გენერატორი/თარიღი"
 
-#: generator_dvi.cpp:382
+#: generator_dvi.cpp:376
 #, kde-format
 msgid "Font file not found"
 msgstr "ფონტის ფაილი ვერ ვიპოვე"
+
+#: pageSize.cpp:298
+#, kde-format
+msgid "%1 × %2"
+msgstr "%1 × %2"
+
+#: pageSize.cpp:311
+#, kde-format
+msgid "%1 × %2 mm"
+msgstr "%1 × %2 მმ"
+
+#: pageSize.cpp:313
+#, kde-format
+msgid "%1 × %2 in"
+msgstr "%1 × %2 დუიმი"
 
 #: pageSize.cpp:318
 #, kde-format
@@ -282,13 +358,16 @@ msgstr "პორტრეტი"
 msgid "landscape"
 msgstr "ლანდშაფტი"
 
-#: psgs.cpp:284
+#: psgs.cpp:283
 #, kde-format
 msgid ""
 "The version of Ghostview that is installed on this computer does not contain "
 "any of the Ghostview device drivers that are known to Okular. PostScript "
 "support has therefore been turned off in Okular."
 msgstr ""
+"Ghostview-ის ვერსიას, რომელიც ამ კომპიუტერზეა დაყენებული, არ შეიცავს "
+"Ghostview-ის მოწყობილობის დრაივერებს, რომლებსაც Okular იცნობს. ამიტომ, "
+"Okular-ში PostScript-ის მხარდაჭერა გაითიშა."
 
 #: special.cpp:36
 #, kde-format
@@ -301,6 +380,8 @@ msgid ""
 "Error in DVIfile '%1', page %2. Color pop command issued when the color "
 "stack is empty."
 msgstr ""
+"შეცდომა DVI ფაილში '%1', გვერდზე %2. მითითებულია ფერის აღდგენის ბრძანება "
+"მაშინ, როცა ფერების სტეკი ცარიელია."
 
 #: special.cpp:318
 #, kde-format
@@ -308,6 +389,8 @@ msgid ""
 "Malformed parameter in the epsf special command.\n"
 "Expected a float to follow %1 in %2"
 msgstr ""
+"დაუშვებელი პარამეტრი epsf-ის სპეციალურ ბრძანებაში.\n"
+"მოველოდი მცურავმძიმიან რიცხვს %1-სთვის %2-ში"
 
 #: special.cpp:446
 #, kde-format
@@ -322,11 +405,13 @@ msgid ""
 "Error in DVIfile '%1', page %2. Could not interpret angle in text rotation "
 "special."
 msgstr ""
+"შეცდომა DVI ფაილში '%1', გვერდზე %2. ტექსტის ბრუნვის პარამეტრში კუთხის "
+"დამუშავება შეუძლებელია."
 
 #: special.cpp:714
 #, kde-format
 msgid "The special command '%1' is not implemented."
-msgstr ""
+msgstr "სპეციალური ბრძანება '%1' ჯერ განხორციელებული არაა."
 
 #: TeXFont_PFB.cpp:43
 #, kde-format
@@ -334,27 +419,31 @@ msgid ""
 "The font file %1 could be opened and read, but its font format is "
 "unsupported."
 msgstr ""
+"ფონტის ფაილის %1 გახსნა და წაკითხვა შესაძლებელია, მაგრამ მისი ფონტის ფორმატი "
+"მხარდაჭერილი არაა."
 
 #: TeXFont_PFB.cpp:48
 #, kde-format
 msgid "The font file %1 is broken, or it could not be opened or read."
-msgstr ""
+msgstr "ფონტის ფაილი %1 დაზიანებულია და მისი გახსნა და წაკითხვა შეუძლებელია."
 
 #: TeXFont_PFB.cpp:170
 #, kde-format
 msgid ""
 "FreeType reported an error when setting the character size for font file %1."
 msgstr ""
+"FreeType-მა დააბრუნა შეცდომა, როცა აყენებდა სიმბოლოს ზომას ფონტის ფაილისთვის "
+"%1."
 
 #: TeXFont_PFB.cpp:188
 #, kde-format
 msgid "FreeType is unable to load glyph #%1 from font file %2."
-msgstr ""
+msgstr "FreeType-ის შეცდომა, წაეკითხა გლიფი #%1 ფონტის ფაილიდან %2."
 
 #: TeXFont_PFB.cpp:201
 #, kde-format
 msgid "FreeType is unable to render glyph #%1 from font file %2."
-msgstr ""
+msgstr "FreeType-ის რენდერის შეცდომა გლიფისთვის #%1 ფონტის ფაილიდან %2."
 
 #: TeXFont_PFB.cpp:215
 #, kde-format
@@ -364,12 +453,13 @@ msgstr "გლიფი #%1 ცარიელია."
 #: TeXFont_PFB.cpp:217
 #, kde-format
 msgid "Glyph #%1 from font file %2 is empty."
-msgstr ""
+msgstr "გლიფი #%1 ფონტის ფაილიდან %2 ცარიელია."
 
 #: TeXFont_PFB.cpp:282
 #, kde-format
 msgid "FreeType is unable to load metric for glyph #%1 from font file %2."
 msgstr ""
+"FreeType-ის შეცდომა, ჩაეტვირთა მეტრიკა გლიფისთვის #%1 ფონტის ფაილიდან %2."
 
 #: TeXFont_PK.cpp:69
 #, kde-format
@@ -379,32 +469,32 @@ msgstr "ფონტის ფაილის (%1) გახსნის შე�
 #: TeXFont_PK.cpp:116
 #, kde-format
 msgid "TexFont_PK::operator[]: Character %1 not defined in font %2"
-msgstr ""
+msgstr "TexFont_PK::operator[]: სიმბოლო %1 არაა აღწერილი ფონტში %2"
 
 #: TeXFont_PK.cpp:418
 #, kde-format
 msgid "Unexpected %1 in PK file %2"
-msgstr ""
+msgstr "მოულოდნელი %1 PK ფაილში %2"
 
 #: TeXFont_PK.cpp:484
 #, kde-format
 msgid "The character %1 is too large in file %2"
-msgstr ""
+msgstr "სიმბოლო %1 ძალიან დიდია ფაილში %2"
 
 #: TeXFont_PK.cpp:589 TeXFont_PK.cpp:679
 #, kde-format
 msgid "Wrong number of bits stored:  char. %1, font %2"
-msgstr ""
+msgstr "დამახსოვრებული ბიტების რაოდენობა არასწორია:  სიმბოლო. %1, ფონტი %2"
 
 #: TeXFont_PK.cpp:592 TeXFont_PK.cpp:682
 #, kde-format
 msgid "Bad pk file (%1), too many bits"
-msgstr ""
+msgstr "არასწორი PK ფაილი (%1). მეტისმეტად ბევრი ბიტები"
 
 #: TeXFont_PK.cpp:713
 #, kde-format
 msgid "Font has non-square aspect ratio "
-msgstr ""
+msgstr "ფონტის ფორმა კვადრატული არაა "
 
 #: TeXFontDefinition.cpp:106
 #, kde-format
@@ -442,8 +532,16 @@ msgid ""
 "found a bug, or that Okular should behave better in this situation\n"
 "please report the problem."
 msgstr ""
+"\n"
+"\n"
+"ეს, ალბათ, ნიშნავს, რომ თქვენ ან Okular-ის შეცდომა იპოვეთ,\n"
+"ან DVI ფაილი, ან დამატებითი ფაილი (მაგალითად, ფონტის ფაილი,\n"
+"ან ვირტუალური ფონტის ფაილები) ძალიანაა დაზიანებული.\n"
+"ამ შეტყობინების შემდეგ Okular მუშაობას დაასრულებს. თუ გჯერათ, რომ\n"
+"ეს შეცდომაა და Okular უკეთ უნდა მოქცეულიყო,\n"
+"მოგვწერეთ ამ პრობლემის შესახებ."
 
 #: vf.cpp:164
 #, kde-format
 msgid "Wrong command byte found in VF macro list: %1"
-msgstr ""
+msgstr "ნაპოვნია არასწორი ბრძანების ბაიტი VF მაკროების სიაში: %1"

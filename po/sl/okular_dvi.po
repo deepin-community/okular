@@ -7,18 +7,18 @@ msgid ""
 msgstr ""
 "Project-Id-Version: okular_dvi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2022-04-09 00:43+0000\n"
-"PO-Revision-Date: 2020-06-04 10:46+0200\n"
-"Last-Translator: \n"
+"POT-Creation-Date: 2024-08-16 00:38+0000\n"
+"PO-Revision-Date: 2024-08-16 06:20+0200\n"
+"Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Translator: Andrej Mernik <andrejm@ubuntu.si>\n"
-"X-Generator: Poedit 2.3.1\n"
 "Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || n"
 "%100==4 ? 3 : 0);\n"
+"Translator: Andrej Mernik <andrejm@ubuntu.si>\n"
+"X-Generator: Poedit 3.4.4\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -225,7 +225,7 @@ msgstr ""
 msgid "The DVI code set a character of an unknown font."
 msgstr "Koda DVI je nastavila znak iz neznane pisave."
 
-#: dviRenderer_draw.cpp:270 dviRenderer_prescan.cpp:668
+#: dviRenderer_draw.cpp:270 dviRenderer_prescan.cpp:667
 #, kde-format
 msgid "The DVI code referred to font #%1, which was not previously defined."
 msgstr "Koda DVI se nanaša na pisavo #%1, ki pa še ni bila določena."
@@ -317,20 +317,35 @@ msgstr ""
 "%1, napaka %2). Posledično nekaterih datotek s pisavami ni bilo mogoče "
 "najti, dokumenta pa morda ne bo mogoče prebrati.</qt>"
 
-#: fontpool.cpp:481
+#: fontpool.cpp:482
 #, kde-format
 msgid "Currently generating %1 at %2 dpi..."
 msgstr "Trenutno ustvarjam %1 pri %2 točk/palec ..."
 
-#: generator_dvi.cpp:293
+#: generator_dvi.cpp:287
 #, kde-format
 msgid "Generator/Date"
 msgstr "Ustvarjalec/datum"
 
-#: generator_dvi.cpp:382
+#: generator_dvi.cpp:376
 #, kde-format
 msgid "Font file not found"
 msgstr "Ni mogoče najti datoteke s pisavo"
+
+#: pageSize.cpp:298
+#, kde-format
+msgid "%1 × %2"
+msgstr "%1 × %2"
+
+#: pageSize.cpp:311
+#, kde-format
+msgid "%1 × %2 mm"
+msgstr "%1 × %2 mm"
+
+#: pageSize.cpp:313
+#, kde-format
+msgid "%1 × %2 in"
+msgstr "%1 × %2 palcev"
 
 #: pageSize.cpp:318
 #, kde-format
@@ -342,7 +357,7 @@ msgstr "pokončno"
 msgid "landscape"
 msgstr "ležeče"
 
-#: psgs.cpp:284
+#: psgs.cpp:283
 #, kde-format
 msgid ""
 "The version of Ghostview that is installed on this computer does not contain "

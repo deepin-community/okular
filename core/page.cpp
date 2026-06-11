@@ -258,16 +258,16 @@ bool Page::hasTextPage() const
     return d->m_text != nullptr;
 }
 
-RegularAreaRect *Page::wordAt(const NormalizedPoint &p, QString *word) const
+std::unique_ptr<RegularAreaRect> Page::wordAt(const NormalizedPoint &p) const
 {
     if (d->m_text) {
-        return d->m_text->wordAt(p, word);
+        return d->m_text->wordAt(p);
     }
 
     return nullptr;
 }
 
-RegularAreaRect *Page::textArea(TextSelection *selection) const
+std::unique_ptr<RegularAreaRect> Page::textArea(const TextSelection &selection) const
 {
     if (d->m_text) {
         return d->m_text->textArea(selection);
@@ -282,7 +282,7 @@ bool Page::hasObjectRect(double x, double y, double xScale, double yScale) const
         return false;
     }
 
-    for (ObjectRect *rect : m_rects) {
+    for (const ObjectRect *rect : m_rects) {
         if (rect->distanceSqr(x, y, xScale, yScale) < distanceConsideredEqual) {
             return true;
         }
@@ -302,7 +302,7 @@ bool Page::hasHighlights(int s_id) const
         return true;
     }
     // iterate on the highlights list to find an entry by id
-    for (HighlightAreaRect *highlight : m_highlights) {
+    for (const HighlightAreaRect *highlight : m_highlights) {
         if (highlight->s_id == s_id) {
             return true;
         }
@@ -374,9 +374,7 @@ TextEntity::List Page::words(const RegularAreaRect *area, TextPage::TextAreaIncl
     }
 
     for (auto &retI : ret) {
-        const TextEntity *orig = retI;
-        retI = new TextEntity(orig->text(), new Okular::NormalizedRect(orig->transformedArea(d->rotationMatrix())));
-        delete orig;
+        retI = TextEntity(retI.text(), Okular::NormalizedRect(retI.transformedArea(d->rotationMatrix())));
     }
 
     return ret;
@@ -428,12 +426,12 @@ void PagePrivate::rotateAt(Rotation orientation)
      * Rotate the object rects on the page.
      */
     const QTransform matrix = rotationMatrix();
-    for (ObjectRect *objRect : qAsConst(m_page->m_rects)) {
+    for (ObjectRect *objRect : std::as_const(m_page->m_rects)) {
         objRect->transform(matrix);
     }
 
     const QTransform highlightRotationMatrix = Okular::buildRotationMatrix((Rotation)(((int)m_rotation - (int)oldRotation + 4) % 4));
-    for (HighlightAreaRect *hlar : qAsConst(m_page->m_highlights)) {
+    for (HighlightAreaRect *hlar : std::as_const(m_page->m_highlights)) {
         hlar->transform(highlightRotationMatrix);
     }
 }
@@ -628,16 +626,13 @@ void PagePrivate::setHighlight(int s_id, RegularAreaRect *rect, const QColor &co
     m_page->m_highlights.append(hr);
 }
 
-void PagePrivate::setTextSelections(RegularAreaRect *r, const QColor &color)
+void PagePrivate::setTextSelections(const RegularAreaRect &r, const QColor &color)
 {
     deleteTextSelections();
-    if (r) {
-        HighlightAreaRect *hr = new HighlightAreaRect(r);
-        hr->s_id = -1;
-        hr->color = color;
-        m_textSelections = hr;
-        delete r;
-    }
+    HighlightAreaRect *hr = new HighlightAreaRect(&r);
+    hr->s_id = -1;
+    hr->color = color;
+    m_textSelections = hr;
 }
 
 void Page::setSourceReferences(const QList<SourceRefObjectRect *> &refRects)
@@ -749,7 +744,7 @@ void Page::setFormFields(const QList<FormField *> &fields)
 {
     qDeleteAll(d->formfields);
     d->formfields = fields;
-    for (FormField *ff : qAsConst(d->formfields)) {
+    for (FormField *ff : std::as_const(d->formfields)) {
         ff->d_ptr->setDefault();
         ff->d_ptr->m_page = this;
     }
@@ -878,7 +873,7 @@ bool PagePrivate::restoreLocalContents(const QDomNode &pageNode)
             }
 
             QHash<int, FormField *> hashedforms;
-            for (FormField *ff : qAsConst(formfields)) {
+            for (FormField *ff : std::as_const(formfields)) {
                 hashedforms[ff->id()] = ff;
             }
 
@@ -933,7 +928,7 @@ void PagePrivate::saveLocalContents(QDomNode &parentNode, QDomDocument &document
         QDomElement annotListElement = document.createElement(QStringLiteral("annotationList"));
 
         // add every annotation to the annotationList
-        for (const Annotation *a : qAsConst(m_page->m_annotations)) {
+        for (const Annotation *a : std::as_const(m_page->m_annotations)) {
             // only save okular annotations (not the embedded in file ones)
             if (!(a->flags() & Annotation::External)) {
                 // append an filled-up element called 'annotation' to the list
@@ -1068,26 +1063,26 @@ FormField *PagePrivate::findEquivalentForm(const Page *p, FormField *oldField)
 {
     // given how id is not very good of id (at least for pdf) we do a few passes
     // same rect, type and id
-    for (FormField *f : qAsConst(p->d->formfields)) {
+    for (FormField *f : std::as_const(p->d->formfields)) {
         if (f->rect() == oldField->rect() && f->type() == oldField->type() && f->id() == oldField->id()) {
             return f;
         }
     }
     // same rect and type
-    for (FormField *f : qAsConst(p->d->formfields)) {
+    for (FormField *f : std::as_const(p->d->formfields)) {
         if (f->rect() == oldField->rect() && f->type() == oldField->type()) {
             return f;
         }
     }
     // fuzzy rect, same type and id
-    for (FormField *f : qAsConst(p->d->formfields)) {
+    for (FormField *f : std::as_const(p->d->formfields)) {
         if (f->type() == oldField->type() && f->id() == oldField->id() && qFuzzyCompare(f->rect().left, oldField->rect().left) && qFuzzyCompare(f->rect().top, oldField->rect().top) &&
             qFuzzyCompare(f->rect().right, oldField->rect().right) && qFuzzyCompare(f->rect().bottom, oldField->rect().bottom)) {
             return f;
         }
     }
     // fuzzy rect and same type
-    for (FormField *f : qAsConst(p->d->formfields)) {
+    for (FormField *f : std::as_const(p->d->formfields)) {
         if (f->type() == oldField->type() && qFuzzyCompare(f->rect().left, oldField->rect().left) && qFuzzyCompare(f->rect().top, oldField->rect().top) && qFuzzyCompare(f->rect().right, oldField->rect().right) &&
             qFuzzyCompare(f->rect().bottom, oldField->rect().bottom)) {
             return f;

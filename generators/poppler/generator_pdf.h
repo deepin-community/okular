@@ -11,9 +11,9 @@
 #ifndef _OKULAR_GENERATOR_PDF_H_
 #define _OKULAR_GENERATOR_PDF_H_
 
-//#include "synctex/synctex_parser.h"
+// #include "synctex/synctex_parser.h"
 
-#include <poppler-qt5.h>
+#include <poppler-qt6.h>
 #include <poppler-version.h>
 
 #define POPPLER_VERSION_MACRO ((POPPLER_VERSION_MAJOR << 16) | (POPPLER_VERSION_MINOR << 8) | (POPPLER_VERSION_MICRO))
@@ -67,13 +67,14 @@ public:
     const Okular::DocumentSynopsis *generateDocumentSynopsis() override;
     Okular::FontInfo::List fontsForPage(int page) override;
     const QList<Okular::EmbeddedFile *> *embeddedFiles() const override;
+    PageLayout defaultPageLayout() const override;
+    bool defaultPageContinuous() const override;
     PageSizeMetric pagesSizeMetric() const override
     {
         return Pixels;
     }
     QAbstractItemModel *layersModel() const override;
-    void opaqueAction(const Okular::BackendOpaqueAction *action) override;
-    void freeOpaqueActionContents(const Okular::BackendOpaqueAction &action) override;
+    Okular::BackendOpaqueAction::OpaqueActionResult opaqueAction(const Okular::BackendOpaqueAction *action) override;
 
     // [INHERITED] document information
     bool isAllowed(Okular::Permission permission) const override;
@@ -112,6 +113,15 @@ public:
 
     static void okularToPoppler(const Okular::NewSignatureData &oData, Poppler::PDFConverter::NewSignatureData *pData);
 
+    enum DocumentAdditionalActionType {
+        CloseDocument,
+        SaveDocumentStart,
+        SaveDocumentFinish,
+        PrintDocumentStart,
+        PrintDocumentFinish,
+    };
+    Okular::Action *additionalDocumentAction(Okular::Document::DocumentAdditionalActionType type) override;
+
 protected:
     SwapBackingFileResult swapBackingFile(QString const &newFileName, QVector<Okular::Page *> &newPagesVector) override;
     bool doCloseDocument() override;
@@ -129,7 +139,7 @@ private:
     // fetch the poppler page form fields
     QList<Okular::FormField *> getFormFields(Poppler::Page *popplerPage);
 
-    Okular::TextPage *abstractTextPage(const QList<Poppler::TextBox *> &text, double height, double width, int rot);
+    Okular::TextPage *abstractTextPage(const std::vector<std::unique_ptr<Poppler::TextBox>> &text, double height, double width, int rot);
 
     void resolveMediaLinkReferences(Okular::Page *page);
     void resolveMediaLinkReference(Okular::Action *action);
@@ -137,13 +147,15 @@ private:
     bool setDocumentRenderHints();
 
     // poppler dependent stuff
-    Poppler::Document *pdfdoc;
+    std::unique_ptr<Poppler::Document> pdfdoc;
 
     void xrefReconstructionHandler();
 
     // misc variables for document info and synopsis caching
+    QString documentFilePath;
     bool docSynopsisDirty;
     bool xrefReconstructed;
+    bool hasVisibleOverprint;
     Okular::DocumentSynopsis docSyn;
     mutable bool docEmbeddedFilesDirty;
     mutable QList<Okular::EmbeddedFile *> docEmbeddedFiles;
@@ -157,6 +169,10 @@ private:
     QBitArray rectsGenerated;
 
     QPointer<PDFOptionsPage> pdfOptionsPage;
+
+    bool documentHasPassword = false;
+    QHash<int, Okular::Action *> m_additionalDocumentActions;
+    void setAdditionalDocumentAction(Okular::Document::DocumentAdditionalActionType type, Okular::Action *action);
 };
 
 #endif

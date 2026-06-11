@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2022-04-09 00:43+0000\n"
-"PO-Revision-Date: 2023-09-02 02:59\n"
+"POT-Creation-Date: 2024-08-16 00:38+0000\n"
+"PO-Revision-Date: 2024-04-22 15:58\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
 "Language: zh_CN\n"
@@ -14,8 +14,8 @@ msgstr ""
 "X-Crowdin-Project: kdeorg\n"
 "X-Crowdin-Project-ID: 269464\n"
 "X-Crowdin-Language: zh-CN\n"
-"X-Crowdin-File: /kf5-stable/messages/okular/okular_dvi.pot\n"
-"X-Crowdin-File-ID: 3849\n"
+"X-Crowdin-File: /kf6-stable/messages/okular/okular_dvi.pot\n"
+"X-Crowdin-File-ID: 53034\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -25,7 +25,7 @@ msgstr "Guo Yunhe, Tyson Tan"
 #, kde-format
 msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
-msgstr "i@guoyunhe.me, tysontan@tysontan.com"
+msgstr "i@guoyunhe.me, tds00@qq.com"
 
 #: dviexport.cpp:123
 #, kde-format
@@ -209,7 +209,7 @@ msgstr "Okular 无法在此 DVI 文件中定位到与 TeX 文件 %2 中第 %1 �
 msgid "The DVI code set a character of an unknown font."
 msgstr "DVI 代码指定了一款未知字体中的字符。"
 
-#: dviRenderer_draw.cpp:270 dviRenderer_prescan.cpp:668
+#: dviRenderer_draw.cpp:270 dviRenderer_prescan.cpp:667
 #, kde-format
 msgid "The DVI code referred to font #%1, which was not previously defined."
 msgstr "DVI 代码指定了字体 #%1，但是该字体并没有在此前进行过定义。"
@@ -296,20 +296,35 @@ msgstr ""
 "<qt><em>kpsewhich</em> 提供的字体生成操作已被中止 (退出代码 %1，错误 %2)。某"
 "些字体文件因此无法找到。此文档可能无法正确显示。</qt>"
 
-#: fontpool.cpp:481
+#: fontpool.cpp:482
 #, kde-format
 msgid "Currently generating %1 at %2 dpi..."
 msgstr "正在生成 %1，分辨率为 %2 dpi..."
 
-#: generator_dvi.cpp:293
+#: generator_dvi.cpp:287
 #, kde-format
 msgid "Generator/Date"
 msgstr "生成器/日期"
 
-#: generator_dvi.cpp:382
+#: generator_dvi.cpp:376
 #, kde-format
 msgid "Font file not found"
 msgstr "字体文件未找到"
+
+#: pageSize.cpp:298
+#, kde-format
+msgid "%1 × %2"
+msgstr "%1 × %2"
+
+#: pageSize.cpp:311
+#, kde-format
+msgid "%1 × %2 mm"
+msgstr "%1 × %2 毫米"
+
+#: pageSize.cpp:313
+#, kde-format
+msgid "%1 × %2 in"
+msgstr "%1 × %2 英寸"
 
 #: pageSize.cpp:318
 #, kde-format
@@ -321,7 +336,7 @@ msgstr "纵向"
 msgid "landscape"
 msgstr "横向"
 
-#: psgs.cpp:284
+#: psgs.cpp:283
 #, kde-format
 msgid ""
 "The version of Ghostview that is installed on this computer does not contain "

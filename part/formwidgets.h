@@ -48,7 +48,7 @@ struct RadioData {
     }
 
     QList<int> ids;
-    QButtonGroup *group;
+    QButtonGroup *group = nullptr;
 };
 
 class FormWidgetsController : public QObject
@@ -60,6 +60,7 @@ public:
     ~FormWidgetsController() override;
 
     void signalAction(Okular::Action *action);
+    void signalMouseAction(Okular::Action *action, Okular::FormField *form, Okular::Document::MouseEventType fieldMouseEventType);
 
     void processScriptAction(Okular::Action *a, Okular::FormField *field, Okular::Annotation::AdditionalActionType type);
 
@@ -78,7 +79,7 @@ Q_SIGNALS:
     void requestRedo();
     void canUndoChanged(bool undoAvailable);
     void canRedoChanged(bool redoAvailable);
-    void formTextChangedByWidget(int pageNumber, Okular::FormFieldText *form, const QString &newContents, int newCursorPos, int prevCursorPos, int prevAnchorPos);
+    void formTextChangedByWidget(int pageNumber, Okular::FormFieldText *form, const QString &newContents, int newCursorPos, int prevCursorPos, int prevAnchorPos, const QString &oldContents);
 
     void formTextChangedByUndoRedo(int pageNumber, Okular::FormFieldText *form, const QString &contents, int cursorPos, int anchorPos);
 
@@ -93,6 +94,8 @@ Q_SIGNALS:
     void formButtonsChangedByWidget(int pageNumber, const QList<Okular::FormFieldButton *> &formButtons, const QList<bool> &newButtonStates);
 
     void action(Okular::Action *action);
+
+    void mouseAction(Okular::Action *action, Okular::FormField *form, Okular::Document::MouseEventType fieldMouseEventType);
 
     void refreshFormWidget(Okular::FormField *form);
 
@@ -159,7 +162,7 @@ protected:                                                                      
     virtual void focusInEvent(QFocusEvent *event) override;                                                                                                                                                                                    \
     virtual void focusOutEvent(QFocusEvent *event) override;                                                                                                                                                                                   \
     virtual void leaveEvent(QEvent *event) override;                                                                                                                                                                                           \
-    virtual void enterEvent(QEvent *event) override;
+    virtual void enterEvent(QEnterEvent *event) override;
 
 class PushButtonEdit : public QPushButton, public FormWidgetIface
 {
@@ -185,6 +188,8 @@ public:
 
 protected:
     void slotRefresh(Okular::FormField *form) override;
+    void paintEvent(QPaintEvent *event) override;
+    bool hitButton(const QPoint &pos) const override;
     DECLARE_ADDITIONAL_ACTIONS
 };
 
@@ -197,6 +202,11 @@ public:
 
     // reimplemented from FormWidgetIface
     void setFormWidgetsController(FormWidgetsController *controller) override;
+
+protected:
+    void slotRefresh(Okular::FormField *form) override;
+    void paintEvent(QPaintEvent *event) override;
+    bool hitButton(const QPoint &pos) const override;
     DECLARE_ADDITIONAL_ACTIONS
 };
 
@@ -284,6 +294,9 @@ public:
 private Q_SLOTS:
     void slotSelectionChanged();
     void slotHandleFormListChangedByUndoRedo(int pageNumber, Okular::FormFieldChoice *listForm, const QList<int> &choices);
+
+protected:
+    void slotRefresh(Okular::FormField *form) override;
     DECLARE_ADDITIONAL_ACTIONS
 };
 
@@ -304,7 +317,11 @@ private Q_SLOTS:
 private:
     int m_prevCursorPos;
     int m_prevAnchorPos;
+    bool m_editing;
     DECLARE_ADDITIONAL_ACTIONS
+
+protected:
+    void slotRefresh(Okular::FormField *form) override;
 };
 
 class SignatureEdit : public QAbstractButton, public FormWidgetIface

@@ -47,22 +47,20 @@
 #include <QUndoCommand>
 #include <QWindow>
 #include <QtAlgorithms>
-#include <private/qstringiterator_p.h>
 
 #include <KApplicationTrader>
 #include <KAuthorized>
 #include <KConfigDialog>
 #include <KFormat>
 #include <KIO/Global>
+#include <KIO/JobUiDelegate>
 #include <KIO/JobUiDelegateFactory>
 #include <KIO/OpenUrlJob>
 #include <KLocalizedString>
 #include <KMacroExpander>
 #include <KPluginMetaData>
 #include <KProcess>
-#include <KRun>
 #include <KShell>
-#include <Kdelibs4Migration>
 #include <kio_version.h>
 #include <kzip.h>
 
@@ -184,13 +182,12 @@ QString DocumentPrivate::pagesSizeString() const
             }
 
             // Multiple page sizes
-            QString sizeString;
             QHash<QString, int> pageSizeFrequencies;
 
             // Compute frequencies of each page size
             for (int i = 0; i < m_pagesVector.count(); ++i) {
                 const Page *p = m_pagesVector.at(i);
-                sizeString = localizedSize(QSizeF(p->width(), p->height()));
+                QString sizeString = localizedSize(QSizeF(p->width(), p->height()));
                 pageSizeFrequencies[sizeString] = pageSizeFrequencies.value(sizeString, 0) + 1;
             }
 
@@ -218,14 +215,14 @@ QString DocumentPrivate::pagesSizeString() const
 
 QString DocumentPrivate::namePaperSize(double inchesWidth, double inchesHeight) const
 {
-    const QPrinter::Orientation orientation = inchesWidth > inchesHeight ? QPrinter::Landscape : QPrinter::Portrait;
+    const QPageLayout::Orientation orientation = inchesWidth > inchesHeight ? QPageLayout::Landscape : QPageLayout::Portrait;
 
     const QSize pointsSize(inchesWidth * 72.0, inchesHeight * 72.0);
     const QPageSize::PageSizeId paperSize = QPageSize::id(pointsSize, QPageSize::FuzzyOrientationMatch);
 
     const QString paperName = QPageSize::name(paperSize);
 
-    if (orientation == QPrinter::Portrait) {
+    if (orientation == QPageLayout::Portrait) {
         return i18nc("paper type and orientation (eg: Portrait A4)", "Portrait %1", paperName);
     } else {
         return i18nc("paper type and orientation (eg: Portrait A4)", "Landscape %1", paperName);
@@ -251,9 +248,9 @@ QString DocumentPrivate::localizedSize(const QSizeF size) const
         break;
     }
     if (QLocale::system().measurementSystem() == QLocale::ImperialSystem) {
-        return i18nc("%1 is width, %2 is height, %3 is paper size name", "%1 x %2 in (%3)", inchesWidth, inchesHeight, namePaperSize(inchesWidth, inchesHeight));
+        return i18nc("%1 is width, %2 is height, %3 is paper size name", "%1 × %2 in (%3)", inchesWidth, inchesHeight, namePaperSize(inchesWidth, inchesHeight));
     } else {
-        return i18nc("%1 is width, %2 is height, %3 is paper size name", "%1 x %2 mm (%3)", QString::number(inchesWidth * 25.4, 'd', 0), QString::number(inchesHeight * 25.4, 'd', 0), namePaperSize(inchesWidth, inchesHeight));
+        return i18nc("%1 is width, %2 is height, %3 is paper size name", "%1 × %2 mm (%3)", QString::number(inchesWidth * 25.4, 'd', 0), QString::number(inchesHeight * 25.4, 'd', 0), namePaperSize(inchesWidth, inchesHeight));
     }
 }
 
@@ -355,7 +352,7 @@ void DocumentPrivate::cleanupPixmapMemory(qulonglong memoryToFree)
     std::list<AllocatedPixmap *> pixmapsToKeep;
     while (memoryToFree > 0) {
         int clean_hits = 0;
-        for (DocumentObserver *observer : qAsConst(m_observers)) {
+        for (DocumentObserver *observer : std::as_const(m_observers)) {
             AllocatedPixmap *p = searchLowestPriorityPixmap(false, true, observer);
             if (!p) { // No pixmap to remove
                 continue;
@@ -395,6 +392,7 @@ void DocumentPrivate::cleanupPixmapMemory(qulonglong memoryToFree)
     }
 
     m_allocatedPixmaps.splice(m_allocatedPixmaps.end(), pixmapsToKeep);
+    Q_UNUSED(pagesFreed);
     // p--rintf("freeMemory A:[%d -%d = %d] \n", m_allocatedPixmaps.count() + pagesFreed, pagesFreed, m_allocatedPixmaps.count() );
 }
 
@@ -595,6 +593,17 @@ bool DocumentPrivate::loadDocumentInfo(LoadDocumentInfoFlags loadWhat)
 bool DocumentPrivate::loadDocumentInfo(QFile &infoFile, LoadDocumentInfoFlags loadWhat)
 {
     if (!infoFile.exists() || !infoFile.open(QIODevice::ReadOnly)) {
+        // Use the default layout provided by the generator
+        if (loadWhat & LoadGeneralInfo) {
+            Generator::PageLayout defaultViewMode = m_generator->defaultPageLayout();
+            if (defaultViewMode == Generator::NoLayout) {
+                return false;
+            }
+
+            for (View *view : std::as_const(m_views)) {
+                setDefaultViewMode(view, defaultViewMode);
+            }
+        }
         return false;
     }
 
@@ -680,7 +689,7 @@ bool DocumentPrivate::loadDocumentInfo(QFile &infoFile, LoadDocumentInfoFlags lo
                         QDomElement viewElement = viewNode.toElement();
                         if (viewElement.tagName() == QLatin1String("view")) {
                             const QString viewName = viewElement.attribute(QStringLiteral("name"));
-                            for (View *view : qAsConst(m_views)) {
+                            for (View *view : std::as_const(m_views)) {
                                 if (view->name() == viewName) {
                                     loadViewsInfo(view, viewElement);
                                     loadedAnything = true;
@@ -744,6 +753,19 @@ void DocumentPrivate::loadViewsInfo(View *view, const QDomElement &e)
         }
 
         viewNode = viewNode.nextSibling();
+    }
+}
+
+void DocumentPrivate::setDefaultViewMode(View *view, Generator::PageLayout defaultViewMode)
+{
+    if (view->supportsCapability(View::ViewModeModality) && (view->capabilityFlags(View::ViewModeModality) & (View::CapabilityRead | View::CapabilitySerializable))) {
+        view->setCapability(View::ViewModeModality, (int)defaultViewMode);
+    }
+
+    if (SettingsCore::useFileInfoForViewContinuous()) {
+        if (view->supportsCapability(View::Continuous) && (view->capabilityFlags(View::Continuous) & (View::CapabilityRead | View::CapabilitySerializable))) {
+            view->setCapability(View::Continuous, (int)m_generator->defaultPageContinuous());
+        }
     }
 }
 
@@ -814,19 +836,16 @@ bool DocumentPrivate::openRelativeFile(const QString &fileName)
 
 Generator *DocumentPrivate::loadGeneratorLibrary(const KPluginMetaData &service)
 {
-    KPluginLoader loader(service.fileName());
-    qCDebug(OkularCoreDebug) << service.fileName();
-    KPluginFactory *factory = loader.factory();
-    if (!factory) {
-        qCWarning(OkularCoreDebug).nospace() << "Invalid plugin factory for " << service.fileName() << ":" << loader.errorString();
+    const auto result = KPluginFactory::instantiatePlugin<Okular::Generator>(service);
+
+    if (!result) {
+        qCWarning(OkularCoreDebug).nospace() << "Failed to load plugin " << service.fileName() << ": " << result.errorText;
         return nullptr;
     }
 
-    Generator *plugin = factory->create<Okular::Generator>();
-
-    GeneratorInfo info(plugin, service);
+    GeneratorInfo info(result.plugin, service);
     m_loadedGenerators.insert(service.pluginId(), info);
-    return plugin;
+    return result.plugin;
 }
 
 void DocumentPrivate::loadAllGeneratorLibraries()
@@ -1013,8 +1032,9 @@ bool DocumentPrivate::savePageDocumentInfo(QTemporaryFile *infoFile, int what) c
 
         // 3. Save DOM to XML file
         QString xml = doc.toString();
+
         QTextStream os(infoFile);
-        os.setCodec("UTF-8");
+        os.setEncoding(QStringConverter::Utf8);
         os << xml;
         return true;
     }
@@ -1109,7 +1129,7 @@ void DocumentPrivate::performModifyPageAnnotation(int page, Annotation *annotati
     AnnotationProxy *proxy = iface ? iface->annotationProxy() : nullptr;
 
     // find out the page
-    Page *kp = m_pagesVector[page];
+    const Page *kp = m_pagesVector[page];
     if (!m_generator || !kp) {
         return;
     }
@@ -1148,7 +1168,7 @@ void DocumentPrivate::performSetAnnotationContents(const QString &newContents, A
     switch (annot->subType()) {
     // If it's an in-place TextAnnotation, set the inplace text
     case Okular::Annotation::AText: {
-        Okular::TextAnnotation *txtann = static_cast<Okular::TextAnnotation *>(annot);
+        const Okular::TextAnnotation *txtann = static_cast<Okular::TextAnnotation *>(annot);
         if (txtann->textType() == Okular::TextAnnotation::InPlace) {
             appearanceChanged = true;
         }
@@ -1156,7 +1176,7 @@ void DocumentPrivate::performSetAnnotationContents(const QString &newContents, A
     }
     // If it's a LineAnnotation, check if caption text is visible
     case Okular::Annotation::ALine: {
-        Okular::LineAnnotation *lineann = static_cast<Okular::LineAnnotation *>(annot);
+        const Okular::LineAnnotation *lineann = static_cast<Okular::LineAnnotation *>(annot);
         if (lineann->showCaption()) {
             appearanceChanged = true;
         }
@@ -1185,36 +1205,46 @@ void DocumentPrivate::recalculateForms()
                 const QList<Okular::FormField *> forms = p->formFields();
                 for (FormField *form : forms) {
                     if (form->id() == formId) {
-                        Action *action = form->additionalAction(FormField::CalculateField);
+                        const Action *action = form->additionalAction(FormField::CalculateField);
                         if (action) {
-                            FormFieldText *fft = dynamic_cast<FormFieldText *>(form);
                             std::shared_ptr<Event> event;
                             QString oldVal;
-                            if (fft) {
+                            if (dynamic_cast<FormFieldText *>(form) || dynamic_cast<FormFieldChoice *>(form)) {
                                 // Prepare text calculate event
-                                event = Event::createFormCalculateEvent(fft, m_pagesVector[pageIdx]);
-                                if (!m_scripter) {
-                                    m_scripter = new Scripter(this);
-                                }
-                                m_scripter->setEvent(event.get());
+                                event = Event::createFormCalculateEvent(form, m_pagesVector[pageIdx]);
+                                const ScriptAction *linkscript = static_cast<const ScriptAction *>(action);
+                                executeScriptEvent(event, linkscript);
                                 // The value maybe changed in javascript so save it first.
-                                oldVal = fft->text();
-                            }
+                                oldVal = form->value().toString();
 
-                            m_parent->processAction(action);
-                            if (event && fft) {
-                                // Update text field from calculate
-                                m_scripter->setEvent(nullptr);
-                                const QString newVal = event->value().toString();
-                                if (newVal != oldVal) {
-                                    fft->setText(newVal);
-                                    fft->setAppearanceText(newVal);
-                                    if (const Okular::Action *action = fft->additionalAction(Okular::FormField::FormatField)) {
-                                        // The format action handles the refresh.
-                                        m_parent->processFormatAction(action, fft);
-                                    } else {
-                                        Q_EMIT m_parent->refreshFormWidget(fft);
-                                        pageNeedsRefresh = true;
+                                if (event) {
+                                    // Update text field from calculate
+                                    const QString newVal = event->value().toString();
+                                    if (newVal != oldVal) {
+                                        form->setValue(QVariant(newVal));
+                                        form->setAppearanceValue(QVariant(newVal));
+                                        bool returnCode = true;
+                                        if (form->additionalAction(Okular::FormField::FieldModified) && !form->isReadOnly()) {
+                                            m_parent->processKeystrokeCommitAction(form->additionalAction(Okular::FormField::FieldModified), form, returnCode);
+                                        }
+                                        if (const Okular::Action *action = form->additionalAction(Okular::FormField::ValidateField)) {
+                                            if (returnCode) {
+                                                m_parent->processValidateAction(action, form, returnCode);
+                                            }
+                                        }
+                                        if (!returnCode) {
+                                            continue;
+                                        } else {
+                                            form->commitValue(form->value().toString());
+                                        }
+                                        if (const Okular::Action *action = form->additionalAction(Okular::FormField::FormatField)) {
+                                            // The format action handles the refresh.
+                                            m_parent->processFormatAction(action, form);
+                                        } else {
+                                            form->commitFormattedValue(form->value().toString());
+                                            Q_EMIT m_parent->refreshFormWidget(form);
+                                            pageNeedsRefresh = true;
+                                        }
                                     }
                                 }
                             }
@@ -1307,7 +1337,7 @@ void DocumentPrivate::saveDocumentInfo() const
     // create views root node
     QDomElement viewsNode = doc.createElement(QStringLiteral("views"));
     generalInfo.appendChild(viewsNode);
-    for (View *view : qAsConst(m_views)) {
+    for (View *view : std::as_const(m_views)) {
         QDomElement viewEntry = doc.createElement(QStringLiteral("view"));
         viewEntry.setAttribute(QStringLiteral("name"), view->name());
         viewsNode.appendChild(viewEntry);
@@ -1317,7 +1347,7 @@ void DocumentPrivate::saveDocumentInfo() const
     // 3. Save DOM to XML file
     QString xml = doc.toString();
     QTextStream os(&infoFile);
-    os.setCodec("UTF-8");
+    os.setEncoding(QStringConverter::Utf8);
     os << xml;
     infoFile.close();
 }
@@ -1340,7 +1370,7 @@ void DocumentPrivate::sendGeneratorPixmapRequest()
     const int currentViewportPage = (*m_viewportIterator).pageNumber;
     int maxDistance = INT_MAX; // Default: No maximum
     if (memoryToFree) {
-        AllocatedPixmap *pixmapToReplace = searchLowestPriorityPixmap(true);
+        const AllocatedPixmap *pixmapToReplace = searchLowestPriorityPixmap(true);
         if (pixmapToReplace) {
             maxDistance = qAbs(pixmapToReplace->page - currentViewportPage);
         }
@@ -1521,12 +1551,12 @@ void DocumentPrivate::sendGeneratorPixmapRequest()
 
 void DocumentPrivate::rotationFinished(int page, Okular::Page *okularPage)
 {
-    Okular::Page *wantedPage = m_pagesVector.value(page, nullptr);
+    const Okular::Page *wantedPage = m_pagesVector.value(page, nullptr);
     if (!wantedPage || wantedPage != okularPage) {
         return;
     }
 
-    for (DocumentObserver *o : qAsConst(m_observers)) {
+    for (DocumentObserver *o : std::as_const(m_observers)) {
         o->notifyPageChanged(page, DocumentObserver::Pixmap | DocumentObserver::Annotations);
     }
 }
@@ -1610,13 +1640,13 @@ void DocumentPrivate::refreshPixmaps(int pageNumber)
 
     // Need to do this ↑↓ in two steps since requestPixmaps can end up calling cancelRenderingBecauseOf
     // which changes m_pixmaps and thus breaks the loop above
-    for (PixmapRequest *pr : qAsConst(pixmapsToRequest)) {
+    for (PixmapRequest *pr : std::as_const(pixmapsToRequest)) {
         QList<Okular::PixmapRequest *> requestedPixmaps;
         requestedPixmaps.push_back(pr);
         m_parent->requestPixmaps(requestedPixmaps, Okular::Document::NoOption);
     }
 
-    for (DocumentObserver *observer : qAsConst(m_observers)) {
+    for (DocumentObserver *observer : std::as_const(m_observers)) {
         QList<Okular::PixmapRequest *> requestedPixmaps;
 
         TilesManager *tilesManager = page->d->tilesManager(observer);
@@ -1697,7 +1727,7 @@ void DocumentPrivate::doContinueDirectionMatchSearch(void *doContinueDirectionMa
 
     if (doContinue) {
         // get page
-        Page *page = m_pagesVector[searchStruct->currentPage];
+        const Page *page = m_pagesVector[searchStruct->currentPage];
         // request search page if needed
         if (!page->hasTextPage()) {
             m_parent->requestTextPage(page->number());
@@ -1763,8 +1793,8 @@ void DocumentPrivate::doProcessSearchMatch(RegularAreaRect *match, RunningSearch
     }
 
     // notify observers about highlights changes
-    for (int pageNumber : qAsConst(*pagesToNotify)) {
-        for (DocumentObserver *observer : qAsConst(m_observers)) {
+    for (int pageNumber : std::as_const(*pagesToNotify)) {
+        for (DocumentObserver *observer : std::as_const(m_observers)) {
             observer->notifyPageChanged(pageNumber, DocumentObserver::Highlights);
         }
     }
@@ -1794,7 +1824,7 @@ void DocumentPrivate::doContinueAllDocumentSearch(void *pagesToNotifySet, void *
         }
 
         Q_EMIT m_parent->searchFinished(searchID, Document::SearchCancelled);
-        for (const MatchesVector &mv : qAsConst(*pageMatches)) {
+        for (const MatchesVector &mv : std::as_const(*pageMatches)) {
             qDeleteAll(mv);
         }
         delete pageMatches;
@@ -1849,13 +1879,13 @@ void DocumentPrivate::doContinueAllDocumentSearch(void *pagesToNotifySet, void *
             pagesToNotify->insert(it.key()->number());
         }
 
-        for (DocumentObserver *observer : qAsConst(m_observers)) {
+        for (DocumentObserver *observer : std::as_const(m_observers)) {
             observer->notifySetup(m_pagesVector, 0);
         }
 
         // notify observers about highlights changes
-        for (int pageNumber : qAsConst(*pagesToNotify)) {
-            for (DocumentObserver *observer : qAsConst(m_observers)) {
+        for (int pageNumber : std::as_const(*pagesToNotify)) {
+            for (DocumentObserver *observer : std::as_const(m_observers)) {
                 observer->notifyPageChanged(pageNumber, DocumentObserver::Highlights);
             }
         }
@@ -1889,7 +1919,7 @@ void DocumentPrivate::doContinueGooglesDocumentSearch(void *pagesToNotifySet, vo
 
         Q_EMIT m_parent->searchFinished(searchID, Document::SearchCancelled);
 
-        for (const MatchesVector &mv : qAsConst(*pageMatches)) {
+        for (const MatchesVector &mv : std::as_const(*pageMatches)) {
             for (const MatchColor &mc : mv) {
                 delete mc.first;
             }
@@ -1975,13 +2005,13 @@ void DocumentPrivate::doContinueGooglesDocumentSearch(void *pagesToNotifySet, vo
         }
 
         // send page lists to update observers (since some filter on bookmarks)
-        for (DocumentObserver *observer : qAsConst(m_observers)) {
+        for (DocumentObserver *observer : std::as_const(m_observers)) {
             observer->notifySetup(m_pagesVector, 0);
         }
 
         // notify observers about highlights changes
-        for (int pageNumber : qAsConst(*pagesToNotify)) {
-            for (DocumentObserver *observer : qAsConst(m_observers)) {
+        for (int pageNumber : std::as_const(*pagesToNotify)) {
+            for (DocumentObserver *observer : std::as_const(m_observers)) {
                 observer->notifyPageChanged(pageNumber, DocumentObserver::Highlights);
             }
         }
@@ -2085,7 +2115,7 @@ void DocumentPrivate::loadSyncFile(const QString &filePath)
     const QString versionstr = ts.readLine();
     // anchor the pattern with \A and \z to match the entire subject string
     // TODO: with Qt 5.12 QRegularExpression::anchoredPattern() can be used instead
-    QRegularExpression versionre(QStringLiteral("\\AVersion \\d+\\z"), QRegularExpression::CaseInsensitiveOption);
+    static QRegularExpression versionre(QStringLiteral("\\AVersion \\d+\\z"), QRegularExpression::CaseInsensitiveOption);
     QRegularExpressionMatch match = versionre.match(versionstr);
     if (!match.hasMatch()) {
         return;
@@ -2155,7 +2185,7 @@ void DocumentPrivate::loadSyncFile(const QString &filePath)
     }
 
     QVector<QList<Okular::SourceRefObjectRect *>> refRects(m_pagesVector.size());
-    for (const pdfsyncpoint &pt : qAsConst(points)) {
+    for (const pdfsyncpoint &pt : std::as_const(points)) {
         // drop pdfsync points not completely valid
         if (pt.page < 0 || pt.page >= m_pagesVector.size()) {
             continue;
@@ -2192,7 +2222,7 @@ void DocumentPrivate::clearAndWaitForRequests()
         startEventLoop = !m_executingPixmapRequests.empty();
 
         if (m_generator->hasFeature(Generator::SupportsCancelling)) {
-            for (PixmapRequest *executingRequest : qAsConst(m_executingPixmapRequests)) {
+            for (PixmapRequest *executingRequest : std::as_const(m_executingPixmapRequests)) {
                 executingRequest->d->mShouldAbortRender = 1;
             }
 
@@ -2289,21 +2319,7 @@ QString DocumentPrivate::docDataFileName(const QUrl &url, qint64 document_size)
         QDir().mkpath(docdataDir);
     }
     QString newokularfile = docdataDir + QLatin1Char('/') + fn;
-    // we don't want to accidentally migrate old files when running unit tests
-    if (!QFile::exists(newokularfile) && !QStandardPaths::isTestModeEnabled()) {
-        // see if an KDE4 file still exists
-        static Kdelibs4Migration k4migration;
-        QString oldfile = k4migration.locateLocal("data", QStringLiteral("okular/docdata/") + fn);
-        if (oldfile.isEmpty()) {
-            oldfile = k4migration.locateLocal("data", QStringLiteral("kpdf/") + fn);
-        }
-        if (!oldfile.isEmpty() && QFile::exists(oldfile)) {
-            // ### copy or move?
-            if (!QFile::copy(oldfile, newokularfile)) {
-                return QString();
-            }
-        }
-    }
+
     return newokularfile;
 }
 
@@ -2311,7 +2327,7 @@ QVector<KPluginMetaData> DocumentPrivate::availableGenerators()
 {
     static QVector<KPluginMetaData> result;
     if (result.isEmpty()) {
-        result = KPluginLoader::findPlugins(QStringLiteral("okular/generators"));
+        result = KPluginMetaData::findPlugins(QStringLiteral("okular_generators"));
     }
     return result;
 }
@@ -2359,7 +2375,7 @@ KPluginMetaData DocumentPrivate::generatorForMimeType(const QMimeType &type, QWi
         // sort the offers: the offers with an higher priority come before
         auto cmp = [](const KPluginMetaData &s1, const KPluginMetaData &s2) {
             const QString property = QStringLiteral("X-KDE-Priority");
-            return s1.rawData()[property].toInt() > s2.rawData()[property].toInt();
+            return s1.rawData().value(property).toInt() > s2.rawData().value(property).toInt();
         };
         std::stable_sort(offers.begin(), offers.end(), cmp);
 
@@ -2389,7 +2405,7 @@ Document::OpenResult Document::openDocument(const QString &docFile, const QUrl &
     int fd = -1;
     if (url.scheme() == QLatin1String("fd")) {
         bool ok;
-        fd = url.path().midRef(1).toInt(&ok);
+        fd = QStringView {url.path()}.mid(1).toInt(&ok);
         if (!ok) {
             return OpenError;
         }
@@ -2516,11 +2532,10 @@ Document::OpenResult Document::openDocument(const QString &docFile, const QUrl &
     d->m_pageController = new PageController();
     connect(d->m_pageController, &PageController::rotationFinished, this, [this](int p, Okular::Page *op) { d->rotationFinished(p, op); });
 
-    for (Page *p : qAsConst(d->m_pagesVector)) {
+    for (Page *p : std::as_const(d->m_pagesVector)) {
         p->d->m_doc = d;
     }
 
-    d->m_metadataLoadingCompleted = false;
     d->m_docdataMigrationNeeded = false;
 
     // 2. load Additional Data (bookmarks, local annotations and metadata) about the document
@@ -2536,7 +2551,6 @@ Document::OpenResult Document::openDocument(const QString &docFile, const QUrl &
         d->loadDocumentInfo(LoadGeneralInfo);
     }
 
-    d->m_metadataLoadingCompleted = true;
     d->m_bookmarkManager->setUrl(d->m_url);
 
     // 3. setup observers internal lists and data
@@ -2581,7 +2595,9 @@ Document::OpenResult Document::openDocument(const QString &docFile, const QUrl &
     if (!docScripts.isEmpty()) {
         d->m_scripter = new Scripter(d);
         for (const QString &docscript : docScripts) {
-            d->m_scripter->execute(JavaScript, docscript);
+            const Okular::ScriptAction *linkScript = new Okular::ScriptAction(Okular::JavaScript, docscript);
+            std::shared_ptr<Event> event = Event::createDocEvent(Event::DocOpen);
+            d->executeScriptEvent(event, linkScript);
         }
     }
 
@@ -2629,6 +2645,10 @@ void Document::closeDocument()
         return;
     }
 
+    if (const Okular::Action *action = d->m_generator->additionalDocumentAction(CloseDocument)) {
+        processDocumentAction(action, CloseDocument);
+    }
+
     Q_EMIT aboutToClose();
 
     delete d->m_pageController;
@@ -2660,9 +2680,9 @@ void Document::closeDocument()
         // ideally we would just do that in the BackendOpaqueAction destructor
         // but that's too late in the cleanup process, i.e. the generator has already closed its document
         // and the document generator is nullptr
-        for (Page *p : qAsConst(d->m_pagesVector)) {
+        for (const Page *p : std::as_const(d->m_pagesVector)) {
             const QList<ObjectRect *> &oRects = p->objectRects();
-            for (ObjectRect *oRect : oRects) {
+            for (const ObjectRect *oRect : oRects) {
                 if (oRect->objectType() == ObjectRect::Action) {
                     const Action *a = static_cast<const Action *>(oRect->object());
                     const BackendOpaqueAction *backendAction = dynamic_cast<const BackendOpaqueAction *>(a);
@@ -2762,7 +2782,7 @@ void Document::closeDocument()
     // reset internal variables
 
     d->m_viewportHistory.clear();
-    d->m_viewportHistory.emplace_back(DocumentViewport());
+    d->m_viewportHistory.emplace_back();
     d->m_viewportIterator = d->m_viewportHistory.begin();
     d->m_allocatedPixmapsTotalMemory = 0;
     d->m_allocatedTextPagesFifo.clear();
@@ -2820,7 +2840,7 @@ void Document::removeObserver(DocumentObserver *pObserver)
             }
         }
 
-        for (PixmapRequest *executingRequest : qAsConst(d->m_executingPixmapRequests)) {
+        for (PixmapRequest *executingRequest : std::as_const(d->m_executingPixmapRequests)) {
             if (executingRequest->observer() == pObserver) {
                 d->cancelRenderingBecauseOf(executingRequest, nullptr);
             }
@@ -2871,7 +2891,7 @@ bool Document::isOpened() const
 bool Document::canConfigurePrinter() const
 {
     if (d->m_generator) {
-        Okular::PrintInterface *iface = qobject_cast<Okular::PrintInterface *>(d->m_generator);
+        const Okular::PrintInterface *iface = qobject_cast<Okular::PrintInterface *>(d->m_generator);
         return iface ? true : false;
     } else {
         return false;
@@ -2939,10 +2959,10 @@ DocumentInfo Document::documentInfo(const QSet<DocumentInfo::Key> &keys) const
             info.set(DocumentInfo::Pages, QString::number(this->pages()));
         }
 
-        d->m_documentInfo.d->values.unite(info.d->values);
-        d->m_documentInfo.d->titles.unite(info.d->titles);
-        result.d->values.unite(info.d->values);
-        result.d->titles.unite(info.d->titles);
+        d->m_documentInfo.d->values.insert(info.d->values);
+        d->m_documentInfo.d->titles.insert(info.d->titles);
+        result.d->values.insert(info.d->values);
+        result.d->titles.insert(info.d->titles);
     }
     d->m_documentInfoAskedKeys += keys;
 
@@ -3030,7 +3050,7 @@ void Document::setVisiblePageRects(const QVector<VisiblePageRect *> &visiblePage
     }
     d->m_pageRects = visiblePageRects;
     // notify change to all other (different from id) observers
-    for (DocumentObserver *o : qAsConst(d->m_observers)) {
+    for (DocumentObserver *o : std::as_const(d->m_observers)) {
         if (o != excludeObserver) {
             o->notifyVisibleRectsChanged();
         }
@@ -3349,10 +3369,10 @@ void Document::requestPixmaps(const QList<PixmapRequest *> &requests, PixmapRequ
     QSet<DocumentObserver *> observersPixmapCleared;
 
     // 1. [CLEAN STACK] remove previous requests of requesterID
-    DocumentObserver *requesterObserver = requests.first()->observer();
+    const DocumentObserver *requesterObserver = requests.first()->observer();
     QSet<int> requestedPages;
     {
-        for (PixmapRequest *request : requests) {
+        for (const PixmapRequest *request : requests) {
             Q_ASSERT(request->observer() == requesterObserver);
             requestedPages.insert(request->pageNumber());
         }
@@ -3411,7 +3431,7 @@ void Document::requestPixmaps(const QList<PixmapRequest *> &requests, PixmapRequ
 
     // 1.C [CANCEL REQUESTS] cancel those requests that are running and should be cancelled because of the new requests coming in
     if (d->m_generator->hasFeature(Generator::SupportsCancelling)) {
-        for (PixmapRequest *executingRequest : qAsConst(d->m_executingPixmapRequests)) {
+        for (PixmapRequest *executingRequest : std::as_const(d->m_executingPixmapRequests)) {
             bool newRequestsContainExecutingRequestPage = false;
             bool requestCancelled = false;
             for (PixmapRequest *newRequest : requests) {
@@ -3460,7 +3480,7 @@ void Document::requestPixmaps(const QList<PixmapRequest *> &requests, PixmapRequ
     //    if ( generator->canRequestPixmap() )
     d->sendGeneratorPixmapRequest();
 
-    for (DocumentObserver *o : qAsConst(observersPixmapCleared)) {
+    for (DocumentObserver *o : std::as_const(observersPixmapCleared)) {
         o->notifyContentsCleared(Okular::DocumentObserver::Pixmap);
     }
 }
@@ -3485,6 +3505,11 @@ void DocumentPrivate::notifyAnnotationChanges(int page)
 void DocumentPrivate::notifyFormChanges(int /*page*/)
 {
     recalculateForms();
+}
+
+void Document::recalculateForms()
+{
+    d->recalculateForms();
 }
 
 void Document::addPageAnnotation(int page, Annotation *annotation)
@@ -3519,6 +3544,11 @@ bool Document::canModifyPageAnnotation(const Annotation *annotation) const
     case Annotation::AStamp:
     case Annotation::AInk:
         return true;
+    case Annotation::AWidget:
+#if HAVE_NEW_SIGNATURE_API
+        return dynamic_cast<const SignatureAnnotation *>(annotation);
+#endif
+        return false;
     default:
         return false;
     }
@@ -3641,7 +3671,7 @@ bool DocumentPrivate::canRemoveExternalAnnotations() const
     return false;
 }
 
-void Document::setPageTextSelection(int page, RegularAreaRect *rect, const QColor &color)
+void Document::setPageTextSelection(int page, std::unique_ptr<RegularAreaRect> &&rect, const QColor &color)
 {
     Page *kp = d->m_pagesVector[page];
     if (!d->m_generator || !kp) {
@@ -3650,7 +3680,7 @@ void Document::setPageTextSelection(int page, RegularAreaRect *rect, const QColo
 
     // add or remove the selection basing whether rect is null or not
     if (rect) {
-        kp->d->setTextSelections(rect, color);
+        kp->d->setTextSelections(*rect, color);
     } else {
         kp->d->deleteTextSelections();
     }
@@ -3726,7 +3756,7 @@ void Document::setViewport(const DocumentViewport &viewport, DocumentObserver *e
     const bool currentPageChanged = (oldPageNumber != currentViewportPage);
 
     // notify change to all other (different from id) observers
-    for (DocumentObserver *o : qAsConst(d->m_observers)) {
+    for (DocumentObserver *o : std::as_const(d->m_observers)) {
         if (o != excludeObserver) {
             o->notifyViewportChanged(smoothMove);
         }
@@ -3753,7 +3783,7 @@ void Document::setViewportPage(int page, DocumentObserver *excludeObserver, bool
 void Document::setZoom(int factor, DocumentObserver *excludeObserver)
 {
     // notify change to all other (different from id) observers
-    for (DocumentObserver *o : qAsConst(d->m_observers)) {
+    for (DocumentObserver *o : std::as_const(d->m_observers)) {
         if (o != excludeObserver) {
             o->notifyZoom(factor);
         }
@@ -3837,7 +3867,7 @@ void Document::searchText(int searchID, const QString &text, bool fromStart, Qt:
 
     // remove highlights from pages and queue them for notifying changes
     *pagesToNotify += s->highlightedPages;
-    for (const int pageNumber : qAsConst(s->highlightedPages)) {
+    for (const int pageNumber : std::as_const(s->highlightedPages)) {
         d->m_pagesVector.at(pageNumber)->d->deleteHighlights(searchID);
     }
     s->highlightedPages.clear();
@@ -3860,7 +3890,7 @@ void Document::searchText(int searchID, const QString &text, bool fromStart, Qt:
         const int viewportPage = (*d->m_viewportIterator).pageNumber;
         const int fromStartSearchPage = forward ? 0 : d->m_pagesVector.count() - 1;
         int currentPage = fromStart ? fromStartSearchPage : ((s->continueOnPage != -1) ? s->continueOnPage : viewportPage);
-        Page *lastPage = fromStart ? nullptr : d->m_pagesVector[currentPage];
+        const Page *lastPage = fromStart ? nullptr : d->m_pagesVector[currentPage];
         int pagesDone = 0;
 
         // continue checking last TextPage first (if it is the current page)
@@ -3950,7 +3980,7 @@ void Document::resetSearch(int searchID)
     RunningSearch *s = *searchIt;
 
     // unhighlight pages and inform observers about that
-    for (const int pageNumber : qAsConst(s->highlightedPages)) {
+    for (const int pageNumber : std::as_const(s->highlightedPages)) {
         d->m_pagesVector.at(pageNumber)->d->deleteHighlights(searchID);
         foreachObserver(notifyPageChanged(pageNumber, DocumentObserver::Highlights));
     }
@@ -3981,6 +4011,12 @@ void Document::redo()
 void Document::editFormText(int pageNumber, Okular::FormFieldText *form, const QString &newContents, int newCursorPos, int prevCursorPos, int prevAnchorPos)
 {
     QUndoCommand *uc = new EditFormTextCommand(this->d, form, pageNumber, newContents, newCursorPos, form->text(), prevCursorPos, prevAnchorPos);
+    d->m_undoStack->push(uc);
+}
+
+void Document::editFormText(int pageNumber, Okular::FormFieldText *form, const QString &newContents, int newCursorPos, int prevCursorPos, int prevAnchorPos, const QString &oldContents)
+{
+    QUndoCommand *uc = new EditFormTextCommand(this->d, form, pageNumber, newContents, newCursorPos, oldContents, prevCursorPos, prevAnchorPos);
     d->m_undoStack->push(uc);
 }
 
@@ -4175,13 +4211,13 @@ void Document::processAction(const Action *action)
         QMimeDatabase db;
         QMimeType mime = db.mimeTypeForUrl(url);
         // Check executables
-        if (KRun::isExecutableFile(url, mime.name())) {
+        if (KIO::OpenUrlJob::isExecutableFile(url, mime.name())) {
             // Don't have any pdf that uses this code path, just a guess on how it should work
             if (!exe->parameters().isEmpty()) {
                 url = d->giveAbsoluteUrl(exe->parameters());
                 mime = db.mimeTypeForUrl(url);
 
-                if (KRun::isExecutableFile(url, mime.name())) {
+                if (KIO::OpenUrlJob::isExecutableFile(url, mime.name())) {
                     // this case is a link pointing to an executable with a parameter
                     // that also is an executable, possibly a hand-crafted pdf
                     Q_EMIT error(i18n("The document is trying to execute an external application and, for your safety, Okular does not allow that."), -1);
@@ -4195,7 +4231,6 @@ void Document::processAction(const Action *action)
             }
         }
 
-#if KIO_VERSION >= QT_VERSION_CHECK(5, 98, 0)
         KIO::OpenUrlJob *job = new KIO::OpenUrlJob(url, mime.name());
         job->setUiDelegate(KIO::createDefaultJobUiDelegate(KJobUiDelegate::AutoHandlingEnabled, d->m_widget));
         job->start();
@@ -4204,16 +4239,6 @@ void Document::processAction(const Action *action)
                 Q_EMIT error(i18n("No application found for opening file of mimetype %1.", mime.name()), -1);
             }
         });
-#else
-        KService::Ptr ptr = KApplicationTrader::preferredService(mime.name());
-        if (ptr) {
-            QList<QUrl> lst;
-            lst.append(url);
-            KRun::runService(*ptr, lst, nullptr);
-        } else {
-            Q_EMIT error(i18n("No application found for opening file of mimetype %1.", mime.name()), -1);
-        }
-#endif
     } break;
 
     case Action::DocAction: {
@@ -4295,9 +4320,9 @@ void Document::processAction(const Action *action)
                 realUrl = url;
             }
             if (realUrl.isValid()) {
-                // KRun autodeletes
-                KRun *r = new KRun(realUrl, d->m_widget);
-                r->setRunExecutables(false);
+                auto *job = new KIO::OpenUrlJob(realUrl);
+                job->setUiDelegate(KIO::createDefaultJobUiDelegate(KJobUiDelegate::AutoHandlingEnabled, d->m_widget.data()));
+                job->start();
             }
         }
     } break;
@@ -4330,7 +4355,17 @@ void Document::processAction(const Action *action)
         Q_EMIT processRenditionAction(static_cast<const RenditionAction *>(action));
     } break;
     case Action::BackendOpaque: {
-        d->m_generator->opaqueAction(static_cast<const BackendOpaqueAction *>(action));
+        const BackendOpaqueAction *backendOpaqueAction = static_cast<const BackendOpaqueAction *>(action);
+        Okular::BackendOpaqueAction::OpaqueActionResult res = d->m_generator->opaqueAction(backendOpaqueAction);
+        if (res & Okular::BackendOpaqueAction::RefreshForms) {
+            for (const Page *p : std::as_const(d->m_pagesVector)) {
+                const QList<Okular::FormField *> forms = p->formFields();
+                for (FormField *form : forms) {
+                    Q_EMIT refreshFormWidget(form);
+                }
+                d->refreshPixmaps(p->number());
+            }
+        }
     } break;
     }
 
@@ -4344,126 +4379,193 @@ void Document::processAction(const Action *action)
 
 void Document::processFormatAction(const Action *action, Okular::FormFieldText *fft)
 {
+    processFormatAction(action, static_cast<FormField *>(fft));
+}
+
+void Document::processFormatAction(const Action *action, Okular::FormField *ff)
+{
     if (action->actionType() != Action::Script) {
         qCDebug(OkularCoreDebug) << "Unsupported action type" << action->actionType() << "for formatting.";
         return;
     }
 
     // Lookup the page of the FormFieldText
-    int foundPage = d->findFieldPageNumber(fft);
+    int foundPage = d->findFieldPageNumber(ff);
 
     if (foundPage == -1) {
         qCDebug(OkularCoreDebug) << "Could not find page for formfield!";
         return;
     }
 
-    const QString unformattedText = fft->text();
+    const QString unformattedText = ff->value().toString();
 
-    std::shared_ptr<Event> event = Event::createFormatEvent(fft, d->m_pagesVector[foundPage]);
+    std::shared_ptr<Event> event = Event::createFormatEvent(ff, d->m_pagesVector[foundPage]);
 
     const ScriptAction *linkscript = static_cast<const ScriptAction *>(action);
 
     d->executeScriptEvent(event, linkscript);
 
     const QString formattedText = event->value().toString();
+    ff->commitFormattedValue(formattedText);
     if (formattedText != unformattedText) {
         // We set the formattedText, because when we call refreshFormWidget
         // It will set the QLineEdit to this formattedText
-        fft->setText(formattedText);
-        fft->setAppearanceText(formattedText);
-        Q_EMIT refreshFormWidget(fft);
+        ff->setValue(QVariant(formattedText));
+        ff->setAppearanceValue(QVariant(formattedText));
+        Q_EMIT refreshFormWidget(ff);
         d->refreshPixmaps(foundPage);
         // Then we make the form have the unformatted text, to use
-        // in calculations and other things.
-        fft->setText(unformattedText);
-    } else if (fft->additionalAction(FormField::CalculateField)) {
+        // in calculations and other things
+        ff->setValue(QVariant(unformattedText));
+    } else if (ff->additionalAction(FormField::CalculateField)) {
         // When the field was calculated we need to refresh even
         // if the format script changed nothing. e.g. on error.
         // This is because the recalculateForms function delegated
         // the responsiblity for the refresh to us.
-        Q_EMIT refreshFormWidget(fft);
+        Q_EMIT refreshFormWidget(ff);
         d->refreshPixmaps(foundPage);
     }
 }
 
-QString DocumentPrivate::diff(const QString &oldVal, const QString &newVal)
+QString DocumentPrivate::evaluateKeystrokeEventChange(const QString &oldVal, const QString &newVal, int selStart, int selEnd)
 {
-    QString diff;
+    /*
+        The change needs to be evaluated here in accordance with code points.
+        selStart and selEnd parameters passed to this method should be been adjusted accordingly.
 
-    QStringIterator oldIt(oldVal);
-    QStringIterator newIt(newVal);
-
-    while (oldIt.hasNext() && newIt.hasNext()) {
-        QChar oldToken = oldIt.next();
-        QChar newToken = newIt.next();
-
-        if (oldToken != newToken) {
-            diff += newToken;
-            break;
-        }
+        Since QString methods work in terms of code units, we convert the strings to UTF-32.
+    */
+    std::u32string oldUcs4 = oldVal.toStdU32String();
+    std::u32string newUcs4 = newVal.toStdU32String();
+    if (selStart < 0 || selEnd < 0 || (selEnd - selStart) + (static_cast<int>(newUcs4.size()) - static_cast<int>(oldUcs4.size())) < 0) {
+        // Prevent Okular from crashing if incorrect parameters are passed or some bug causes incorrect calculation
+        return {};
     }
-
-    while (newIt.hasNext()) {
-        diff += newIt.next();
+    const size_t changeLength = (selEnd - selStart) + (newUcs4.size() - oldUcs4.size());
+    auto subview = std::u32string_view {newUcs4}.substr(selStart, changeLength);
+    if (subview.empty()) {
+        // If subview is empty (in scenarios when selStart is at end and changeLength is non-zero) fromUcs4 returns \u0000.
+        // This should not happen, but just a guard.
+        return {};
     }
-    return diff;
+    Q_ASSERT(subview.length() == changeLength);
+    return QString::fromUcs4(subview.data(), subview.length());
 }
 
-void Document::processKeystrokeAction(const Action *action, Okular::FormFieldText *fft, const QVariant &newValue)
+void Document::processKeystrokeAction(const Action *action, Okular::FormField *ff, const QVariant &newValue, int prevCursorPos, int prevAnchorPos)
 {
     if (action->actionType() != Action::Script) {
         qCDebug(OkularCoreDebug) << "Unsupported action type" << action->actionType() << "for keystroke.";
         return;
     }
     // Lookup the page of the FormFieldText
-    int foundPage = d->findFieldPageNumber(fft);
+    int foundPage = d->findFieldPageNumber(ff);
 
     if (foundPage == -1) {
         qCDebug(OkularCoreDebug) << "Could not find page for formfield!";
         return;
     }
 
-    std::shared_ptr<Event> event = Event::createKeystrokeEvent(fft, d->m_pagesVector[foundPage]);
-    event->setChange(DocumentPrivate::diff(fft->text(), newValue.toString()));
+    std::shared_ptr<Event> event = Event::createKeystrokeEvent(ff, d->m_pagesVector[foundPage]);
 
+    /* Set the selStart and selEnd event properties
+
+       QString using UTF-16 counts a code point as made up of 1 or 2 16-bit code units.
+
+       When encoded using 2 code units, the units are referred to as surrogate pairs.
+       selectionStart() and selectionEnd() methods evaluate prevCursorPos and prevAnchorPos based on code units during selection.
+
+       While this unit-based evaulation is suitable for detecting changes, for providing consistency with Adobe Reader for values of selStart and selEnd,
+       it would be best to evaluate in terms of code points rather than the code units.
+
+       To correct the values of selStart and selEnd accordingly, we iterate over the code units. If a surrogate pair is encountered, then selStart and
+       selEnd are accordingly decremented.
+    */
+    int selStart = std::min(prevCursorPos, prevAnchorPos);
+    int selEnd = std::max(prevCursorPos, prevAnchorPos);
+    int codeUnit;
+    int initialSelStart = selStart;
+    int initialSelEnd = selEnd;
+    QString inputString = ff->value().toString();
+    for (codeUnit = 0; codeUnit < initialSelStart && codeUnit < inputString.size(); codeUnit++) {
+        if (inputString.at(codeUnit).isHighSurrogate()) {
+            // skip the low surrogate and decrement selStart and selEnd
+            codeUnit++;
+            selStart--;
+            selEnd--;
+        }
+    }
+    for (; codeUnit < initialSelEnd && codeUnit < inputString.size(); codeUnit++) {
+        if (inputString.at(codeUnit).isHighSurrogate()) {
+            // skip the low surrogate and decrement selEnd
+            codeUnit++;
+            selEnd--;
+        }
+    }
+    std::u32string oldUcs4 = inputString.toStdU32String();
+    std::u32string newUcs4 = newValue.toString().toStdU32String();
+    // It is necessary to count size in terms of code points rather than code units for deletion.
+    if (oldUcs4.size() - newUcs4.size() == 1 && selStart == selEnd) {
+        // consider a one character removal as selection of that character and then its removal.
+        selStart--;
+    }
+    event->setSelStart(selStart);
+    event->setSelEnd(selEnd);
+    // Use the corrected selStart and selEnd for evaluating the change.
+    event->setChange(DocumentPrivate::evaluateKeystrokeEventChange(inputString, newValue.toString(), selStart, selEnd));
     const ScriptAction *linkscript = static_cast<const ScriptAction *>(action);
 
     d->executeScriptEvent(event, linkscript);
 
     if (event->returnCode()) {
-        fft->setText(newValue.toString());
+        ff->setValue(newValue);
     } else {
-        Q_EMIT refreshFormWidget(fft);
+        Q_EMIT refreshFormWidget(ff);
     }
 }
 
+void Document::processKeystrokeAction(const Action *action, Okular::FormFieldText *fft, const QVariant &newValue)
+{
+    // use -1 as default
+    processKeystrokeAction(action, fft, newValue, -1, -1);
+}
+
 void Document::processKeystrokeCommitAction(const Action *action, Okular::FormFieldText *fft)
+{
+    bool returnCode = false;
+    processKeystrokeCommitAction(action, fft, returnCode);
+}
+
+void Document::processKeystrokeCommitAction(const Action *action, Okular::FormField *ff, bool &returnCode)
 {
     if (action->actionType() != Action::Script) {
         qCDebug(OkularCoreDebug) << "Unsupported action type" << action->actionType() << "for keystroke.";
         return;
     }
     // Lookup the page of the FormFieldText
-    int foundPage = d->findFieldPageNumber(fft);
+    int foundPage = d->findFieldPageNumber(ff);
 
     if (foundPage == -1) {
         qCDebug(OkularCoreDebug) << "Could not find page for formfield!";
         return;
     }
 
-    std::shared_ptr<Event> event = Event::createKeystrokeEvent(fft, d->m_pagesVector[foundPage]);
+    std::shared_ptr<Event> event = Event::createKeystrokeEvent(ff, d->m_pagesVector[foundPage]);
     event->setWillCommit(true);
 
     const ScriptAction *linkscript = static_cast<const ScriptAction *>(action);
 
     d->executeScriptEvent(event, linkscript);
 
-    if (event->returnCode()) {
-        fft->setText(event->value().toString());
-        // TODO commit value
+    if (!event->returnCode()) {
+        ff->setValue(QVariant(ff->committedFormattedValue()));
+        Q_EMIT refreshFormWidget(ff);
+        ff->setValue(QVariant(ff->committedValue()));
     } else {
-        // TODO reset to committed value
+        ff->setValue(QVariant(event->value().toString()));
+        Q_EMIT refreshFormWidget(ff);
     }
+    returnCode = event->returnCode();
 }
 
 void Document::processFocusAction(const Action *action, Okular::FormField *field)
@@ -4489,24 +4591,148 @@ void Document::processFocusAction(const Action *action, Okular::FormField *field
 
 void Document::processValidateAction(const Action *action, Okular::FormFieldText *fft, bool &returnCode)
 {
+    processValidateAction(action, static_cast<FormField *>(fft), returnCode);
+}
+
+void Document::processValidateAction(const Action *action, Okular::FormField *ff, bool &returnCode)
+{
     if (!action || action->actionType() != Action::Script) {
         return;
     }
 
     // Lookup the page of the FormFieldText
-    int foundPage = d->findFieldPageNumber(fft);
+    int foundPage = d->findFieldPageNumber(ff);
 
     if (foundPage == -1) {
         qCDebug(OkularCoreDebug) << "Could not find page for formfield!";
         return;
     }
 
-    std::shared_ptr<Event> event = Event::createFormValidateEvent(fft, d->m_pagesVector[foundPage]);
+    std::shared_ptr<Event> event = Event::createFormValidateEvent(ff, d->m_pagesVector[foundPage]);
 
     const ScriptAction *linkscript = static_cast<const ScriptAction *>(action);
 
     d->executeScriptEvent(event, linkscript);
+    if (!event->returnCode()) {
+        ff->setValue(QVariant(ff->committedFormattedValue()));
+        Q_EMIT refreshFormWidget(ff);
+        ff->setValue(QVariant(ff->committedValue()));
+    } else {
+        ff->setValue(QVariant(event->value().toString()));
+        Q_EMIT refreshFormWidget(ff);
+    }
     returnCode = event->returnCode();
+}
+
+void Document::processKVCFActions(Okular::FormField *ff)
+{
+    if (ff->value().toString() == ff->committedValue()) {
+        ff->setValue(QVariant(ff->committedFormattedValue()));
+        Q_EMIT refreshFormWidget(ff);
+        ff->setValue(QVariant(ff->committedValue()));
+        return;
+    }
+
+    bool returnCode = true;
+    if (ff->additionalAction(Okular::FormField::FieldModified) && !ff->isReadOnly()) {
+        processKeystrokeCommitAction(ff->additionalAction(Okular::FormField::FieldModified), ff, returnCode);
+    }
+
+    if (const Okular::Action *action = ff->additionalAction(Okular::FormField::ValidateField)) {
+        if (returnCode) {
+            processValidateAction(action, ff, returnCode);
+        }
+    }
+
+    if (!returnCode) {
+        return;
+    } else {
+        ff->commitValue(ff->value().toString());
+    }
+
+    recalculateForms();
+
+    if (const Okular::Action *action = ff->additionalAction(Okular::FormField::FormatField)) {
+        processFormatAction(action, ff);
+    } else {
+        ff->commitFormattedValue(ff->value().toString());
+    }
+}
+
+void Document::processDocumentAction(const Action *action, DocumentAdditionalActionType type)
+{
+    if (!action || action->actionType() != Action::Script) {
+        return;
+    }
+
+    Event::EventType eventType = Okular::Event::UnknownEvent;
+
+    switch (type) {
+    case Document::CloseDocument:
+        eventType = Okular::Event::DocWillClose;
+        break;
+    case Document::SaveDocumentStart:
+        eventType = Okular::Event::DocWillSave;
+        break;
+    case Document::SaveDocumentFinish:
+        eventType = Okular::Event::DocDidSave;
+        break;
+    case Document::PrintDocumentStart:
+        eventType = Okular::Event::DocWillPrint;
+        break;
+    case Document::PrintDocumentFinish:
+        eventType = Okular::Event::DocDidPrint;
+        break;
+    }
+
+    std::shared_ptr<Event> event = Event::createDocEvent(eventType);
+
+    const ScriptAction *linkScript = static_cast<const ScriptAction *>(action);
+
+    d->executeScriptEvent(event, linkScript);
+}
+
+void Document::processFormMouseScriptAction(const Action *action, Okular::FormField *ff, MouseEventType fieldMouseEventType)
+{
+    if (!action || action->actionType() != Action::Script) {
+        return;
+    }
+
+    Okular::Event::EventType eventType = Okular::Event::UnknownEvent;
+
+    switch (fieldMouseEventType) {
+    case Document::FieldMouseDown:
+        eventType = Okular::Event::FieldMouseDown;
+        break;
+    case Document::FieldMouseEnter:
+        eventType = Okular::Event::FieldMouseEnter;
+        break;
+    case Document::FieldMouseExit:
+        eventType = Okular::Event::FieldMouseExit;
+        break;
+    case Document::FieldMouseUp:
+        eventType = Okular::Event::FieldMouseUp;
+        break;
+    }
+
+    // Lookup the page of the FormFieldText
+    int foundPage = d->findFieldPageNumber(ff);
+
+    if (foundPage == -1) {
+        qCDebug(OkularCoreDebug) << "Could not find page for formfield!";
+        return;
+    }
+
+    std::shared_ptr<Event> event = Event::createFieldMouseEvent(ff, d->m_pagesVector[foundPage], eventType);
+
+    const ScriptAction *linkscript = static_cast<const ScriptAction *>(action);
+
+    d->executeScriptEvent(event, linkscript);
+}
+
+void Document::processFormMouseUpScripAction(const Action *action, Okular::FormField *ff)
+{
+    processFormMouseScriptAction(action, ff, FieldMouseUp);
 }
 
 void Document::processSourceReference(const SourceReference *ref)
@@ -4633,7 +4859,16 @@ bool Document::supportsPrintToFile() const
 
 Document::PrintError Document::print(QPrinter &printer)
 {
-    return d->m_generator ? d->m_generator->print(printer) : Document::UnknownPrintError;
+    if (const Okular::Action *action = d->m_generator->additionalDocumentAction(PrintDocumentStart)) {
+        processDocumentAction(action, PrintDocumentStart);
+    }
+    const Document::PrintError printError = d->m_generator ? d->m_generator->print(printer) : Document::UnknownPrintError;
+    if (printError == Document::NoPrintError) {
+        if (const Okular::Action *action = d->m_generator->additionalDocumentAction(PrintDocumentFinish)) {
+            processDocumentAction(action, PrintDocumentFinish);
+        }
+    }
+    return printError;
 }
 
 QString Document::printErrorString(PrintError error)
@@ -4730,7 +4965,7 @@ QVector<KPluginMetaData> DocumentPrivate::configurableGenerators()
     const QVector<KPluginMetaData> available = availableGenerators();
     QVector<KPluginMetaData> result;
     for (const KPluginMetaData &md : available) {
-        if (md.rawData()[QStringLiteral("X-KDE-okularHasInternalSettings")].toBool()) {
+        if (md.rawData().value(QStringLiteral("X-KDE-okularHasInternalSettings")).toBool()) {
             result << md;
         }
     }
@@ -4766,7 +5001,7 @@ QStringList Document::supportedMimeTypes() const
         // Remove duplicate mimetypes represented by different names
         QMimeDatabase mimeDatabase;
         QSet<QMimeType> uniqueMimetypes;
-        for (const QString &mimeName : qAsConst(result)) {
+        for (const QString &mimeName : std::as_const(result)) {
             uniqueMimetypes.insert(mimeDatabase.mimeTypeForName(mimeName));
         }
         result.clear();
@@ -4928,6 +5163,11 @@ bool Document::isHistoryClean() const
     return d->m_undoStack->isClean();
 }
 
+void Document::clearHistory()
+{
+    d->m_undoStack->clear();
+}
+
 bool Document::canSaveChanges() const
 {
     if (!d->m_generator) {
@@ -4981,7 +5221,17 @@ bool Document::saveChanges(const QString &fileName, QString *errorText)
         return false;
     }
 
-    return saveIface->save(fileName, SaveInterface::SaveChanges, errorText);
+    if (const Okular::Action *action = d->m_generator->additionalDocumentAction(SaveDocumentStart)) {
+        processDocumentAction(action, SaveDocumentStart);
+    }
+
+    bool success = saveIface->save(fileName, SaveInterface::SaveChanges, errorText);
+    if (success) {
+        if (const Okular::Action *action = d->m_generator->additionalDocumentAction(SaveDocumentFinish)) {
+            processDocumentAction(action, SaveDocumentFinish);
+        }
+    }
+    return success;
 }
 
 void Document::registerView(View *view)
@@ -5010,7 +5260,7 @@ void Document::unregisterView(View *view)
         return;
     }
 
-    Document *viewDoc = view->viewDocument();
+    const Document *viewDoc = view->viewDocument();
     if (!viewDoc || viewDoc != this) {
         return;
     }
@@ -5255,20 +5505,18 @@ bool Document::extractArchivedFile(const QString &destFileName)
     return d->m_archiveData->document.copy(destFileName);
 }
 
-QPrinter::Orientation Document::orientation() const
+QPageLayout::Orientation Document::orientation() const
 {
-    double width, height;
     int landscape, portrait;
-    const Okular::Page *currentPage;
 
     // if some pages are landscape and others are not, the most common wins, as
     // QPrinter does not accept a per-page setting
     landscape = 0;
     portrait = 0;
     for (uint i = 0; i < pages(); i++) {
-        currentPage = page(i);
-        width = currentPage->width();
-        height = currentPage->height();
+        const Okular::Page *currentPage = page(i);
+        double width = currentPage->width();
+        double height = currentPage->height();
         if (currentPage->orientation() == Okular::Rotation90 || currentPage->orientation() == Okular::Rotation270) {
             std::swap(width, height);
         }
@@ -5278,7 +5526,7 @@ QPrinter::Orientation Document::orientation() const
             portrait++;
         }
     }
-    return (landscape > portrait) ? QPrinter::Landscape : QPrinter::Portrait;
+    return (landscape > portrait) ? QPageLayout::Landscape : QPageLayout::Portrait;
 }
 
 void Document::setAnnotationEditingEnabled(bool enable)
@@ -5936,6 +6184,8 @@ struct Okular::NewSignatureDataPrivate {
     QString location;
     QString reason;
     QString backgroundImagePath;
+    double fontSize = 10;
+    double leftFontSize = 20;
     int page = -1;
     NormalizedRect boundingRectangle;
 };
@@ -6038,6 +6288,26 @@ QString Okular::NewSignatureData::backgroundImagePath() const
 void Okular::NewSignatureData::setBackgroundImagePath(const QString &path)
 {
     d->backgroundImagePath = path;
+}
+
+double Okular::NewSignatureData::fontSize() const
+{
+    return d->fontSize;
+}
+
+void Okular::NewSignatureData::setFontSize(double fontSize)
+{
+    d->fontSize = fontSize;
+}
+
+double Okular::NewSignatureData::leftFontSize() const
+{
+    return d->leftFontSize;
+}
+
+void Okular::NewSignatureData::setLeftFontSize(double fontSize)
+{
+    d->leftFontSize = fontSize;
 }
 
 #undef foreachObserver

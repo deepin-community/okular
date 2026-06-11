@@ -120,7 +120,7 @@ static void updateAnnotationPointer(AnnItem *item, const QVector<Okular::Page *>
         }
     }
 
-    for (AnnItem *child : qAsConst(item->children)) {
+    for (AnnItem *child : std::as_const(item->children)) {
         updateAnnotationPointer(child, pages);
     }
 }
@@ -180,23 +180,19 @@ void AnnotationModelPrivate::notifyPageChanged(int page, int flags)
         annItem->parent = root;
         q->beginInsertRows(indexForItem(root), i, i);
         annItem->parent->children.insert(i, annItem);
-        q->endInsertRows();
-        int newid = 0;
         for (Okular::Annotation *annot : annots) {
-            q->beginInsertRows(indexForItem(annItem), newid, newid);
             new AnnItem(annItem, annot);
-            q->endInsertRows();
-            ++newid;
         }
+        q->endInsertRows();
         return;
     }
     // case 3: existing branch, less annotations than items
     //         => lookup and remove the annotations
     if (annItem->children.count() > annots.count()) {
         for (int i = annItem->children.count(); i > 0; --i) {
-            Okular::Annotation *ref = annItem->children.at(i - 1)->annotation;
+            const Okular::Annotation *ref = annItem->children.at(i - 1)->annotation;
             bool found = false;
-            for (Okular::Annotation *annot : annots) {
+            for (const Okular::Annotation *annot : annots) {
                 if (annot == ref) {
                     found = true;
                     break;
@@ -256,7 +252,6 @@ void AnnotationModelPrivate::rebuildTree(const QVector<Okular::Page *> &pages)
         return;
     }
 
-    Q_EMIT q->layoutAboutToBeChanged();
     for (int i = 0; i < pages.count(); ++i) {
         const QList<Okular::Annotation *> annots = filterOutWidgetAnnotations(pages.at(i)->annotations());
         if (annots.isEmpty()) {
@@ -268,7 +263,6 @@ void AnnotationModelPrivate::rebuildTree(const QVector<Okular::Page *> &pages)
             new AnnItem(annItem, annot);
         }
     }
-    Q_EMIT q->layoutChanged();
 }
 
 AnnItem *AnnotationModelPrivate::findItem(int page, int *index) const
@@ -321,7 +315,12 @@ QVariant AnnotationModel::data(const QModelIndex &index, int role) const
     AnnItem *item = static_cast<AnnItem *>(index.internalPointer());
     if (!item->annotation) {
         if (role == Qt::DisplayRole) {
-            return i18n("Page %1", item->page + 1);
+            auto *page = d->document->page(item->page);
+            if (page && !page->label().isEmpty() && page->label().toInt() != item->page + 1) {
+                return i18nc("Page label (number)", "Page %1 (%2)", page->label(), item->page + 1);
+            } else {
+                return i18n("Page %1", item->page + 1);
+            }
         } else if (role == Qt::DecorationRole) {
             return QIcon::fromTheme(QStringLiteral("text-plain"));
         } else if (role == PageRole) {
@@ -331,9 +330,15 @@ QVariant AnnotationModel::data(const QModelIndex &index, int role) const
         return QVariant();
     }
     switch (role) {
-    case Qt::DisplayRole:
-        return GuiUtils::captionForAnnotation(item->annotation);
+    case Qt::DisplayRole: {
+        const QString contents = item->annotation->contents().simplified();
+        if (!contents.isEmpty()) {
+            return i18nc("Annotation type: contents", "%1: %2", GuiUtils::captionForAnnotation(item->annotation), contents);
+        } else {
+            return GuiUtils::captionForAnnotation(item->annotation);
+        }
         break;
+    }
     case Qt::DecorationRole:
         return QIcon::fromTheme(QStringLiteral("okular"));
         break;
@@ -414,7 +419,7 @@ Okular::Annotation *AnnotationModel::annotationForIndex(const QModelIndex &index
         return nullptr;
     }
 
-    AnnItem *item = static_cast<AnnItem *>(index.internalPointer());
+    const AnnItem *item = static_cast<AnnItem *>(index.internalPointer());
     return item->annotation;
 }
 

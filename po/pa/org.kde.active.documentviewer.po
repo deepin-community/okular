@@ -1,203 +1,202 @@
 # Copyright (C) YEAR This_file_is_part_of_KDE
 # This file is distributed under the same license as the PACKAGE package.
 #
-# A S Alam <aalam@users.sf.net>, 2012, 2021.
+# SPDX-FileCopyrightText: 2012, 2021, 2024 A S Alam <aalam@users.sf.net>
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2022-08-03 00:44+0000\n"
-"PO-Revision-Date: 2021-12-31 11:01-0800\n"
-"Last-Translator: A S Alam <aalam@satluj.org>\n"
-"Language-Team: Punjabi <punjabi-users@lists.sf.net>\n"
+"POT-Creation-Date: 2024-12-19 00:39+0000\n"
+"PO-Revision-Date: 2024-01-01 12:20-0600\n"
+"Last-Translator: A S Alam <aalam@punlinux.org>\n"
+"Language-Team: Punjabi <kde-i18n-doc@kde.org>\n"
 "Language: pa\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 21.04.3\n"
+"X-Generator: Lokalize 23.08.4\n"
 
-#: package/contents/ui/Bookmarks.qml:20 package/contents/ui/OkularDrawer.qml:85
+#: ui/Bookmarks.qml:20 ui/OkularDrawer.qml:85
 msgid "Bookmarks"
 msgstr "ਬੁੱਕਮਾਰਕ"
 
-#: package/contents/ui/CertificateViewerDialog.qml:21
+#: ui/CertificateViewerPage.qml:23
 msgid "Certificate Viewer"
-msgstr ""
+msgstr "ਸਰਟੀਫਿਕੇਟ ਦਰਸ਼ਕ"
 
-#: package/contents/ui/CertificateViewerDialog.qml:32
+#: ui/CertificateViewerPage.qml:26
 msgid "Issued By"
-msgstr ""
+msgstr "ਇਸ ਵਲੋਂ ਜਾਰੀ"
 
-#: package/contents/ui/CertificateViewerDialog.qml:37
-#: package/contents/ui/CertificateViewerDialog.qml:65
+#: ui/CertificateViewerPage.qml:31 ui/CertificateViewerPage.qml:56
 msgid "Common Name:"
-msgstr ""
+msgstr "ਆਮ ਨਾਂ:"
 
-#: package/contents/ui/CertificateViewerDialog.qml:43
-#: package/contents/ui/CertificateViewerDialog.qml:71
+#: ui/CertificateViewerPage.qml:38 ui/CertificateViewerPage.qml:63
 msgid "EMail:"
-msgstr ""
+msgstr "ਈਮੇਲ:"
 
-#: package/contents/ui/CertificateViewerDialog.qml:49
-#: package/contents/ui/CertificateViewerDialog.qml:77
+#: ui/CertificateViewerPage.qml:45 ui/CertificateViewerPage.qml:70
 msgid "Organization:"
-msgstr ""
+msgstr "ਸੰਗਠਨ:"
 
-#: package/contents/ui/CertificateViewerDialog.qml:60
+#: ui/CertificateViewerPage.qml:51
 msgid "Issued To"
-msgstr ""
+msgstr "ਇਸ ਨੂੰ ਜਾਰੀ ਕੀਤਾ"
 
-#: package/contents/ui/CertificateViewerDialog.qml:88
+#: ui/CertificateViewerPage.qml:76
 msgid "Validity"
-msgstr ""
+msgstr "ਵੈਧਤਾ"
 
-#: package/contents/ui/CertificateViewerDialog.qml:93
+#: ui/CertificateViewerPage.qml:81
 msgid "Issued On:"
-msgstr ""
+msgstr "ਇਸ ਨੂੰ ਜਾਰੀ ਕੀਤਾ:"
 
-#: package/contents/ui/CertificateViewerDialog.qml:99
+#: ui/CertificateViewerPage.qml:88
 msgid "Expires On:"
-msgstr ""
+msgstr "ਮਿਆਦ ਪੁੱਗਣੀ:"
 
-#: package/contents/ui/CertificateViewerDialog.qml:110
+#: ui/CertificateViewerPage.qml:94
 msgid "Fingerprints"
-msgstr ""
+msgstr "ਫਿੰਗਰਪਰਿੰਟ"
 
-#: package/contents/ui/CertificateViewerDialog.qml:115
+#: ui/CertificateViewerPage.qml:99
 msgid "SHA-1 Fingerprint:"
-msgstr ""
+msgstr "SHA-1 ਫਿੰਗਰਪਰਿੰਟ:"
 
-#: package/contents/ui/CertificateViewerDialog.qml:121
+#: ui/CertificateViewerPage.qml:106
 msgid "SHA-256 Fingerprint:"
-msgstr ""
+msgstr "SHA-256 ਫਿੰਗਰਪਰਿੰਟ:"
 
-#: package/contents/ui/CertificateViewerDialog.qml:135
-msgid "Export..."
-msgstr ""
+#: ui/CertificateViewerPage.qml:118 ui/CertificateViewerPage.qml:130
+#, fuzzy
+#| msgid "Export..."
+msgid "Export…"
+msgstr "ਐਕਸਪੋਰਟ..."
 
-#: package/contents/ui/CertificateViewerDialog.qml:141
-#: package/contents/ui/SignaturePropertiesDialog.qml:148
+#: ui/CertificateViewerPage.qml:137 ui/SignaturePropertiesPage.qml:148
 msgid "Close"
-msgstr ""
+msgstr "ਬੰਦ ਕਰੋ"
 
-#: package/contents/ui/CertificateViewerDialog.qml:149
+#: ui/CertificateViewerPage.qml:146
 msgid "Certificate File (*.cer)"
-msgstr ""
+msgstr "ਸਰਟੀਫਿਕੇਟ ਫਾਇਲ (*.cer)"
 
-#: package/contents/ui/CertificateViewerDialog.qml:164
-#: package/contents/ui/SignaturePropertiesDialog.qml:168
+#: ui/CertificateViewerPage.qml:161 ui/SignaturePropertiesPage.qml:169
 msgid "Error"
-msgstr ""
+msgstr "ਗਲਤੀ"
 
-#: package/contents/ui/CertificateViewerDialog.qml:166
+#: ui/CertificateViewerPage.qml:163
 msgid "Could not export the certificate."
 msgstr ""
 
-#: package/contents/ui/main.qml:23 package/contents/ui/main.qml:64
+#: ui/Main.qml:25 ui/Main.qml:66
 msgid "Okular"
 msgstr "ਓਕੁਲਾਰ"
 
-#: package/contents/ui/main.qml:40
+#: ui/Main.qml:42
 msgid "Open..."
 msgstr "...ਖੋਲ੍ਹੋ"
 
-#: package/contents/ui/main.qml:47
+#: ui/Main.qml:49
 msgid "About"
 msgstr "ਇਸ ਬਾਰੇ"
 
-#: package/contents/ui/main.qml:104
+#: ui/Main.qml:99
 msgid "Password Needed"
-msgstr ""
+msgstr "ਪਾਸਵਰਡ ਚਾਹੀਦਾ ਹੈ"
 
-#: package/contents/ui/MainView.qml:25
+#: ui/MainView.qml:26
 msgid "Remove bookmark"
 msgstr "ਬੁੱਕਮਾਰਕ ਹਟਾਓ"
 
-#: package/contents/ui/MainView.qml:25
+#: ui/MainView.qml:26
 msgid "Bookmark this page"
 msgstr "ਇਹ ਸਫ਼ਾ ਬੁੱਕਮਾਰਕ ਕਰੋ"
 
-#: package/contents/ui/MainView.qml:82
+#: ui/MainView.qml:82
 msgid "No document open"
 msgstr "ਕੋਈ ਦਸਤਾਵੇਜ਼ ਖੁੱਲ੍ਹਾ ਨਹੀਂ ਹੈ"
 
-#: package/contents/ui/OkularDrawer.qml:57
+#: ui/OkularDrawer.qml:57
 msgid "Thumbnails"
 msgstr "ਥੰਮਨੇਲ"
 
-#: package/contents/ui/OkularDrawer.qml:71
+#: ui/OkularDrawer.qml:71
 msgid "Table of contents"
 msgstr "ਸਮੱਗਰੀ ਸਾਰਣੀ"
 
-#: package/contents/ui/OkularDrawer.qml:99
+#: ui/OkularDrawer.qml:99
 msgid "Signatures"
-msgstr ""
+msgstr "ਦਸਤਖ਼ਤ"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:30
+#: ui/SignaturePropertiesPage.qml:33
 msgid "Signature Properties"
 msgstr ""
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:44
+#: ui/SignaturePropertiesPage.qml:40
 msgid "Validity Status"
-msgstr ""
+msgstr "ਵੈਧਤਾ ਸਥਿਤੀ"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:50
+#: ui/SignaturePropertiesPage.qml:46
 msgid "Signature Validity:"
-msgstr ""
+msgstr "ਦਸਤਖਤ ਵੈਧਤਾ:"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:56
+#: ui/SignaturePropertiesPage.qml:53
 msgid "Document Modifications:"
-msgstr ""
+msgstr "ਡੌਕੂਮੈਂਟ ਸੋਧਾਂ:"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:63
+#: ui/SignaturePropertiesPage.qml:58
 msgid "Additional Information"
-msgstr ""
+msgstr "ਹੋਰ ਜਾਣਕਾਰੀ"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:72
+#: ui/SignaturePropertiesPage.qml:64
 msgid "Signed By:"
-msgstr ""
+msgstr "ਇਸ ਵਲੋਂ ਦਸਤਖ਼ਤ ਕੀਤੇ:"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:78
+#: ui/SignaturePropertiesPage.qml:71
 msgid "Signing Time:"
-msgstr ""
+msgstr "ਦਸਤਖ਼ਤ ਦਾ ਵੇਲਾ: "
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:84
+#: ui/SignaturePropertiesPage.qml:80
 msgid "Reason:"
-msgstr ""
+msgstr "ਕਾਰਨ:"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:91
+#: ui/SignaturePropertiesPage.qml:90
 msgid "Location:"
-msgstr ""
+msgstr "ਟਿਕਾਣਾ:"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:100
-#, fuzzy
-#| msgid "No document open"
+#: ui/SignaturePropertiesPage.qml:96
 msgid "Document Version"
-msgstr "ਕੋਈ ਦਸਤਾਵੇਜ਼ ਖੁੱਲ੍ਹਾ ਨਹੀਂ ਹੈ"
+msgstr "ਡੌਕੂਮੈਂਟ ਵਰਜ਼ਨ"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:110
+#: ui/SignaturePropertiesPage.qml:104
 msgctxt "Document Revision <current> of <total>"
 msgid "Document Revision %1 of %2"
-msgstr ""
+msgstr "%2 ਵਿੱਚੋਂ %1 ਡੌਕੂਮੈਂਟ ਰੀਵਿਜ਼ਨ"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:114
-msgid "Save Signed Version..."
-msgstr ""
+#: ui/SignaturePropertiesPage.qml:108
+#, fuzzy
+#| msgid "Save Signed Version..."
+msgid "Save Signed Version…"
+msgstr "ਦਸਤਖਤ ਕੀਤਾ ਵਰਜ਼ਨ ਵੇਖੋ..."
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:128
-msgid "View Certificate..."
-msgstr ""
+#: ui/SignaturePropertiesPage.qml:122 ui/SignaturePropertiesPage.qml:137
+#, fuzzy
+#| msgid "View Certificate..."
+msgid "View Certificate…"
+msgstr "...ਸਰਟੀਫਿਕੇਟ ਵੇਖੋ"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:170
+#: ui/SignaturePropertiesPage.qml:171
 msgid "Could not save the signature."
 msgstr ""
 
-#: package/contents/ui/Signatures.qml:27
+#: ui/Signatures.qml:27
 msgid "Not Available"
-msgstr ""
+msgstr "ਮੌਜੂਦ ਨਹੀਂ"
 
-#: package/contents/ui/ThumbnailsBase.qml:43
+#: ui/ThumbnailsBase.qml:42
 msgid "No results found."
 msgstr "ਕੋਈ ਨਤੀਜਾ ਨਹੀਂ ਲੱਭਾ।"
 

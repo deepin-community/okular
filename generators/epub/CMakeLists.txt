@@ -14,20 +14,25 @@ set(okularGenerator_epub_PART_SRCS
 okular_add_generator(okularGenerator_epub ${okularGenerator_epub_PART_SRCS})
 
 target_include_directories(okularGenerator_epub PRIVATE ${EPUB_INCLUDE_DIR})
-target_link_libraries(okularGenerator_epub okularcore ${EPUB_LIBRARIES} KF5::I18n Qt5::Widgets Qt5::Xml)
+target_link_libraries(okularGenerator_epub okularcore ${EPUB_LIBRARIES} KF6::I18n Qt6::Widgets Qt6::Xml)
 
 
 ########### autotests ###############
 
-add_definitions( -DKDESRCDIR="${CMAKE_CURRENT_SOURCE_DIR}/" )
-ecm_add_test(autotests/epubgeneratortest.cpp
-    TEST_NAME "epubgeneratortest"
-    LINK_LIBRARIES Qt5::Test KF5::CoreAddons okularcore
-)
-
+if(BUILD_TESTING)
+    add_definitions( -DKDESRCDIR="${CMAKE_CURRENT_SOURCE_DIR}/" )
+    ecm_add_test(autotests/epubgeneratortest.cpp
+        TEST_NAME "epubgeneratortest"
+        LINK_LIBRARIES Qt6::Test KF6::CoreAddons okularcore
+    )
+endif()
 
 ########### install files ###############
-install( FILES okularEPub.desktop  DESTINATION  ${KDE_INSTALL_KSERVICES5DIR} )
-install( PROGRAMS okularApplication_epub.desktop org.kde.mobile.okular_epub.desktop  DESTINATION  ${KDE_INSTALL_APPDIR} )
+if (BUILD_DESKTOP)
+  install( PROGRAMS okularApplication_epub.desktop DESTINATION ${KDE_INSTALL_APPDIR} )
+endif()
+if (BUILD_MOBILE)
+  install( PROGRAMS org.kde.mobile.okular_epub.desktop DESTINATION ${KDE_INSTALL_APPDIR} )
+endif()
 install( FILES org.kde.okular-epub.metainfo.xml DESTINATION ${KDE_INSTALL_METAINFODIR} )
 

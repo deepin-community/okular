@@ -129,6 +129,27 @@ public:
     */
     virtual void setPrintable(bool value);
 
+    /**
+      Sets the @p value associated with the form field.
+
+      @since 24.08
+     */
+    virtual void setValue(const QVariant &value);
+
+    /**
+      Sets the appearance @p value associated with the form field.
+
+      @since 24.08
+     */
+    virtual void setAppearanceValue(const QVariant &value);
+
+    /**
+      Returns the value associated wit the form field.
+
+      @since 24.08
+     */
+    virtual QVariant value() const;
+
     Action *activationAction() const;
 
     /**
@@ -150,16 +171,16 @@ public:
      */
     Action *additionalAction(AdditionalActionType type) const;
 
-    /* Returns the additional action of the given @p type or @c nullptr if no action has been defined.
-     *
+    /**
+     * Returns the additional action of the given @p type or @c nullptr if no action has been defined.
      * This is for actions of annotation widgets associated with the FormField
      *
      * @since 1.5
      */
     Action *additionalAction(Annotation::AdditionalActionType type) const;
 
-    /* Returns all the additional actions for this form
-     *
+    /**
+     * Returns all the additional actions for this form
      * @since 22.04
      */
     QList<Action *> additionalActions() const;
@@ -170,6 +191,34 @@ public:
      * @since 21.12.2
      */
     Page *page() const;
+
+    /**
+     * Returns the value that was last committed in this form field.
+     *
+     * @since 24.08
+     */
+    QString committedValue() const;
+
+    /**
+     * Updates the value that was last committed in this form field.
+     *
+     * @since 24.08
+     */
+    void commitValue(const QString &value);
+
+    /**
+     * Returns the formatted value that was last committed in this form field.
+     *
+     * @since 24.08
+     */
+    QString committedFormattedValue() const;
+
+    /**
+     * Updates the value that was last committed in this form field.
+     *
+     * @since 24.08
+     */
+    void commitFormattedValue(const QString &value);
 
 protected:
     /// @cond PRIVATE
@@ -329,6 +378,30 @@ public:
      */
     virtual void setAppearanceText(const QString &text) = 0;
 
+    /**
+     * Sets the @p value associated with the text form field.
+     * The value is of type string and this function internally @ref setText(const QString &text)
+     *
+     * @since 24.08
+     */
+    void setValue(const QVariant &value) override;
+
+    /**
+     * Returns the value associated with the text form field.
+     * Internally calls @ref text() method.
+     *
+     * @since 24.08
+     */
+    QVariant value() const override;
+
+    /**
+     * Sets the appearance value associated with the text form field.
+     * Internally calls @ref setAppearanceText(const QString &text) method.
+     *
+     * @since 24.08
+     */
+    void setAppearanceValue(const QVariant &value) override;
+
 protected:
     FormFieldText();
 
@@ -429,6 +502,38 @@ public:
      */
     QString exportValueForChoice(const QString &choice) const;
 
+    /**
+     * Sets the @p text which should be rendered by the PDF in the position of choice FormField.
+     *
+     * @since 24.12
+     */
+    virtual void setAppearanceChoiceText(const QString &text) = 0;
+
+    /**
+     * Sets the @p value asssociated with the choice form field.
+     * It does not set anything for ListBox for now, only for the ComboBox.
+     *
+     * Expected type of @p value is QString.
+     * @since 24.12
+     */
+    void setValue(const QVariant &value) override;
+
+    /**
+     * Returns the value associated with the choice form field.
+     * In case of ComboBox, if there is any selection, then the selected value is returned, else the value entered in editText of the comboBox.
+     * Returns empty string for ListBox for now.
+     *
+     * @since 24.12
+     */
+    QVariant value() const override;
+
+    /**
+     * Sets the appearance @p value associated with the form field.
+     *
+     * @since 24.12
+     */
+    void setAppearanceValue(const QVariant &value) override;
+
 protected:
     FormFieldChoice();
 
@@ -462,7 +567,8 @@ public:
         AdbePkcs7detached,
         EtsiCAdESdetached,
         UnknownType,
-        UnsignedSignature ///< The signature field has not been signed yet. @since 22.04
+        UnsignedSignature,        ///< The signature field has not been signed yet. @since 22.04
+        G10cPgpSignatureDetached, ///< Poppler/okular extension of pgp signature \since 25.04
     };
 
     ~FormFieldSignature() override;
@@ -484,6 +590,32 @@ public:
       @since 22.04
      */
     virtual bool sign(const NewSignatureData &data, const QString &newPath) const = 0;
+
+    using SubscriptionHandle = uint64_t;
+    /**
+     * Subscribes to updates to signatureInfo
+     *
+     * Especially certificate validation can be a slow task and the
+     * underlying infrastructure might offload it to a background job.
+     *
+     * Whenever those background jobs finished, the callback(s) will be invoked
+     *
+     * @return handle to be able to be put back into \ref unsubscribeUpdates
+     *
+     * @since 24.08
+     */
+    virtual SubscriptionHandle subscribeUpdates(const std::function<void()> &callback) const = 0;
+    /**
+     * Unsubscribes a handle for updates. Handle must be acquired by
+     * the \ref subscribeUpdates function
+     *
+     * @return true if subscription succeeded and false if failed.
+     * The most likely reason for for failure is if the handle was
+     * already unsubscribed or for other reasons not existing
+     *
+     * @since 24.08
+     */
+    virtual bool unsubscribeUpdates(const SubscriptionHandle &) const = 0;
 
 protected:
     FormFieldSignature();

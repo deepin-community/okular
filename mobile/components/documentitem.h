@@ -8,11 +8,15 @@
 #define QDOCUMENTITEM_H
 
 #include <QObject>
+#include <qqmlregistration.h>
 
 #include "settings.h"
 
 #include <core/document.h>
 #include <core/observer.h>
+
+#include "gui/signaturemodel.h"
+#include "gui/tocmodel.h"
 
 namespace Okular
 {
@@ -26,6 +30,7 @@ class TOCModel;
 class DocumentItem : public QObject
 {
     Q_OBJECT
+    QML_ELEMENT
 
     /**
      * Absolute URI to document file to open

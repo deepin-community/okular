@@ -4,13 +4,13 @@
 # Daniele Medri <madrid@linuxmeeting.net>, 2003.
 # Federico Cozzi <federicocozzi@federicocozzi.it>, 2004.
 # Federico Zenith <federico.zenith@member.fsf.org>, 2004.
-# Luigi Toscano <luigi.toscano@tiscali.it>, 2007, 2008, 2013, 2014.
+# Luigi Toscano <luigi.toscano@tiscali.it>, 2007, 2008, 2013, 2014, 2024.
 msgid ""
 msgstr ""
 "Project-Id-Version: okular_dvi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2022-04-09 00:43+0000\n"
-"PO-Revision-Date: 2014-06-27 20:53+0200\n"
+"POT-Creation-Date: 2024-08-16 00:38+0000\n"
+"PO-Revision-Date: 2024-08-16 13:46+0200\n"
 "Last-Translator: Luigi Toscano <luigi.toscano@tiscali.it>\n"
 "Language-Team: Italian <kde-i18n-it@kde.org>\n"
 "Language: it\n"
@@ -18,6 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Lokalize 22.12.3\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -231,7 +232,7 @@ msgstr ""
 msgid "The DVI code set a character of an unknown font."
 msgstr "Il codice DVI ha impostato un carattere sconosciuto."
 
-#: dviRenderer_draw.cpp:270 dviRenderer_prescan.cpp:668
+#: dviRenderer_draw.cpp:270 dviRenderer_prescan.cpp:667
 #, kde-format
 msgid "The DVI code referred to font #%1, which was not previously defined."
 msgstr ""
@@ -332,20 +333,35 @@ msgstr ""
 "caratteri non sono stati trovati, e quindi il documento potrebbe essere "
 "illeggibile.</qt>"
 
-#: fontpool.cpp:481
+#: fontpool.cpp:482
 #, kde-format
 msgid "Currently generating %1 at %2 dpi..."
 msgstr "Generazione in corso di %1 a %2 dpi..."
 
-#: generator_dvi.cpp:293
+#: generator_dvi.cpp:287
 #, kde-format
 msgid "Generator/Date"
 msgstr "Generatore/data"
 
-#: generator_dvi.cpp:382
+#: generator_dvi.cpp:376
 #, kde-format
 msgid "Font file not found"
 msgstr "Il file del tipo di caratteri non è stato trovato"
+
+#: pageSize.cpp:298
+#, kde-format
+msgid "%1 × %2"
+msgstr "%1 × %2"
+
+#: pageSize.cpp:311
+#, kde-format
+msgid "%1 × %2 mm"
+msgstr "%1 × %2 mm"
+
+#: pageSize.cpp:313
+#, kde-format
+msgid "%1 × %2 in"
+msgstr "%1 × %2 in"
 
 #: pageSize.cpp:318
 #, kde-format
@@ -357,7 +373,7 @@ msgstr "verticale"
 msgid "landscape"
 msgstr "orizzontale"
 
-#: psgs.cpp:284
+#: psgs.cpp:283
 #, kde-format
 msgid ""
 "The version of Ghostview that is installed on this computer does not contain "

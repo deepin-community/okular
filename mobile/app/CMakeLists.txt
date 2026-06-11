@@ -4,12 +4,31 @@ include_directories(
   ${CMAKE_CURRENT_SOURCE_DIR}/../..
   ${CMAKE_CURRENT_BINARY_DIR}/../../
 )
-add_executable(okularkirigami main.cpp app.qrc)
-target_link_libraries(okularkirigami Qt5::Widgets Qt5::Qml KF5::I18n KF5::CoreAddons)
+add_executable(okularkirigami main.cpp)
+target_link_libraries(okularkirigami PRIVATE Qt6::Widgets Qt6::Qml KF6::I18n KF6::CoreAddons)
+
+ecm_add_qml_module(okularkirigami
+    URI "org.kde.okular.app"
+    GENERATE_PLUGIN_SOURCE
+)
+
+ecm_target_qml_sources(okularkirigami SOURCES
+    ui/Bookmarks.qml
+    ui/CertificateViewerPage.qml
+    ui/Main.qml
+    ui/MainView.qml
+    ui/OkularDrawer.qml
+    ui/TableOfContents.qml
+    ui/Thumbnails.qml
+    ui/ThumbnailsBase.qml
+    ui/TreeItem.qml
+    ui/TreeViewDecoration.qml
+    ui/Signatures.qml
+    ui/SignaturePropertiesPage.qml
+)
+
 if (ANDROID)
-    find_package(Qt5 COMPONENTS AndroidExtras)
     target_sources(okularkirigami PRIVATE android.cpp)
-    target_link_libraries(okularkirigami Qt5::AndroidExtras)
 
     # androiddeployqt only packages libraries needed by the main binary.
     # That is problematic because some of the libraries we need we only use in plugins
@@ -18,7 +37,7 @@ if (ANDROID)
     get_property(aux_list GLOBAL PROPERTY okular_generator_list)
     foreach(okular_generator ${aux_list})
       get_target_property(okular_generator_dependencies ${okular_generator} LINK_LIBRARIES)
-      target_link_libraries(okularkirigami ${okular_generator_dependencies})
+      target_link_libraries(okularkirigami PRIVATE ${okular_generator_dependencies})
     endforeach()
 
     # Unfortunately gitlab CI for now doesn't use Craft so we need
@@ -30,7 +49,7 @@ if (ANDROID)
         # and NSS has plugins. Here we link to those plugins so they get packaged
         pkg_check_modules(NSS "nss")
         target_link_directories(okularkirigami PRIVATE ${NSS_LIBRARY_DIRS})
-        target_link_libraries(okularkirigami -lsoftokn3 -lnssckbi -lfreebl3)
+        target_link_libraries(okularkirigami PRIVATE -lsoftokn3 -lnssckbi -lfreebl3)
     endif()
 
     kirigami_package_breeze_icons(ICONS
@@ -40,12 +59,15 @@ if (ANDROID)
         dialog-close
         document-open
         help-about-symbolic
+        okular
         view-preview
         view-table-of-contents-ltr
     )
+
+    ecm_add_android_apk(okularkirigami ANDROID_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../android)
 endif()
 
 install(TARGETS okularkirigami ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
 
-install(FILES package/metadata.desktop DESTINATION ${XDG_APPS_INSTALL_DIR} RENAME org.kde.okular.kirigami.desktop)
+install(FILES package/metadata.desktop DESTINATION ${KDE_INSTALL_APPDIR} RENAME org.kde.okular.kirigami.desktop)
 install( FILES org.kde.okular.kirigami.appdata.xml DESTINATION  ${KDE_INSTALL_METAINFODIR} )

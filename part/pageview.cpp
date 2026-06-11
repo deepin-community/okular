@@ -19,6 +19,7 @@
 #include "pageview.h"
 
 // qt/kde includes
+#include <QActionGroup>
 #include <QApplication>
 #include <QClipboard>
 #include <QCursor>
@@ -44,9 +45,11 @@
 #include <KActionMenu>
 #include <KConfigWatcher>
 #include <KIO/CommandLauncherJob>
+#include <KIO/JobUiDelegate>
+#include <KIO/JobUiDelegateFactory>
+#include <KIO/OpenUrlJob>
 #include <KLocalizedString>
 #include <KMessageBox>
-#include <KRun>
 #include <KSelectAction>
 #include <KStandardAction>
 #include <KStringHandler>
@@ -96,8 +99,17 @@
 #include "magnifierview.h"
 #include "settings.h"
 #include "settings_core.h"
+#include "signaturepartutils.h"
 #include "url_utils.h"
 #include "videowidget.h"
+
+// Without this the code in DocumentPrivate::setDefaultViewMode
+// that casts Okular::Generator::PageLayout to View::ViewModeModality data won't work
+// Would be possibly better in document.cpp but we can't do it there since Okular::Settings doesn't exist in core
+// This is a bit of a missing feature/documentation in what the QVariant in View API mean
+static_assert(static_cast<int>(Okular::Generator::PageLayout::SinglePage) == Okular::Settings::EnumViewMode::Single);
+static_assert(static_cast<int>(Okular::Generator::PageLayout::TwoPageLeft) == Okular::Settings::EnumViewMode::Facing);
+static_assert(static_cast<int>(Okular::Generator::PageLayout::TwoPageRight) == Okular::Settings::EnumViewMode::FacingFirstCentered);
 
 static const int pageflags = PagePainter::Accessibility | PagePainter::EnhanceLinks | PagePainter::EnhanceImages | PagePainter::Highlights | PagePainter::TextSelection | PagePainter::Annotations;
 
@@ -143,64 +155,65 @@ public:
 
     // the document, pageviewItems and the 'visible cache'
     PageView *q;
-    Okular::Document *document;
+    Okular::Document *document = nullptr;
     QVector<PageViewItem *> items;
     QList<PageViewItem *> visibleItems;
     MagnifierView *magnifierView;
 
     // view layout (columns in Settings), zoom and mouse
-    PageView::ZoomMode zoomMode;
-    float zoomFactor;
+    PageView::ZoomMode zoomMode = PageView::ZoomFitWidth;
+    float zoomFactor = 1.0;
     QPoint mouseGrabOffset;
-    QPoint mousePressPos;
-    QPoint mouseSelectPos;
-    QPoint previousMouseMovePos;
-    int mouseMidLastY;
-    bool mouseSelecting;
+    QPointF mousePressPos;
+    QPointF mouseSelectPos;
+    QPointF previousMouseMovePos;
+    qreal mouseMidLastY = 0.0;
+    bool mouseSelecting = false;
     QRect mouseSelectionRect;
     QColor mouseSelectionColor;
-    bool mouseTextSelecting;
+    bool mouseTextSelecting = false;
     QSet<int> pagesWithTextSelection;
-    bool mouseOnRect;
-    int mouseMode;
-    MouseAnnotation *mouseAnnotation;
+    bool mouseOnRect = false;
+    int mouseMode = 0;
+    MouseAnnotation *mouseAnnotation = nullptr;
 
     // table selection
     QList<double> tableSelectionCols;
     QList<double> tableSelectionRows;
     QList<TableSelectionPart> tableSelectionParts;
-    bool tableDividersGuessed;
+    bool tableDividersGuessed = false;
 
-    int lastSourceLocationViewportPageNumber;
-    double lastSourceLocationViewportNormalizedX;
-    double lastSourceLocationViewportNormalizedY;
+    int lastSourceLocationViewportPageNumber = -1;
+    double lastSourceLocationViewportNormalizedX = 0.0;
+    double lastSourceLocationViewportNormalizedY = 0.0;
+    int singlePageWheelAccumulatedDelta = 0;
 
     // for everything except PgUp/PgDn and scroll to arbitrary locations
     const int baseShortScrollDuration = 100;
-    int currentShortScrollDuration;
+    int currentShortScrollDuration = baseShortScrollDuration;
     // for PgUp/PgDn and scroll to arbitrary locations
     const int baseLongScrollDuration = baseShortScrollDuration * 2;
-    int currentLongScrollDuration;
+    int currentLongScrollDuration = baseLongScrollDuration;
 
     // auto scroll
-    int scrollIncrement;
-    QTimer *autoScrollTimer;
+    int scrollIncrement = 0;
+    QTimer *autoScrollTimer = nullptr;
     // annotations
-    PageViewAnnotator *annotator;
+    PageViewAnnotator *annotator = nullptr;
     // text annotation dialogs list
     QSet<AnnotWindow *> m_annowindows;
     // other stuff
-    QTimer *delayResizeEventTimer;
-    bool dirtyLayout;
-    bool blockViewport;             // prevents changes to viewport
-    bool blockPixmapsRequest;       // prevent pixmap requests
-    PageViewMessage *messageWindow; // in pageviewutils.h
-    bool m_formsVisible;
-    FormWidgetsController *formsWidgetController;
+    QTimer *delayResizeEventTimer = nullptr;
+    bool dirtyLayout = false;
+    bool blockViewport = false;               // prevents changes to viewport
+    bool blockPixmapsRequest = false;         // prevent pixmap requests
+    PageViewMessage *messageWindow = nullptr; // in pageviewutils.h
+    bool m_formsVisible = false;
+    FormWidgetsController *formsWidgetController = nullptr;
 #if HAVE_SPEECH
-    OkularTTS *m_tts;
+    OkularTTS *m_tts = nullptr;
 #endif
-    QTimer *refreshTimer;
+    QTimer *refreshTimer = nullptr;
     QSet<int> refreshPages;
 
     // bbox state for Trim to Selection mode
@@ -218,60 +231,64 @@ public:
     QTimer leftClickTimer;
 
     // actions
-    QAction *aRotateClockwise;
-    QAction *aRotateCounterClockwise;
-    QAction *aRotateOriginal;
-    KActionMenu *aTrimMode;
-    KToggleAction *aTrimMargins;
-    KToggleAction *aReadingDirection;
-    QAction *aMouseNormal;
-    QAction *aMouseZoom;
-    QAction *aMouseSelect;
-    QAction *aMouseTextSelect;
-    QAction *aMouseTableSelect;
-    QAction *aMouseMagnifier;
-    KToggleAction *aTrimToSelection;
-    QAction *aSignature;
-    KSelectAction *aZoom;
-    QAction *aZoomIn;
-    QAction *aZoomOut;
-    QAction *aZoomActual;
-    KToggleAction *aZoomFitWidth;
-    KToggleAction *aZoomFitPage;
-    KToggleAction *aZoomAutoFit;
-    KActionMenu *aViewModeMenu;
-    QActionGroup *viewModeActionGroup;
-    ColorModeMenu *aColorModeMenu;
-    KToggleAction *aViewContinuous;
-    QAction *aPrevAction;
-    KToggleAction *aToggleForms;
-    QAction *aSpeakDoc;
-    QAction *aSpeakPage;
-    QAction *aSpeakStop;
-    QAction *aSpeakPauseResume;
-    KActionCollection *actionCollection;
-    QActionGroup *mouseModeActionGroup;
-    ToggleActionMenu *aMouseModeMenu;
-    QAction *aFitWindowToPage;
+    QAction *aRotateClockwise = nullptr;
+    QAction *aRotateCounterClockwise = nullptr;
+    QAction *aRotateOriginal = nullptr;
+    KActionMenu *aTrimMode = nullptr;
+    KToggleAction *aTrimMargins = nullptr;
+    KToggleAction *aReadingDirection = nullptr;
+    QAction *aMouseNormal = nullptr;
+    QAction *aMouseZoom = nullptr;
+    QAction *aMouseSelect = nullptr;
+    QAction *aMouseTextSelect = nullptr;
+    QAction *aMouseTableSelect = nullptr;
+    QAction *aMouseMagnifier = nullptr;
+    KToggleAction *aTrimToSelection = nullptr;
+    QAction *aSignature = nullptr;
+    KSelectAction *aZoom = nullptr;
+    QAction *aZoomIn = nullptr;
+    QAction *aZoomOut = nullptr;
+    QAction *aZoomActual = nullptr;
+    KToggleAction *aZoomFitWidth = nullptr;
+    KToggleAction *aZoomFitPage = nullptr;
+    KToggleAction *aZoomAutoFit = nullptr;
+    KActionMenu *aViewModeMenu = nullptr;
+    QActionGroup *viewModeActionGroup = nullptr;
+    ColorModeMenu *aColorModeMenu = nullptr;
+    KToggleAction *aViewContinuous = nullptr;
+    QAction *aPrevAction = nullptr;
+    KToggleAction *aToggleForms = nullptr;
+    QAction *aSpeakDoc = nullptr;
+    QAction *aSpeakDocFromPage = nullptr;
+    QAction *aSpeakPage = nullptr;
+    QAction *aSpeakStop = nullptr;
+    QAction *aSpeakPauseResume = nullptr;
+    KActionCollection *actionCollection = nullptr;
+    QActionGroup *mouseModeActionGroup = nullptr;
+    ToggleActionMenu *aMouseModeMenu = nullptr;
+    QAction *aFitWindowToPage = nullptr;
 
-    int setting_viewCols;
-    bool rtl_Mode;
+    int setting_viewCols = 0;
+    bool rtl_Mode = false;
     // Keep track of whether tablet pen is currently pressed down
-    bool penDown;
+    bool penDown = false;
 
     // Keep track of mouse over link object
-    const Okular::ObjectRect *mouseOverLinkObject;
+    const Okular::ObjectRect *mouseOverLinkObject = nullptr;
 
-    QScroller *scroller;
+    QScroller *scroller = nullptr;
 
-    bool pinchZoomActive;
+    bool pinchZoomActive = false;
+    // The remaining scroll from the previous zoom event
+    QPointF remainingScroll;
+    SignaturePartUtils::SigningInformation signingInfo;
+#if HAVE_NEW_SIGNATURE_API
+    Okular::SignatureAnnotation *signatureAnnotation = nullptr;
+#endif
 };
 
 PageViewPrivate::PageViewPrivate(PageView *qq)
     : q(qq)
-#if HAVE_SPEECH
-    , m_tts(nullptr)
-#endif
 {
 }
 
@@ -281,6 +298,7 @@ FormWidgetsController *PageViewPrivate::formWidgetsController()
         formsWidgetController = new FormWidgetsController(document);
         QObject::connect(formsWidgetController, &FormWidgetsController::changed, q, &PageView::slotFormChanged);
         QObject::connect(formsWidgetController, &FormWidgetsController::action, q, &PageView::slotAction);
+        QObject::connect(formsWidgetController, &FormWidgetsController::mouseAction, q, &PageView::slotMouseAction);
     }
 
     return formsWidgetController;
@@ -321,71 +339,13 @@ PageView::PageView(QWidget *parent, Okular::Document *document)
     // create and initialize private storage structure
     d = new PageViewPrivate(this);
     d->document = document;
-    d->aRotateClockwise = nullptr;
-    d->aRotateCounterClockwise = nullptr;
-    d->aRotateOriginal = nullptr;
-    d->aViewModeMenu = nullptr;
-    d->zoomMode = PageView::ZoomFitWidth;
-    d->zoomFactor = 1.0;
-    d->mouseSelecting = false;
-    d->mouseTextSelecting = false;
-    d->mouseOnRect = false;
     d->mouseMode = Okular::Settings::mouseMode();
     d->mouseAnnotation = new MouseAnnotation(this, document);
-    d->tableDividersGuessed = false;
-    d->lastSourceLocationViewportPageNumber = -1;
-    d->lastSourceLocationViewportNormalizedX = 0.0;
-    d->lastSourceLocationViewportNormalizedY = 0.0;
-    d->currentShortScrollDuration = d->baseShortScrollDuration;
-    d->currentLongScrollDuration = d->baseLongScrollDuration;
-    d->scrollIncrement = 0;
-    d->autoScrollTimer = nullptr;
-    d->annotator = nullptr;
-    d->dirtyLayout = false;
-    d->blockViewport = false;
-    d->blockPixmapsRequest = false;
     d->messageWindow = new PageViewMessage(this);
-    d->m_formsVisible = false;
-    d->formsWidgetController = nullptr;
-#if HAVE_SPEECH
-    d->m_tts = nullptr;
-#endif
-    d->refreshTimer = nullptr;
-    d->aRotateClockwise = nullptr;
-    d->aRotateCounterClockwise = nullptr;
-    d->aRotateOriginal = nullptr;
-    d->aTrimMode = nullptr;
-    d->aTrimMargins = nullptr;
-    d->aTrimToSelection = nullptr;
-    d->aReadingDirection = nullptr;
-    d->aMouseNormal = nullptr;
-    d->aMouseZoom = nullptr;
-    d->aMouseSelect = nullptr;
-    d->aMouseTextSelect = nullptr;
-    d->aSignature = nullptr;
-    d->aZoomFitWidth = nullptr;
-    d->aZoomFitPage = nullptr;
-    d->aZoomAutoFit = nullptr;
-    d->aViewModeMenu = nullptr;
-    d->aViewContinuous = nullptr;
-    d->viewModeActionGroup = nullptr;
-    d->aColorModeMenu = nullptr;
-    d->aPrevAction = nullptr;
-    d->aToggleForms = nullptr;
-    d->aSpeakDoc = nullptr;
-    d->aSpeakPage = nullptr;
-    d->aSpeakStop = nullptr;
-    d->aSpeakPauseResume = nullptr;
-    d->actionCollection = nullptr;
     d->setting_viewCols = Okular::Settings::viewColumns();
     d->rtl_Mode = Okular::Settings::rtlReadingDirection();
-    d->mouseModeActionGroup = nullptr;
-    d->aMouseModeMenu = nullptr;
-    d->penDown = false;
-    d->aMouseMagnifier = nullptr;
-    d->aFitWindowToPage = nullptr;
+
     d->trimBoundingBox = Okular::NormalizedRect(); // Null box
-    d->pinchZoomActive = false;
 
     switch (Okular::Settings::zoomMode()) {
     case 0: {
@@ -405,9 +365,14 @@ PageView::PageView(QWidget *parent, Okular::Document *document)
         d->zoomMode = PageView::ZoomFitAuto;
         break;
     }
+    case 4: {
+        d->zoomMode = PageView::ZoomFixed;
+        d->zoomFactor = Okular::Settings::customZoomFactor() / 100.0;
+        break;
+    }
     }
 
-    connect(Okular::Settings::self(), &Okular::Settings::viewContinuousChanged, this, [=]() {
+    connect(Okular::Settings::self(), &Okular::Settings::viewContinuousChanged, this, [=, this]() {
         if (d->aViewContinuous && !d->document->isOpened()) {
             d->aViewContinuous->setChecked(Okular::Settings::viewContinuous());
         }
@@ -469,7 +434,7 @@ PageView::PageView(QWidget *parent, Okular::Document *document)
     // but are only emitted when the “slider is down”, i. e. not when the user scrolls on the scrollbar.
     // QAbstractSlider::actionTriggered() is emitted in all user input cases,
     // but before the value() changes, so we need queued connection here.
-    auto update_scroller = [=]() {
+    auto update_scroller = [=, this]() {
         d->scroller->scrollTo(QPoint(horizontalScrollBar()->value(), verticalScrollBar()->value()), 0); // sync scroller with scrollbar
     };
     connect(verticalScrollBar(), &QAbstractSlider::actionTriggered, this, update_scroller, Qt::QueuedConnection);
@@ -536,7 +501,7 @@ void PageView::setupBaseActions(KActionCollection *ac)
     ac->addAction(QStringLiteral("zoom_to"), d->aZoom);
     d->aZoom->setEditable(true);
     d->aZoom->setMaxComboViewCount(kZoomValues.size() + 3);
-    connect(d->aZoom, QOverload<QAction *>::of(&KSelectAction::triggered), this, &PageView::slotZoom);
+    connect(d->aZoom, &KSelectAction::actionTriggered, this, &PageView::slotZoom);
     updateZoomText();
 
     d->aZoomIn = KStandardAction::zoomIn(this, SLOT(slotZoomIn()), ac);
@@ -612,7 +577,7 @@ void PageView::setupViewerActions(KActionCollection *ac)
     ac->addAction(QStringLiteral("view_render_mode"), d->aViewModeMenu);
 
     d->viewModeActionGroup = new QActionGroup(this);
-    auto addViewMode = [=](QAction *a, const QString &name, Okular::Settings::EnumViewMode::type id) {
+    auto addViewMode = [=, this](QAction *a, const QString &name, Okular::Settings::EnumViewMode::type id) {
         a->setCheckable(true);
         a->setData(int(id));
         d->aViewModeMenu->addAction(a);
@@ -747,6 +712,11 @@ void PageView::setupActions(KActionCollection *ac)
     d->aSpeakDoc->setEnabled(false);
     connect(d->aSpeakDoc, &QAction::triggered, this, &PageView::slotSpeakDocument);
 
+    d->aSpeakDocFromPage = new QAction(QIcon::fromTheme(QStringLiteral("text-speak")), i18n("Speak From Current Page"), this);
+    ac->addAction(QStringLiteral("speak_from_current_page"), d->aSpeakDocFromPage);
+    d->aSpeakDocFromPage->setEnabled(false);
+    connect(d->aSpeakDocFromPage, &QAction::triggered, this, &PageView::slotSpeakFromCurrentPage);
+
     d->aSpeakPage = new QAction(QIcon::fromTheme(QStringLiteral("text-speak")), i18n("Speak Current Page"), this);
     ac->addAction(QStringLiteral("speak_current_page"), d->aSpeakPage);
     d->aSpeakPage->setEnabled(false);
@@ -838,7 +808,7 @@ void PageView::setupActions(KActionCollection *ac)
         }
     });
     connect(d->annotator, &PageViewAnnotator::toolActive, d->mouseAnnotation, &MouseAnnotation::reset);
-    connect(d->annotator, &PageViewAnnotator::requestOpenFile, this, &PageView::requestOpenFile);
+    connect(d->annotator, &PageViewAnnotator::requestOpenNewlySignedFile, this, &PageView::requestOpenNewlySignedFile);
     d->annotator->setupActions(ac);
 }
 
@@ -872,7 +842,7 @@ void PageView::openAnnotationWindow(Okular::Annotation *annotation, int pageNumb
 
     // find the annot window
     AnnotWindow *existWindow = nullptr;
-    for (AnnotWindow *aw : qAsConst(d->m_annowindows)) {
+    for (AnnotWindow *aw : std::as_const(d->m_annowindows)) {
         if (aw->annotation() == annotation) {
             existWindow = aw;
             break;
@@ -1050,7 +1020,7 @@ QMimeData *PageView::getTableContents() const
                 selText += QLatin1Char('\t');
             }
             QString txt;
-            for (const TableSelectionPart &tsp : qAsConst(d->tableSelectionParts)) {
+            for (const TableSelectionPart &tsp : std::as_const(d->tableSelectionParts)) {
                 // first, crop the cell to this part
                 if (!tsp.rectInSelection.intersects(cell)) {
                     continue;
@@ -1132,10 +1102,10 @@ void PageView::copyTextSelection() const
 
 void PageView::selectAll()
 {
-    for (const PageViewItem *item : qAsConst(d->items)) {
-        Okular::RegularAreaRect *area = textSelectionForItem(item);
+    for (const PageViewItem *item : std::as_const(d->items)) {
+        std::unique_ptr<Okular::RegularAreaRect> area = textSelectionForItem(item);
         d->pagesWithTextSelection.insert(item->pageNumber());
-        d->document->setPageTextSelection(item->pageNumber(), area, palette().color(QPalette::Active, QPalette::Highlight));
+        d->document->setPageTextSelection(item->pageNumber(), std::move(area), palette().color(QPalette::Active, QPalette::Highlight));
     }
 }
 
@@ -1197,7 +1167,7 @@ void PageView::notifySetup(const QVector<Okular::Page *> &pageSet, int setupFlag
                 // around so we can look for the new ones using unique ids, etc
                 d->mouseAnnotation->updateAnnotationPointers();
 
-                for (AnnotWindow *aw : qAsConst(d->m_annowindows)) {
+                for (AnnotWindow *aw : std::as_const(d->m_annowindows)) {
                     Okular::Annotation *newA = d->document->page(aw->pageNumber())->annotation(aw->annotation()->uniqueName());
                     aw->updateAnnotation(newA);
                 }
@@ -1374,6 +1344,7 @@ void PageView::updateActionState(bool haspages, bool hasformwidgets)
     if (d->aSpeakDoc) {
         const bool enablettsactions = haspages ? Okular::Settings::useTTS() : false;
         d->aSpeakDoc->setEnabled(enablettsactions);
+        d->aSpeakDocFromPage->setEnabled(enablettsactions);
         d->aSpeakPage->setEnabled(enablettsactions);
     }
 #endif
@@ -1443,7 +1414,7 @@ void PageView::slotRealNotifyViewportChanged(bool smoothMove)
     // find PageViewItem matching the viewport description
     const Okular::DocumentViewport &vp = d->document->viewport();
     const PageViewItem *item = nullptr;
-    for (const PageViewItem *tmpItem : qAsConst(d->items)) {
+    for (const PageViewItem *tmpItem : std::as_const(d->items)) {
         if (tmpItem->pageNumber() == vp.pageNumber) {
             item = tmpItem;
             break;
@@ -1526,7 +1497,7 @@ void PageView::notifyPageChanged(int pageNumber, int changedFlags)
     }
 
     // iterate over visible items: if page(pageNumber) is one of them, repaint it
-    for (const PageViewItem *visibleItem : qAsConst(d->visibleItems)) {
+    for (const PageViewItem *visibleItem : std::as_const(d->visibleItems)) {
         if (visibleItem->pageNumber() == pageNumber && visibleItem->isVisible()) {
             // update item's rectangle plus the little outline
             QRect expandedRect = visibleItem->croppedGeometry();
@@ -1568,14 +1539,14 @@ bool PageView::canUnloadPixmap(int pageNumber) const
 {
     if (Okular::SettingsCore::memoryLevel() == Okular::SettingsCore::EnumMemoryLevel::Low || Okular::SettingsCore::memoryLevel() == Okular::SettingsCore::EnumMemoryLevel::Normal) {
         // if the item is visible, forbid unloading
-        for (const PageViewItem *visibleItem : qAsConst(d->visibleItems)) {
+        for (const PageViewItem *visibleItem : std::as_const(d->visibleItems)) {
             if (visibleItem->pageNumber() == pageNumber) {
                 return false;
             }
         }
     } else {
         // forbid unloading of the visible items, and of the previous and next
-        for (const PageViewItem *visibleItem : qAsConst(d->visibleItems)) {
+        for (const PageViewItem *visibleItem : std::as_const(d->visibleItems)) {
             if (abs(visibleItem->pageNumber() - pageNumber) <= 1) {
                 return false;
             }
@@ -1769,18 +1740,14 @@ bool PageView::gestureEvent(QGestureEvent *event)
             vanillaZoom = d->zoomFactor;
             d->pinchZoomActive = true;
             d->scroller->handleInput(QScroller::InputRelease, QPointF());
+            d->scroller->stop();
         }
 
         const QPinchGesture::ChangeFlags changeFlags = pinch->changeFlags();
 
         // Zoom
         if (pinch->changeFlags() & QPinchGesture::ScaleFactorChanged) {
-            d->zoomFactor = vanillaZoom * pinch->totalScaleFactor();
-
-            d->blockPixmapsRequest = true;
-            updateZoom(ZoomRefreshCurrent);
-            d->blockPixmapsRequest = false;
-            viewport()->update();
+            zoomWithFixedCenter(ZoomRefreshCurrent, mapFromGlobal(pinch->centerPoint().toPoint()), vanillaZoom * pinch->totalScaleFactor());
         }
 
         // Count the number of 90-degree rotations we did since the start of the pinch gesture.
@@ -1801,9 +1768,10 @@ bool PageView::gestureEvent(QGestureEvent *event)
             }
         }
 
-        if (pinch->state() == Qt::GestureFinished) {
+        if (pinch->state() == Qt::GestureFinished || pinch->state() == Qt::GestureCanceled) {
             rotations = 0;
             d->pinchZoomActive = false;
+            d->remainingScroll = QPointF(0.0, 0.0);
         }
 
         return true;
@@ -1915,7 +1883,7 @@ void PageView::paintEvent(QPaintEvent *pe)
                 pixmapPainter.drawRect(selectionRect.adjusted(0, 0, -1, -1));
             }
             // 2b) Layer 1b: paint (blend) transparent selection (table)
-            for (const TableSelectionPart &tsp : qAsConst(d->tableSelectionParts)) {
+            for (const TableSelectionPart &tsp : std::as_const(d->tableSelectionParts)) {
                 QRect selectionPartRect = tsp.rectInItem.geometry(tsp.item->uncroppedWidth(), tsp.item->uncroppedHeight());
                 selectionPartRect.translate(tsp.item->uncroppedGeometry().topLeft());
                 QRect selectionPartRectInternal = selectionPartRect;
@@ -1974,7 +1942,7 @@ void PageView::paintEvent(QPaintEvent *pe)
                 screenPainter.drawRect(selectionRect);
             }
             // 2b) Layer 1b: paint opaque selection (table)
-            for (const TableSelectionPart &tsp : qAsConst(d->tableSelectionParts)) {
+            for (const TableSelectionPart &tsp : std::as_const(d->tableSelectionParts)) {
                 QRect selectionPartRect = tsp.rectInItem.geometry(tsp.item->uncroppedWidth(), tsp.item->uncroppedHeight());
                 selectionPartRect.translate(tsp.item->uncroppedGeometry().topLeft());
                 QRect selectionPartRectInternal = selectionPartRect;
@@ -2010,19 +1978,19 @@ void PageView::drawTableDividers(QPainter *screenPainter)
             p.setStyle(Qt::DashLine);
             screenPainter->setPen(p);
         }
-        for (const TableSelectionPart &tsp : qAsConst(d->tableSelectionParts)) {
+        for (const TableSelectionPart &tsp : std::as_const(d->tableSelectionParts)) {
             QRect selectionPartRect = tsp.rectInItem.geometry(tsp.item->uncroppedWidth(), tsp.item->uncroppedHeight());
             selectionPartRect.translate(tsp.item->uncroppedGeometry().topLeft());
             QRect selectionPartRectInternal = selectionPartRect;
             selectionPartRectInternal.adjust(1, 1, -1, -1);
-            for (double col : qAsConst(d->tableSelectionCols)) {
+            for (double col : std::as_const(d->tableSelectionCols)) {
                 if (col >= tsp.rectInSelection.left && col <= tsp.rectInSelection.right) {
                     col = (col - tsp.rectInSelection.left) / (tsp.rectInSelection.right - tsp.rectInSelection.left);
                     const int x = selectionPartRect.left() + col * selectionPartRect.width() + 0.5;
                     screenPainter->drawLine(x, selectionPartRectInternal.top(), x, selectionPartRectInternal.top() + selectionPartRectInternal.height());
                 }
             }
-            for (double row : qAsConst(d->tableSelectionRows)) {
+            for (double row : std::as_const(d->tableSelectionRows)) {
                 if (row >= tsp.rectInSelection.top && row <= tsp.rectInSelection.bottom) {
                     row = (row - tsp.rectInSelection.top) / (tsp.rectInSelection.bottom - tsp.rectInSelection.top);
                     const int y = selectionPartRect.top() + row * selectionPartRect.height() + 0.5;
@@ -2057,8 +2025,14 @@ void PageView::resizeEvent(QResizeEvent *e)
         return;
     }
 
-    // start a timer that will refresh the pixmap after 0.2s
-    d->delayResizeEventTimer->start(200);
+    if (d->pinchZoomActive) {
+        // if we make a continuous zooming with pinch gesture or mouse, we call delayedResizeEvent() directly.
+        delayedResizeEvent();
+    } else {
+        // start a timer that will refresh the pixmap after 0.2s
+        d->delayResizeEventTimer->start(200);
+    }
+
     d->verticalScrollBarVisible = verticalScrollBar()->isVisible();
     d->horizontalScrollBarVisible = horizontalScrollBar()->isVisible();
 }
@@ -2078,10 +2052,12 @@ void PageView::keyPressEvent(QKeyEvent *e)
     }
 
     // move/scroll page by using keys
+    // When the shift key is held down, scroll ten times faster
+    int stepsize = (e->modifiers() & Qt::ShiftModifier) ? 10 : 1;
     switch (e->key()) {
     case Qt::Key_J:
     case Qt::Key_Down:
-        slotScrollDown(1 /* go down 1 step */);
+        slotScrollDown(stepsize /* go down 1 step */);
         break;
 
     case Qt::Key_PageDown:
@@ -2090,7 +2066,7 @@ void PageView::keyPressEvent(QKeyEvent *e)
 
     case Qt::Key_K:
     case Qt::Key_Up:
-        slotScrollUp(1 /* go up 1 step */);
+        slotScrollUp(stepsize /* go up 1 step */);
         break;
 
     case Qt::Key_PageUp:
@@ -2105,7 +2081,7 @@ void PageView::keyPressEvent(QKeyEvent *e)
             int next_page = d->document->currentPage() - viewColumns();
             d->document->setViewportPage(next_page);
         } else {
-            d->scroller->scrollTo(d->scroller->finalPosition() + QPoint(-horizontalScrollBar()->singleStep(), 0), d->currentShortScrollDuration);
+            d->scroller->scrollTo(d->scroller->finalPosition() + QPoint(-stepsize * horizontalScrollBar()->singleStep(), 0), d->currentShortScrollDuration);
         }
         break;
     case Qt::Key_Right:
@@ -2115,13 +2091,13 @@ void PageView::keyPressEvent(QKeyEvent *e)
             int next_page = d->document->currentPage() + viewColumns();
             d->document->setViewportPage(next_page);
         } else {
-            d->scroller->scrollTo(d->scroller->finalPosition() + QPoint(horizontalScrollBar()->singleStep(), 0), d->currentShortScrollDuration);
+            d->scroller->scrollTo(d->scroller->finalPosition() + QPoint(stepsize * horizontalScrollBar()->singleStep(), 0), d->currentShortScrollDuration);
         }
         break;
     case Qt::Key_Escape:
         Q_EMIT escPressed();
         selectionClear(d->tableDividersGuessed ? ClearOnlyDividers : ClearAllSelection);
-        d->mousePressPos = QPoint();
+        d->mousePressPos = QPointF();
         if (d->aPrevAction) {
             d->aPrevAction->trigger();
             d->aPrevAction = nullptr;
@@ -2202,7 +2178,7 @@ void PageView::tabletEvent(QTabletEvent *e)
         // accept the event, otherwise it comes back as a mouse event
         e->accept();
 
-        const QPoint eventPos = contentAreaPoint(e->pos());
+        const QPointF eventPos = contentAreaPoint(e->position());
         PageViewItem *pageItem = pickItemOnPoint(eventPos.x(), eventPos.y());
         const QPoint localOriginInGlobal = mapToGlobal(QPoint(0, 0));
 
@@ -2235,7 +2211,7 @@ void PageView::continuousZoomEnd()
 
 void PageView::mouseMoveEvent(QMouseEvent *e)
 {
-    d->previousMouseMovePos = e->globalPos();
+    d->previousMouseMovePos = e->globalPosition();
 
     // don't perform any mouse action when no document is shown
     if (d->items.isEmpty()) {
@@ -2244,8 +2220,8 @@ void PageView::mouseMoveEvent(QMouseEvent *e)
 
     // if holding mouse mid button, perform zoom
     if (e->buttons() & Qt::MiddleButton) {
-        int deltaY = d->mouseMidLastY - e->globalPos().y();
-        d->mouseMidLastY = e->globalPos().y();
+        int deltaY = d->mouseMidLastY - e->globalPosition().y();
+        d->mouseMidLastY = e->globalPosition().y();
 
         const float upperZoomLimit = d->document->supportsTiles() ? 99.99 : 3.99;
 
@@ -2255,7 +2231,7 @@ void PageView::mouseMoveEvent(QMouseEvent *e)
             wrapEdges.setFlag(Qt::TopEdge, d->zoomFactor < upperZoomLimit);
             wrapEdges.setFlag(Qt::BottomEdge, d->zoomFactor > 0.101);
 
-            deltaY += CursorWrapHelper::wrapCursor(e->globalPos(), wrapEdges).y();
+            deltaY += CursorWrapHelper::wrapCursor(e->globalPosition().toPoint(), wrapEdges).y();
         }
 
         // update zoom level, perform zoom and redraw
@@ -2314,7 +2290,7 @@ void PageView::mouseMoveEvent(QMouseEvent *e)
             }
         } else if (rightButton && !d->mousePressPos.isNull() && d->aMouseSelect) {
             // if mouse moves 5 px away from the press point, switch to 'selection'
-            int deltaX = d->mousePressPos.x() - e->globalPos().x(), deltaY = d->mousePressPos.y() - e->globalPos().y();
+            qreal deltaX = d->mousePressPos.x() - e->globalPosition().x(), deltaY = d->mousePressPos.y() - e->globalPosition().y();
             if (deltaX > 5 || deltaX < -5 || deltaY > 5 || deltaY < -5) {
                 d->aPrevAction = d->aMouseNormal;
                 d->aMouseSelect->trigger();
@@ -2381,7 +2357,7 @@ void PageView::mousePressEvent(QMouseEvent *e)
 
     // if pressing mid mouse button while not doing other things, begin 'continuous zoom' mode
     if (e->button() == Qt::MiddleButton) {
-        d->mouseMidLastY = e->globalPos().y();
+        d->mouseMidLastY = e->globalPosition().y();
         setCursor(Qt::SizeVerCursor);
         CursorWrapHelper::startDrag();
         return;
@@ -2408,7 +2384,7 @@ void PageView::mousePressEvent(QMouseEvent *e)
     }
 
     // update press / 'start drag' mouse position
-    d->mousePressPos = e->globalPos();
+    d->mousePressPos = e->globalPosition();
     CursorWrapHelper::startDrag();
 
     // handle mode dependent mouse press actions
@@ -2464,7 +2440,7 @@ void PageView::mousePressEvent(QMouseEvent *e)
                 selectionStart(eventPos, palette().color(QPalette::Active, QPalette::Highlight).lighter(120), false);
             } else {
                 QRect updatedRect;
-                for (const TableSelectionPart &tsp : qAsConst(d->tableSelectionParts)) {
+                for (const TableSelectionPart &tsp : std::as_const(d->tableSelectionParts)) {
                     QRect selectionPartRect = tsp.rectInItem.geometry(tsp.item->uncroppedWidth(), tsp.item->uncroppedHeight());
                     selectionPartRect.translate(tsp.item->uncroppedGeometry().topLeft());
 
@@ -2545,7 +2521,7 @@ void PageView::mousePressEvent(QMouseEvent *e)
                 copyToClipboard->setText(i18n("Copy forbidden by DRM"));
             }
 
-            QAction *choice = menu.exec(e->globalPos());
+            const QAction *choice = menu.exec(e->globalPosition().toPoint());
             if (choice == copyToClipboard) {
                 copyTextSelection();
             }
@@ -2579,7 +2555,7 @@ void PageView::mouseReleaseEvent(QMouseEvent *e)
     if (d->items.isEmpty()) {
         // ..except for right Clicks (emitted even it viewport is empty)
         if (e->button() == Qt::RightButton) {
-            Q_EMIT rightClick(nullptr, e->globalPos());
+            Q_EMIT rightClick(nullptr, e->globalPosition().toPoint());
         }
         return;
     }
@@ -2611,11 +2587,11 @@ void PageView::mouseReleaseEvent(QMouseEvent *e)
         }
 
         PageViewItem *pageItem = pickItemOnPoint(eventPos.x(), eventPos.y());
-        const QPoint pressPos = contentAreaPoint(mapFromGlobal(d->mousePressPos));
+        const QPointF pressPos = contentAreaPoint(mapFromGlobal(d->mousePressPos));
         const PageViewItem *pageItemPressPos = pickItemOnPoint(pressPos.x(), pressPos.y());
 
         // if the mouse has not moved since the press, that's a -click-
-        if (leftButton && pageItem && pageItem == pageItemPressPos && ((d->mousePressPos - e->globalPos()).manhattanLength() < QApplication::startDragDistance())) {
+        if (leftButton && pageItem && pageItem == pageItemPressPos && ((d->mousePressPos - e->globalPosition()).manhattanLength() < QApplication::startDragDistance())) {
             if (!mouseReleaseOverLink(d->mouseOverLinkObject) && (e->modifiers() == Qt::ShiftModifier)) {
                 const double nX = pageItem->absToPageX(eventPos.x());
                 const double nY = pageItem->absToPageY(eventPos.y());
@@ -2646,7 +2622,7 @@ void PageView::mouseReleaseEvent(QMouseEvent *e)
                 }
             }
         } else if (rightButton && !d->mouseAnnotation->isModified()) {
-            if (pageItem && pageItem == pageItemPressPos && ((d->mousePressPos - e->globalPos()).manhattanLength() < QApplication::startDragDistance())) {
+            if (pageItem && pageItem == pageItemPressPos && ((d->mousePressPos - e->globalPosition()).manhattanLength() < QApplication::startDragDistance())) {
                 QMenu *menu = createProcessLinkMenu(pageItem, eventPos);
 
                 const QRect &itemRect = pageItem->uncroppedGeometry();
@@ -2674,7 +2650,7 @@ void PageView::mouseReleaseEvent(QMouseEvent *e)
                 }
 
                 if (menu) {
-                    menu->exec(e->globalPos());
+                    menu->exec(e->globalPosition().toPoint());
                     menu->deleteLater();
                 } else {
                     // a link can move us to another page or even to another document, there's no point in trying to
@@ -2685,13 +2661,13 @@ void PageView::mouseReleaseEvent(QMouseEvent *e)
                     } else {
                         // right click (if not within 5 px of the press point, the mode
                         // had been already changed to 'Selection' instead of 'Normal')
-                        Q_EMIT rightClick(pageItem->page(), e->globalPos());
+                        Q_EMIT rightClick(pageItem->page(), e->globalPosition().toPoint());
                     }
                 }
             } else {
                 // right click (if not within 5 px of the press point, the mode
                 // had been already changed to 'Selection' instead of 'Normal')
-                Q_EMIT rightClick(pageItem ? pageItem->page() : nullptr, e->globalPos());
+                Q_EMIT rightClick(pageItem ? pageItem->page() : nullptr, e->globalPosition().toPoint());
             }
         }
     } break;
@@ -2742,7 +2718,7 @@ void PageView::mouseReleaseEvent(QMouseEvent *e)
         if (rightButton && !d->mouseSelecting) {
             break;
         }
-        PageViewItem *pageItem = pickItemOnPoint(eventPos.x(), eventPos.y());
+        const PageViewItem *pageItem = pickItemOnPoint(eventPos.x(), eventPos.y());
         // ensure end point rests within a page, or ignore
         if (!pageItem) {
             break;
@@ -2798,8 +2774,8 @@ void PageView::mouseReleaseEvent(QMouseEvent *e)
 
         // if mouse is released and selection is null this is a rightClick
         if (rightButton && !d->mouseSelecting) {
-            PageViewItem *pageItem = pickItemOnPoint(eventPos.x(), eventPos.y());
-            Q_EMIT rightClick(pageItem ? pageItem->page() : nullptr, e->globalPos());
+            const PageViewItem *pageItem = pickItemOnPoint(eventPos.x(), eventPos.y());
+            Q_EMIT rightClick(pageItem ? pageItem->page() : nullptr, e->globalPosition().toPoint());
             break;
         }
 
@@ -2823,7 +2799,7 @@ void PageView::mouseReleaseEvent(QMouseEvent *e)
         if (d->document->supportsSearching()) {
             // grab text in selection by extracting it from all intersected pages
             const Okular::Page *okularPage = nullptr;
-            for (const PageViewItem *item : qAsConst(d->items)) {
+            for (const PageViewItem *item : std::as_const(d->items)) {
                 if (!item->isVisible()) {
                     continue;
                 }
@@ -2874,10 +2850,10 @@ void PageView::mouseReleaseEvent(QMouseEvent *e)
                 addWebShortcutsMenu(&menu, selectedText);
             }
         }
-        menu.addAction(new OKMenuTitle(&menu, i18n("Image (%1 by %2 pixels)", selectionRect.width(), selectionRect.height())));
+        menu.addAction(new OKMenuTitle(&menu, i18n("Image (%1 × %2 pixels)", selectionRect.width(), selectionRect.height())));
         imageToClipboard = menu.addAction(QIcon::fromTheme(QStringLiteral("image-x-generic")), i18n("Copy to Clipboard"));
-        imageToFile = menu.addAction(QIcon::fromTheme(QStringLiteral("document-save")), i18n("Save to File..."));
-        QAction *choice = menu.exec(e->globalPos());
+        imageToFile = menu.addAction(QIcon::fromTheme(QStringLiteral("document-save")), i18n("Save to File…"));
+        const QAction *choice = menu.exec(e->globalPosition().toPoint());
         // check if the user really selected an action
         if (choice) {
             // IMAGE operation chosen
@@ -2896,7 +2872,7 @@ void PageView::mouseReleaseEvent(QMouseEvent *e)
                     if (cb->supportsSelection()) {
                         cb->setPixmap(copyPix, QClipboard::Selection);
                     }
-                    d->messageWindow->display(i18n("Image [%1x%2] copied to clipboard.", copyPix.width(), copyPix.height()));
+                    d->messageWindow->display(i18n("Image [%1 × %2] copied to clipboard.", copyPix.width(), copyPix.height()));
                 } else if (choice == imageToFile) {
                     // [3] save pixmap to file
                     QString fileName = QFileDialog::getSaveFileName(this, i18n("Save file"), QString(), i18n("Images (*.png *.jpeg)"));
@@ -2912,7 +2888,7 @@ void PageView::mouseReleaseEvent(QMouseEvent *e)
                             type = mime.name().section(QLatin1Char('/'), -1).toUpper();
                         }
                         copyPix.save(fileName, qPrintable(type));
-                        d->messageWindow->display(i18n("Image [%1x%2] saved to %3 file.", copyPix.width(), copyPix.height(), type));
+                        d->messageWindow->display(i18n("Image [%1 × %2] saved to %3 file.", copyPix.width(), copyPix.height(), type));
                     }
                 }
             }
@@ -2953,8 +2929,8 @@ void PageView::mouseReleaseEvent(QMouseEvent *e)
 
         // if mouse is released and selection is null this is a rightClick
         if (rightButton && !d->mouseSelecting) {
-            PageViewItem *pageItem = pickItemOnPoint(eventPos.x(), eventPos.y());
-            Q_EMIT rightClick(pageItem ? pageItem->page() : nullptr, e->globalPos());
+            const PageViewItem *pageItem = pickItemOnPoint(eventPos.x(), eventPos.y());
+            Q_EMIT rightClick(pageItem ? pageItem->page() : nullptr, e->globalPosition().toPoint());
             break;
         }
 
@@ -2972,7 +2948,7 @@ void PageView::mouseReleaseEvent(QMouseEvent *e)
             // break up the selection into page-relative pieces
             d->tableSelectionParts.clear();
             const Okular::Page *okularPage = nullptr;
-            for (PageViewItem *item : qAsConst(d->items)) {
+            for (PageViewItem *item : std::as_const(d->items)) {
                 if (!item->isVisible()) {
                     continue;
                 }
@@ -3083,7 +3059,7 @@ void PageView::mouseReleaseEvent(QMouseEvent *e)
                 if (menu) {
                     menu->setObjectName(QStringLiteral("PopupMenu"));
 
-                    QAction *choice = menu->exec(e->globalPos());
+                    const QAction *choice = menu->exec(e->globalPosition().toPoint());
                     // check if the user really selected an action
                     if (choice) {
                         if (choice == textToClipboard) {
@@ -3094,7 +3070,9 @@ void PageView::mouseReleaseEvent(QMouseEvent *e)
                             d->tts()->say(text);
 #endif
                         } else if (choice == httpLink) {
-                            new KRun(QUrl(url), this);
+                            auto *job = new KIO::OpenUrlJob(QUrl(url));
+                            job->setUiDelegate(KIO::createDefaultJobUiDelegate(KJobUiDelegate::AutoHandlingEnabled, this));
+                            job->start();
                         }
                     }
 
@@ -3106,14 +3084,14 @@ void PageView::mouseReleaseEvent(QMouseEvent *e)
     }
 
     // reset mouse press / 'drag start' position
-    d->mousePressPos = QPoint();
+    d->mousePressPos = QPointF();
 }
 
 void PageView::guessTableDividers()
 {
     QList<QPair<double, int>> colTicks, rowTicks, colSelectionTicks, rowSelectionTicks;
 
-    for (const TableSelectionPart &tsp : qAsConst(d->tableSelectionParts)) {
+    for (const TableSelectionPart &tsp : std::as_const(d->tableSelectionParts)) {
         // add ticks for the edges of this area...
         colSelectionTicks.append(qMakePair(tsp.rectInSelection.left, +1));
         colSelectionTicks.append(qMakePair(tsp.rectInSelection.right, -1));
@@ -3125,13 +3103,12 @@ void PageView::guessTableDividers()
         rects.append(tsp.rectInItem);
         const Okular::TextEntity::List words = tsp.item->page()->words(&rects, Okular::TextPage::CentralPixelTextAreaInclusionBehaviour);
 
-        for (const Okular::TextEntity *te : words) {
-            if (te->text().isEmpty()) {
-                delete te;
+        for (const Okular::TextEntity &te : words) {
+            if (te.text().isEmpty()) {
                 continue;
             }
 
-            Okular::NormalizedRect wordArea = *te->area();
+            Okular::NormalizedRect wordArea = te.area();
 
             // convert it from item coordinates to part coordinates
             wordArea.left -= tsp.rectInItem.left;
@@ -3158,8 +3135,6 @@ void PageView::guessTableDividers()
             colTicks.append(qMakePair(wordArea.right, -1));
             rowTicks.append(qMakePair(wordArea.top, +1));
             rowTicks.append(qMakePair(wordArea.bottom, -1));
-
-            delete te;
         }
     }
 
@@ -3212,7 +3187,7 @@ void PageView::mouseDoubleClickEvent(QMouseEvent *e)
 {
     if (e->button() == Qt::LeftButton) {
         const QPoint eventPos = contentAreaPoint(e->pos());
-        PageViewItem *pageItem = pickItemOnPoint(eventPos.x(), eventPos.y());
+        const PageViewItem *pageItem = pickItemOnPoint(eventPos.x(), eventPos.y());
         if (pageItem) {
             // find out normalized mouse coords inside current item
             double nX = pageItem->absToPageX(eventPos.x());
@@ -3221,10 +3196,10 @@ void PageView::mouseDoubleClickEvent(QMouseEvent *e)
             if (d->mouseMode == Okular::Settings::EnumMouseMode::TextSelect) {
                 textSelectionClear();
 
-                Okular::RegularAreaRect *wordRect = pageItem->page()->wordAt(Okular::NormalizedPoint(nX, nY));
+                std::unique_ptr<Okular::RegularAreaRect> wordRect = pageItem->page()->wordAt(Okular::NormalizedPoint(nX, nY));
                 if (wordRect) {
                     // TODO words with hyphens across pages
-                    d->document->setPageTextSelection(pageItem->pageNumber(), wordRect, palette().color(QPalette::Active, QPalette::Highlight));
+                    d->document->setPageTextSelection(pageItem->pageNumber(), std::move(wordRect), palette().color(QPalette::Active, QPalette::Highlight));
                     d->pagesWithTextSelection << pageItem->pageNumber();
                     if (d->document->isAllowed(Okular::AllowCopy)) {
                         const QString text = d->selectedText();
@@ -3262,11 +3237,39 @@ void PageView::wheelEvent(QWheelEvent *e)
 
     int delta = e->angleDelta().y(), vScroll = verticalScrollBar()->value();
     e->accept();
+
     if ((e->modifiers() & Qt::ControlModifier) == Qt::ControlModifier) {
-        continuousZoom(delta);
-    } else {
-        if (delta <= -QWheelEvent::DefaultDeltasPerStep && !getContinuousMode() && vScroll == verticalScrollBar()->maximum()) {
-            // go to next page
+        // Ctrl key is pressed, perform zoom instead of scroll
+
+        // If left click is pressed while doing Ctrl+Wheel, we must temporarily fake a release else
+        // QScroller will ignore scrollTo calls which are are required to properly center
+        // the view on the mouse pointer instead of the middle of the viewport.
+        bool isDragging = d->scroller->state() == QScroller::Pressed || d->scroller->state() == QScroller::Dragging;
+
+        if (isDragging) {
+            d->scroller->handleInput(QScroller::InputRelease, e->position(), e->timestamp() - 1);
+        }
+
+        float newZoom = d->zoomFactor * (1.0 + (delta / 500.0));
+        zoomWithFixedCenter(ZoomRefreshCurrent, e->position(), newZoom);
+
+        if (isDragging) {
+            d->scroller->handleInput(QScroller::InputPress, e->position(), e->timestamp());
+        }
+
+        // remainingScroll is tracking the distance between where we wanted to zoom in and the real center.
+        // This error can exist because of trying to zoom out near the border of a page.
+        // With Ctrl + wheel, there is no start or end of zooming, so always reset remaningScroll.
+        d->remainingScroll = QPointF(0.0, 0.0);
+        return;
+    }
+
+    // Perform scroll
+    if (!getContinuousMode() && vScroll == verticalScrollBar()->maximum() && delta < 0) {
+        d->singlePageWheelAccumulatedDelta += delta;
+        // go to next page
+        if (d->singlePageWheelAccumulatedDelta <= -QWheelEvent::DefaultDeltasPerStep) {
+            d->singlePageWheelAccumulatedDelta = 0;
             if ((int)d->document->currentPage() < d->items.count() - 1) {
                 // more optimized than document->setNextPage and then move view to top
                 Okular::DocumentViewport newViewport = d->document->viewport();
@@ -3279,8 +3282,12 @@ void PageView::wheelEvent(QWheelEvent *e)
                 d->document->setViewport(newViewport);
                 d->scroller->scrollTo(QPoint(horizontalScrollBar()->value(), verticalScrollBar()->value()), 0); // sync scroller with scrollbar
             }
-        } else if (delta >= QWheelEvent::DefaultDeltasPerStep && !getContinuousMode() && vScroll == verticalScrollBar()->minimum()) {
-            // go to prev page
+        }
+    } else if (!getContinuousMode() && vScroll == verticalScrollBar()->minimum() && delta > 0) {
+        d->singlePageWheelAccumulatedDelta += delta;
+        // go to prev page
+        if (d->singlePageWheelAccumulatedDelta >= QWheelEvent::DefaultDeltasPerStep) {
+            d->singlePageWheelAccumulatedDelta = 0;
             if (d->document->currentPage() > 0) {
                 // more optimized than document->setPrevPage and then move view to bottom
                 Okular::DocumentViewport newViewport = d->document->viewport();
@@ -3293,21 +3300,22 @@ void PageView::wheelEvent(QWheelEvent *e)
                 d->document->setViewport(newViewport);
                 d->scroller->scrollTo(QPoint(horizontalScrollBar()->value(), verticalScrollBar()->value()), 0); // sync scroller with scrollbar
             }
-        } else {
-            // When the shift key is held down, scroll ten times faster
-            int multiplier = e->modifiers() & Qt::ShiftModifier ? 10 : 1;
+        }
+    } else {
+        d->singlePageWheelAccumulatedDelta = 0;
+        // When the shift key is held down, scroll ten times faster
+        int multiplier = (e->modifiers() & Qt::ShiftModifier) ? 10 : 1;
 
-            if (delta != 0 && delta % QWheelEvent::DefaultDeltasPerStep == 0) {
-                // number of scroll wheel steps Qt gives to us at the same time
-                int count = abs(delta / QWheelEvent::DefaultDeltasPerStep) * multiplier;
-                if (delta < 0) {
-                    slotScrollDown(count);
-                } else {
-                    slotScrollUp(count);
-                }
+        if (delta != 0 && delta % QWheelEvent::DefaultDeltasPerStep == 0) {
+            // number of scroll wheel steps Qt gives to us at the same time
+            int count = abs(delta / QWheelEvent::DefaultDeltasPerStep) * multiplier;
+            if (delta < 0) {
+                slotScrollDown(count);
             } else {
-                d->scroller->scrollTo(d->scroller->finalPosition() - e->angleDelta() * multiplier, 0);
+                slotScrollUp(count);
             }
+        } else {
+            d->scroller->scrollTo(d->scroller->finalPosition() - e->angleDelta() * multiplier, 0);
         }
     }
 }
@@ -3324,7 +3332,7 @@ bool PageView::viewportEvent(QEvent *e)
             d->mouseAnnotation->routeTooltipEvent(he);
         } else {
             const QPoint eventPos = contentAreaPoint(he->pos());
-            PageViewItem *pageItem = pickItemOnPoint(eventPos.x(), eventPos.y());
+            const PageViewItem *pageItem = pickItemOnPoint(eventPos.x(), eventPos.y());
             const Okular::ObjectRect *rect = nullptr;
             const Okular::Action *link = nullptr;
             if (pageItem) {
@@ -3371,13 +3379,13 @@ void PageView::scrollContentsBy(int dx, int dy)
 }
 // END widget events
 
-QList<Okular::RegularAreaRect *> PageView::textSelections(const QPoint start, const QPoint end, int &firstpage)
+std::vector<std::unique_ptr<Okular::RegularAreaRect>> PageView::textSelections(const QPoint start, const QPoint end, int &firstpage)
 {
     firstpage = -1;
-    QList<Okular::RegularAreaRect *> ret;
+    std::vector<std::unique_ptr<Okular::RegularAreaRect>> ret;
     QSet<int> affectedItemsSet;
-    QRect selectionRect = QRect(start, end).normalized();
-    for (const PageViewItem *item : qAsConst(d->items)) {
+    QRect selectionRect = QRect::span(start, end);
+    for (const PageViewItem *item : std::as_const(d->items)) {
         if (item->isVisible() && selectionRect.intersects(item->croppedGeometry())) {
             affectedItemsSet.insert(item->pageNumber());
         }
@@ -3392,7 +3400,7 @@ QList<Okular::RegularAreaRect *> PageView::textSelections(const QPoint start, co
 
         int tmpmin = d->document->pages();
         int tmpmax = 0;
-        for (const int p : qAsConst(affectedItemsSet)) {
+        for (const int p : std::as_const(affectedItemsSet)) {
             if (p < tmpmin) {
                 tmpmin = p;
             }
@@ -3401,9 +3409,9 @@ QList<Okular::RegularAreaRect *> PageView::textSelections(const QPoint start, co
             }
         }
 
-        PageViewItem *a = pickItemOnPoint((int)(direction_ne_sw ? selectionRect.right() : selectionRect.left()), (int)selectionRect.top());
+        const PageViewItem *a = pickItemOnPoint((int)(direction_ne_sw ? selectionRect.right() : selectionRect.left()), (int)selectionRect.top());
         int min = a && (a->pageNumber() != tmpmax) ? a->pageNumber() : tmpmin;
-        PageViewItem *b = pickItemOnPoint((int)(direction_ne_sw ? selectionRect.left() : selectionRect.right()), (int)selectionRect.bottom());
+        const PageViewItem *b = pickItemOnPoint((int)(direction_ne_sw ? selectionRect.left() : selectionRect.right()), (int)selectionRect.bottom());
         int max = b && (b->pageNumber() != tmpmin) ? b->pageNumber() : tmpmax;
 
         QList<int> affectedItemsIds;
@@ -3416,27 +3424,27 @@ QList<Okular::RegularAreaRect *> PageView::textSelections(const QPoint start, co
         firstpage = affectedItemsIds.first();
 
         if (affectedItemsIds.count() == 1) {
-            PageViewItem *item = d->items[affectedItemsIds.first()];
+            const PageViewItem *item = d->items[affectedItemsIds.first()];
             selectionRect.translate(-item->uncroppedGeometry().topLeft());
-            ret.append(textSelectionForItem(item, direction_ne_sw ? selectionRect.topRight() : selectionRect.topLeft(), direction_ne_sw ? selectionRect.bottomLeft() : selectionRect.bottomRight()));
+            ret.push_back(textSelectionForItem(item, direction_ne_sw ? selectionRect.topRight() : selectionRect.topLeft(), direction_ne_sw ? selectionRect.bottomLeft() : selectionRect.bottomRight()));
         } else if (affectedItemsIds.count() > 1) {
             // first item
-            PageViewItem *first = d->items[affectedItemsIds.first()];
+            const PageViewItem *first = d->items[affectedItemsIds.first()];
             QRect geom = first->croppedGeometry().intersected(selectionRect).translated(-first->uncroppedGeometry().topLeft());
-            ret.append(textSelectionForItem(first, selectionRect.bottom() > geom.height() ? (direction_ne_sw ? geom.topRight() : geom.topLeft()) : (direction_ne_sw ? geom.bottomRight() : geom.bottomLeft()), QPoint()));
+            ret.push_back(textSelectionForItem(first, selectionRect.bottom() > geom.height() ? (direction_ne_sw ? geom.topRight() : geom.topLeft()) : (direction_ne_sw ? geom.bottomRight() : geom.bottomLeft()), QPoint()));
             // last item
-            PageViewItem *last = d->items[affectedItemsIds.last()];
+            const PageViewItem *last = d->items[affectedItemsIds.last()];
             geom = last->croppedGeometry().intersected(selectionRect).translated(-last->uncroppedGeometry().topLeft());
             // the last item needs to appended at last...
-            Okular::RegularAreaRect *lastArea =
+            std::unique_ptr<Okular::RegularAreaRect> lastArea =
                 textSelectionForItem(last, QPoint(), selectionRect.bottom() > geom.height() ? (direction_ne_sw ? geom.bottomLeft() : geom.bottomRight()) : (direction_ne_sw ? geom.topLeft() : geom.topRight()));
             affectedItemsIds.removeFirst();
             affectedItemsIds.removeLast();
             // item between the two above
-            for (const int page : qAsConst(affectedItemsIds)) {
-                ret.append(textSelectionForItem(d->items[page]));
+            for (const int page : std::as_const(affectedItemsIds)) {
+                ret.push_back(textSelectionForItem(d->items[page]));
             }
-            ret.append(lastArea);
+            ret.push_back(std::move(lastArea));
         }
     }
     return ret;
@@ -3457,7 +3465,7 @@ void PageView::drawDocumentOnPainter(const QRect contentsRect, QPainter *p)
 
     // This loop draws the actual pages
     // iterate over all items painting the ones intersecting contentsRect
-    for (const PageViewItem *item : qAsConst(d->items)) {
+    for (const PageViewItem *item : std::as_const(d->items)) {
         // check if a piece of the page intersects the contents rect
         if (!item->isVisible() || !item->croppedGeometry().intersects(contentsRect)) {
             continue;
@@ -3504,7 +3512,7 @@ void PageView::drawDocumentOnPainter(const QRect contentsRect, QPainter *p)
     static const int shadowWidth = 2 * dpr;
 
     // iterate over all items painting a black outline and a simple bottom/right gradient
-    for (const PageViewItem *item : qAsConst(d->items)) {
+    for (const PageViewItem *item : std::as_const(d->items)) {
         // check if a piece of the page intersects the contents rect
         if (!item->isVisible() || !item->croppedGeometry().intersects(checkRect)) {
             continue;
@@ -3652,7 +3660,7 @@ void PageView::updateItemSize(PageViewItem *item, int colWidth, int rowHeight)
 PageViewItem *PageView::pickItemOnPoint(int x, int y)
 {
     PageViewItem *item = nullptr;
-    for (PageViewItem *i : qAsConst(d->visibleItems)) {
+    for (PageViewItem *i : std::as_const(d->visibleItems)) {
         const QRect &r = i->croppedGeometry();
         if (x < r.right() && x > r.left() && y < r.bottom()) {
             if (y > r.top()) {
@@ -3668,7 +3676,7 @@ void PageView::textSelectionClear()
 {
     // something to clear
     if (!d->pagesWithTextSelection.isEmpty()) {
-        for (const int page : qAsConst(d->pagesWithTextSelection)) {
+        for (const int page : std::as_const(d->pagesWithTextSelection)) {
             d->document->setPageTextSelection(page, nullptr, QColor());
         }
         d->pagesWithTextSelection.clear();
@@ -3761,9 +3769,9 @@ void PageView::updateSelection(const QPoint pos)
     } else if (d->mouseTextSelecting) {
         scrollPosIntoView(pos);
         int first = -1;
-        const QList<Okular::RegularAreaRect *> selections = textSelections(pos, d->mouseSelectPos, first);
+        std::vector<std::unique_ptr<Okular::RegularAreaRect>> selections = textSelections(pos, d->mouseSelectPos.toPoint(), first);
         QSet<int> pagesWithSelectionSet;
-        for (int i = 0; i < selections.count(); ++i) {
+        for (size_t i = 0; i < selections.size(); ++i) {
             pagesWithSelectionSet.insert(i + first);
         }
 
@@ -3773,8 +3781,8 @@ void PageView::updateSelection(const QPoint pos)
             d->document->setPageTextSelection(p, nullptr, QColor());
         }
         // set the new selection for the selected pages
-        for (int p : qAsConst(pagesWithSelectionSet)) {
-            d->document->setPageTextSelection(p, selections[p - first], palette().color(QPalette::Active, QPalette::Highlight));
+        for (int p : std::as_const(pagesWithSelectionSet)) {
+            d->document->setPageTextSelection(p, std::move(selections[p - first]), palette().color(QPalette::Active, QPalette::Highlight));
         }
         d->pagesWithTextSelection = pagesWithSelectionSet;
     }
@@ -3802,7 +3810,7 @@ static Okular::NormalizedPoint rotateInNormRect(const QPoint rotated, const QRec
     return ret;
 }
 
-Okular::RegularAreaRect *PageView::textSelectionForItem(const PageViewItem *item, const QPoint startPoint, const QPoint endPoint)
+std::unique_ptr<Okular::RegularAreaRect> PageView::textSelectionForItem(const PageViewItem *item, const QPoint startPoint, const QPoint endPoint)
 {
     const QRect &geometry = item->uncroppedGeometry();
     Okular::NormalizedPoint startCursor(0.0, 0.0);
@@ -3821,9 +3829,9 @@ Okular::RegularAreaRect *PageView::textSelectionForItem(const PageViewItem *item
         d->document->requestTextPage(okularPage->number());
     }
 
-    Okular::RegularAreaRect *selectionArea = okularPage->textArea(&mouseTextSelectionInfo);
+    std::unique_ptr<Okular::RegularAreaRect> selectionArea = okularPage->textArea(mouseTextSelectionInfo);
 #ifdef PAGEVIEW_DEBUG
-    qCDebug(OkularUiDebug).nospace() << "text areas (" << okularPage->number() << "): " << (selectionArea ? QString::number(selectionArea->count()) : "(none)");
+    qCDebug(OkularUiDebug).nospace() << "text areas (" << okularPage->number() << "): " << (selectionArea ? QString::number(selectionArea->count()) : QStringLiteral("(none)"));
 #endif
     return selectionArea;
 }
@@ -3836,7 +3844,7 @@ void PageView::selectionClear(const ClearMode mode)
     d->tableSelectionCols.clear();
     d->tableSelectionRows.clear();
     d->tableDividersGuessed = false;
-    for (const TableSelectionPart &tsp : qAsConst(d->tableSelectionParts)) {
+    for (const TableSelectionPart &tsp : std::as_const(d->tableSelectionParts)) {
         QRect selectionPartRect = tsp.rectInItem.geometry(tsp.item->uncroppedWidth(), tsp.item->uncroppedHeight());
         selectionPartRect.translate(tsp.item->uncroppedGeometry().topLeft());
         // should check whether this is on-screen here?
@@ -4195,7 +4203,7 @@ void PageView::updateCursor(const QPoint p)
 void PageView::reloadForms()
 {
     if (d->m_formsVisible) {
-        for (PageViewItem *item : qAsConst(d->visibleItems)) {
+        for (PageViewItem *item : std::as_const(d->visibleItems)) {
             item->reloadFormWidgetsState();
         }
     }
@@ -4303,7 +4311,7 @@ void PageView::scrollTo(int x, int y, bool smoothMove)
 void PageView::toggleFormWidgets(bool on)
 {
     bool somehadfocus = false;
-    for (PageViewItem *item : qAsConst(d->items)) {
+    for (PageViewItem *item : std::as_const(d->items)) {
         const bool hadfocus = item->setFormWidgetsVisible(on);
         somehadfocus = somehadfocus || hadfocus;
     }
@@ -4460,6 +4468,90 @@ bool PageView::getContinuousMode() const
     return d->aViewContinuous ? d->aViewContinuous->isChecked() : Okular::Settings::viewContinuous();
 }
 
+void PageView::zoomWithFixedCenter(PageView::ZoomMode newZoomMode, QPointF zoomCenter, float newZoom)
+{
+    const Okular::DocumentViewport &vp = d->document->viewport();
+    Q_ASSERT(vp.pageNumber >= 0);
+
+    // determine the page below zoom center
+    const QPoint contentPos = contentAreaPoint(zoomCenter.toPoint());
+    const PageViewItem *page = pickItemOnPoint(contentPos.x(), contentPos.y());
+    const int hScrollBarMaximum = horizontalScrollBar()->maximum();
+    const int vScrollBarMaximum = verticalScrollBar()->maximum();
+
+    // if the zoom center is not over a page, use viewport page number
+    if (!page) {
+        page = d->items[vp.pageNumber];
+    }
+
+    const QRect beginGeometry = page->croppedGeometry();
+
+    QPoint offset {beginGeometry.left(), beginGeometry.top()};
+
+    const QPointF oldScroll = contentAreaPosition() - offset;
+
+    d->blockPixmapsRequest = true;
+    if (newZoom) {
+        d->zoomFactor = newZoom;
+    }
+
+    updateZoom(newZoomMode);
+    d->blockPixmapsRequest = false;
+
+    const QRect afterGeometry = page->croppedGeometry();
+    const double vpZoomY = (double)afterGeometry.height() / (double)beginGeometry.height();
+    const double vpZoomX = (double)afterGeometry.width() / (double)beginGeometry.width();
+
+    QPointF newScroll;
+    // The calculation for newScroll is taken from Gwenview class Abstractimageview::setZoom
+    newScroll.setY(vpZoomY * (oldScroll.y() + zoomCenter.y()) - (zoomCenter.y()));
+    newScroll.setX(vpZoomX * (oldScroll.x() + zoomCenter.x()) - (zoomCenter.x()));
+
+    // add the remaining scroll from the previous zoom event
+    newScroll.setY(newScroll.y() + d->remainingScroll.y() * vpZoomY);
+    newScroll.setX(newScroll.x() + d->remainingScroll.x() * vpZoomX);
+
+    // adjust newScroll to the new margins after zooming
+    offset = QPoint {afterGeometry.left(), afterGeometry.top()};
+    newScroll += offset;
+
+    // adjust newScroll for appear and disappear of the scrollbars
+    if (Okular::Settings::showScrollBars()) {
+        if (hScrollBarMaximum == 0 && horizontalScrollBar()->maximum() > 0) {
+            newScroll.setY(newScroll.y() - (horizontalScrollBar()->height() / 2.0));
+        }
+
+        if (hScrollBarMaximum > 0 && horizontalScrollBar()->maximum() == 0) {
+            newScroll.setY(newScroll.y() + (horizontalScrollBar()->height() / 2.0));
+        }
+
+        if (vScrollBarMaximum == 0 && verticalScrollBar()->maximum() > 0) {
+            newScroll.setX(newScroll.x() - (verticalScrollBar()->width() / 2.0));
+        }
+
+        if (vScrollBarMaximum > 0 && verticalScrollBar()->maximum() == 0) {
+            newScroll.setX(newScroll.x() + (verticalScrollBar()->width() / 2.0));
+        }
+    }
+
+    const int newScrollX = std::round(newScroll.x());
+    const int newScrollY = std::round(newScroll.y());
+    scrollTo(newScrollX, newScrollY, false);
+
+    viewport()->setUpdatesEnabled(true);
+    viewport()->update();
+
+    // test if target scroll position was reached, if not save
+    // the difference in d->remainingScroll for later use
+    const QPointF diffF = newScroll - contentAreaPosition();
+    if (abs(diffF.x()) < 0.5 && abs(diffF.y()) < 0.5) {
+        // scroll target reached set d->remainingScroll to 0.0
+        d->remainingScroll = QPointF(0.0, 0.0);
+    } else {
+        d->remainingScroll = diffF;
+    }
+}
+
 // BEGIN private SLOTS
 void PageView::slotRelayoutPages()
 // called by: notifySetup, viewportResizeEvent, slotViewMode, slotContinuousToggled, updateZoom
@@ -4489,7 +4581,7 @@ void PageView::slotRelayoutPages()
 
     // set all items geometry and resize contents. handle 'continuous' and 'single' modes separately
 
-    PageViewItem *currentItem = d->items[qMax(0, (int)d->document->currentPage())];
+    const PageViewItem *currentItem = d->items[qMax(0, (int)d->document->currentPage())];
 
     // Here we find out column's width and row's height to compute a table
     // so we can place widgets 'centered in virtual cells'.
@@ -4509,7 +4601,7 @@ void PageView::slotRelayoutPages()
 
     // 1) find the maximum columns width and rows height for a grid in
     // which each page must well-fit inside a cell
-    for (PageViewItem *item : qAsConst(d->items)) {
+    for (PageViewItem *item : std::as_const(d->items)) {
         // update internal page size (leaving a little margin in case of Fit* modes)
         updateItemSize(item, colWidth[cIdx] - kcolWidthMargin, viewportHeight - krowHeightMargin);
         // find row's maximum height and column's max width
@@ -4552,7 +4644,7 @@ void PageView::slotRelayoutPages()
             insertX += colWidth[i];
         }
     }
-    for (PageViewItem *item : qAsConst(d->items)) {
+    for (PageViewItem *item : std::as_const(d->items)) {
         int cWidth = colWidth[cIdx], rHeight = rowHeight[rIdx];
         if (continuousView || rIdx == pageRowIdx) {
             const bool reallyDoCenterFirst = item->pageNumber() == 0 && centerFirstPage;
@@ -4614,7 +4706,7 @@ void PageView::slotRelayoutPages()
         }
         resizeContentArea(QSize(fullWidth, fullHeight));
         // restore previous viewport if defined and updates enabled
-        if (wasUpdatesEnabled) {
+        if (wasUpdatesEnabled && !d->pinchZoomActive) {
             if (vp.pageNumber >= 0) {
                 int prevX = horizontalScrollBar()->value(), prevY = verticalScrollBar()->value();
 
@@ -4638,7 +4730,7 @@ void PageView::slotRelayoutPages()
     }
 
     // 5) update the whole viewport if updated enabled
-    if (wasUpdatesEnabled) {
+    if (wasUpdatesEnabled && !d->pinchZoomActive) {
         viewport()->update();
     }
 }
@@ -4702,7 +4794,7 @@ void PageView::slotRequestVisiblePixmaps(int newValue)
     d->visibleItems.clear();
     QList<Okular::PixmapRequest *> requestedPixmaps;
     QVector<Okular::VisiblePageRect *> visibleRects;
-    for (PageViewItem *i : qAsConst(d->items)) {
+    for (PageViewItem *i : std::as_const(d->items)) {
         const QSet<FormWidgetIface *> formWidgetsList = i->formWidgets();
         for (FormWidgetIface *fwi : formWidgetsList) {
             Okular::NormalizedRect r = fwi->rect();
@@ -4902,7 +4994,7 @@ void PageView::slotHandleWebShortcutAction()
 
 void PageView::slotConfigureWebShortcuts()
 {
-    auto *job = new KIO::CommandLauncherJob(QStringLiteral("kcmshell5"), QStringList() << QStringLiteral("webshortcuts"));
+    auto *job = new KIO::CommandLauncherJob(QStringLiteral("kcmshell6"), QStringList() << QStringLiteral("webshortcuts"));
     job->start();
 }
 
@@ -4991,7 +5083,9 @@ void PageView::slotSetMouseNormal()
     // force an update of the cursor
     updateCursor();
     Okular::Settings::self()->save();
-    d->annotator->detachAnnotation();
+    if (d->annotator) {
+        d->annotator->detachAnnotation();
+    }
 }
 
 void PageView::slotSetMouseZoom()
@@ -5003,7 +5097,9 @@ void PageView::slotSetMouseZoom()
     // force an update of the cursor
     updateCursor();
     Okular::Settings::self()->save();
-    d->annotator->detachAnnotation();
+    if (d->annotator) {
+        d->annotator->detachAnnotation();
+    }
 }
 
 void PageView::slotSetMouseMagnifier()
@@ -5015,7 +5111,9 @@ void PageView::slotSetMouseMagnifier()
     // force an update of the cursor
     updateCursor();
     Okular::Settings::self()->save();
-    d->annotator->detachAnnotation();
+    if (d->annotator) {
+        d->annotator->detachAnnotation();
+    }
 }
 
 void PageView::slotSetMouseSelect()
@@ -5027,7 +5125,9 @@ void PageView::slotSetMouseSelect()
     // force an update of the cursor
     updateCursor();
     Okular::Settings::self()->save();
-    d->annotator->detachAnnotation();
+    if (d->annotator) {
+        d->annotator->detachAnnotation();
+    }
 }
 
 void PageView::slotSetMouseTextSelect()
@@ -5039,7 +5139,9 @@ void PageView::slotSetMouseTextSelect()
     // force an update of the cursor
     updateCursor();
     Okular::Settings::self()->save();
-    d->annotator->detachAnnotation();
+    if (d->annotator) {
+        d->annotator->detachAnnotation();
+    }
 }
 
 void PageView::slotSetMouseTableSelect()
@@ -5051,7 +5153,9 @@ void PageView::slotSetMouseTableSelect()
     // force an update of the cursor
     updateCursor();
     Okular::Settings::self()->save();
-    d->annotator->detachAnnotation();
+    if (d->annotator) {
+        d->annotator->detachAnnotation();
+    }
 }
 
 void PageView::showNoSigningCertificatesDialog(bool nonDateValidCerts)
@@ -5073,6 +5177,14 @@ Okular::Document *PageView::document() const
     return d->document;
 }
 
+#if HAVE_NEW_SIGNATURE_API
+void PageView::startSigning(Okular::SignatureAnnotation *signatureAnnotation)
+{
+    d->signatureAnnotation = signatureAnnotation;
+    Q_EMIT signingStarted();
+}
+#endif
+
 void PageView::slotSignature()
 {
     if (!d->document->isHistoryClean()) {
@@ -5092,9 +5204,16 @@ void PageView::slotSignature()
         return;
     }
 
+    auto signInfo = SignaturePartUtils::getCertificateAndPasswordForSigning(this, d->document, SignaturePartUtils::SigningInformationOption::BackgroundImage);
+    if (!signInfo) {
+        return;
+    }
+
+    d->signingInfo = std::move(*signInfo);
+
     d->messageWindow->display(i18n("Draw a rectangle to insert the signature field"), QString(), PageViewMessage::Info, -1);
 
-    d->annotator->setSignatureMode(true);
+    d->annotator->startSigning(&d->signingInfo);
 
     // force an update of the cursor
     updateCursor();
@@ -5284,7 +5403,7 @@ void PageView::slotFormChanged(int pageNumber)
 
 void PageView::slotRefreshPage()
 {
-    for (int req : qAsConst(d->refreshPages)) {
+    for (int req : std::as_const(d->refreshPages)) {
         QTimer::singleShot(0, this, [this, req] { d->document->refreshPixmaps(req); });
     }
     d->refreshPages.clear();
@@ -5294,11 +5413,26 @@ void PageView::slotRefreshPage()
 void PageView::slotSpeakDocument()
 {
     QString text;
-    for (const PageViewItem *item : qAsConst(d->items)) {
-        Okular::RegularAreaRect *area = textSelectionForItem(item);
-        text.append(item->page()->text(area));
+    for (const PageViewItem *item : std::as_const(d->items)) {
+        std::unique_ptr<Okular::RegularAreaRect> area = textSelectionForItem(item);
+        text.append(item->page()->text(area.get()));
         text.append(QLatin1Char('\n'));
-        delete area;
+    }
+
+    d->tts()->say(text);
+}
+
+void PageView::slotSpeakFromCurrentPage()
+{
+    const int currentPage = d->document->viewport().pageNumber;
+
+    QString text;
+    QVector<PageViewItem *>::const_iterator dIt = d->items.constBegin(), dEnd = d->items.constEnd();
+
+    for (dIt += currentPage; dIt != dEnd; dIt++) {
+        std::unique_ptr<Okular::RegularAreaRect> area = textSelectionForItem(*dIt);
+        text.append((*dIt)->page()->text(area.get()));
+        text.append(QLatin1Char('\n'));
     }
 
     d->tts()->say(text);
@@ -5309,9 +5443,8 @@ void PageView::slotSpeakCurrentPage()
     const int currentPage = d->document->viewport().pageNumber;
 
     PageViewItem *item = d->items.at(currentPage);
-    Okular::RegularAreaRect *area = textSelectionForItem(item);
-    const QString text = item->page()->text(area);
-    delete area;
+    std::unique_ptr<Okular::RegularAreaRect> area = textSelectionForItem(item);
+    const QString text = item->page()->text(area.get());
 
     d->tts()->say(text);
 }
@@ -5341,10 +5474,67 @@ void PageView::slotAction(Okular::Action *action)
     d->document->processAction(action);
 }
 
+void PageView::slotMouseAction(Okular::Action *action, Okular::FormField *form, Okular::Document::MouseEventType fieldMouseEventType)
+{
+    if (form && action->actionType() == Okular::Action::Script) {
+        d->document->processFormMouseScriptAction(action, form, fieldMouseEventType);
+    } else {
+        d->document->processAction(action);
+    }
+}
+
 void PageView::externalKeyPressEvent(QKeyEvent *e)
 {
     keyPressEvent(e);
 }
+
+#if HAVE_NEW_SIGNATURE_API
+PageView::FinishSigningResult PageView::finishSigning()
+{
+    const QString newFilePath = SignaturePartUtils::getFileNameForNewSignedFile(this, d->document);
+
+    if (newFilePath.isEmpty()) {
+        return Cancelled;
+    }
+
+    Okular::NewSignatureData data;
+    data.setCertNickname(d->signingInfo.certificate->nickName());
+    data.setCertSubjectCommonName(d->signingInfo.certificate->subjectInfo(Okular::CertificateInfo::CommonName, Okular::CertificateInfo::EmptyString::TranslatedNotAvailable));
+    data.setPassword(d->signingInfo.certificatePassword);
+    data.setDocumentPassword(d->signingInfo.documentPassword);
+    data.setReason(d->signingInfo.reason);
+    data.setLocation(d->signingInfo.location);
+    data.setLeftFontSize(d->signatureAnnotation->leftFontSize());
+    data.setFontSize(d->signatureAnnotation->fontSize());
+
+    Okular::SigningResult result = d->signatureAnnotation->sign(data, newFilePath);
+    switch (result) {
+    case Okular::SigningSuccess: {
+        Q_EMIT requestOpenNewlySignedFile(newFilePath, d->signatureAnnotation->page() + 1);
+        return Success;
+    }
+    case Okular::FieldAlreadySigned: // We should not end up here
+    case Okular::KeyMissing:         // unless the user modified the key store after opening the dialog, this should not happen
+    case Okular::InternalSigningError:
+        KMessageBox::error(this, errorString(result, static_cast<int>(result)));
+        return Failed;
+    case Okular::GenericSigningError:
+        KMessageBox::error(this, errorString(result, newFilePath));
+        return Failed;
+    case Okular::UserCancelled:
+        return Cancelled;
+    case Okular::BadPassphrase:
+        KMessageBox::error(this, errorString(result, {}));
+        return Cancelled;
+    case Okular::SignatureWriteFailed:
+        KMessageBox::error(this, errorString(result, newFilePath));
+        return Failed;
+    }
+    // We should not end here
+    Q_ASSERT(false);
+    return Failed;
+}
+#endif
 
 void PageView::slotProcessMovieAction(const Okular::MovieAction *action)
 {
@@ -5437,7 +5627,7 @@ void PageView::slotFitWindowToPage()
 {
     const PageViewItem *currentPageItem = nullptr;
     QSize viewportSize = viewport()->size();
-    for (const PageViewItem *pageItem : qAsConst(d->items)) {
+    for (const PageViewItem *pageItem : std::as_const(d->items)) {
         if (pageItem->isVisible()) {
             currentPageItem = pageItem;
             break;
@@ -5465,9 +5655,9 @@ void PageView::slotSelectPage()
     PageViewItem *item = d->items.at(currentPage);
 
     if (item) {
-        Okular::RegularAreaRect *area = textSelectionForItem(item);
+        std::unique_ptr<Okular::RegularAreaRect> area = textSelectionForItem(item);
         d->pagesWithTextSelection.insert(currentPage);
-        d->document->setPageTextSelection(currentPage, area, palette().color(QPalette::Active, QPalette::Highlight));
+        d->document->setPageTextSelection(currentPage, std::move(area), palette().color(QPalette::Active, QPalette::Highlight));
     }
 }
 

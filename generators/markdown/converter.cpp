@@ -8,6 +8,7 @@
 
 #include <KLocalizedString>
 
+#include <QDomDocument>
 #include <QTextCursor>
 #include <QTextDocument>
 #include <QTextFrame>
@@ -21,26 +22,43 @@ extern "C" {
 #include <mkdio.h>
 }
 
-// older versions of discount might not have these flags.
-// defining them to 0 allows us to convert without them
-#ifndef MKD_FENCEDCODE
-#define MKD_FENCEDCODE 0
-#endif
-
-#ifndef MKD_GITHUBTAGS
-#define MKD_GITHUBTAGS 0
-#endif
-
-#ifndef MKD_AUTOLINK
-#define MKD_AUTOLINK 0
-#endif
-
 #define PAGE_WIDTH 980
 #define PAGE_HEIGHT 1307
 #define PAGE_MARGIN 45
 #define CONTENT_WIDTH (PAGE_WIDTH - 2 * PAGE_MARGIN)
 
 using namespace Markdown;
+
+static void recursiveRenameTags(QDomElement &elem)
+{
+    for (QDomNode node = elem.firstChild(); !node.isNull(); node = node.nextSibling()) {
+        QDomElement child = node.toElement();
+        if (!child.isNull()) {
+            // Discount emits <del> tags for ~~ but Qt doesn't understand them and
+            // removes them. Instead replace them with <s> tags which Qt does
+            // understand.
+            if (child.nodeName() == QStringLiteral("del")) {
+                child.setTagName(QStringLiteral("s"));
+            }
+            recursiveRenameTags(child);
+        }
+    }
+}
+
+QString detail::fixupHtmlTags(QString &&html)
+{
+    QDomDocument dom;
+    // Discount emits simplified HTML but QDomDocument will barf if everything isn't
+    // inside a "root" node. Luckily QTextDocument ignores unknown tags so we can just
+    // wrap the original HTML with a fake tag that'll be stripped off later.
+    if (!dom.setContent(QStringLiteral("<ignored_by_qt>") + html + QStringLiteral("</ignored_by_qt>"))) {
+        return std::move(html);
+    }
+    QDomElement elem = dom.documentElement();
+    recursiveRenameTags(elem);
+    // Don't add any indentation otherwise code blocks can gain indents.
+    return dom.toString(-1);
+}
 
 Converter::Converter()
     : m_markdownFile(nullptr)
@@ -57,6 +75,9 @@ Converter::~Converter()
 
 QTextDocument *Converter::convert(const QString &fileName)
 {
+    if (m_markdownFile) {
+        fclose(m_markdownFile);
+    }
     m_markdownFile = fopen(fileName.toLocal8Bit().constData(), "rb");
     if (!m_markdownFile) {
         Q_EMIT error(i18n("Failed to open the document"), -1);
@@ -91,7 +112,11 @@ void Converter::convertAgain()
 
 QTextDocument *Converter::convertOpenFile()
 {
-    rewind(m_markdownFile);
+    int result = fseek(m_markdownFile, 0, SEEK_SET);
+    if (result != 0) {
+        Q_EMIT error(i18n("Failed to open the document"), -1);
+        return nullptr;
+    }
 
 #if defined(MKD_NOLINKS)
     // on discount 2 MKD_NOLINKS is a define
@@ -130,7 +155,7 @@ QTextDocument *Converter::convertOpenFile()
     char *htmlDocument;
     const int size = mkd_document(markdownHandle, &htmlDocument);
 
-    const QString html = QString::fromUtf8(htmlDocument, size);
+    const QString html = detail::fixupHtmlTags(QString::fromUtf8(htmlDocument, size));
 
     QTextDocument *textDocument = new QTextDocument;
     textDocument->setPageSize(QSizeF(PAGE_WIDTH, PAGE_HEIGHT));

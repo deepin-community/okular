@@ -45,7 +45,7 @@ static void updateField(FormField *field)
 // Field.doc
 QJSValue JSField::doc() const
 {
-    return qjsEngine(this)->globalObject();
+    return qjsEngine(this)->globalObject().property(QStringLiteral("Doc"));
 }
 
 // Field.name
@@ -123,9 +123,11 @@ QJSValue JSField::fieldGetValueCore(bool asString) const
     }
     case FormField::FormText: {
         const FormFieldText *text = static_cast<const FormFieldText *>(m_field);
-        const QLocale locale;
+        const QLocale locale(QStringLiteral("en_US"));
+        QString numericalText = text->text();
+        numericalText.replace(QStringLiteral(","), QStringLiteral(".")); // As we do not need to account for thousand separator, commas are definitely decimal separators if they appear
         bool ok;
-        const double textAsNumber = locale.toDouble(text->text(), &ok);
+        const double textAsNumber = locale.toDouble(numericalText, &ok);
         if (ok && !asString) {
             result = textAsNumber;
         } else {
@@ -136,6 +138,21 @@ QJSValue JSField::fieldGetValueCore(bool asString) const
     case FormField::FormChoice: {
         const FormFieldChoice *choice = static_cast<const FormFieldChoice *>(m_field);
         const QList<int> currentChoices = choice->currentChoices();
+        if (choice->choiceType() == FormFieldChoice::ComboBox) {
+            if (currentChoices.count() == 0 && choice->isEditable()) {
+                result = choice->editChoice();
+            }
+        } else if (choice->choiceType() == FormFieldChoice::ListBox) {
+            // value returns array for a listbox with multiple selections
+            if (currentChoices.count() > 1) {
+                result = qjsEngine(this)->newArray(currentChoices.count());
+                int arrayIndex = 0;
+                for (const int &selectionIndex : currentChoices) {
+                    result.setProperty(arrayIndex++, choice->exportValueForChoice(choice->choices().at(selectionIndex)));
+                }
+            }
+        }
+        // for both combobox and listbox, return the selection if exactly one item is selected
         if (currentChoices.count() == 1) {
             result = choice->exportValueForChoice(choice->choices().at(currentChoices[0]));
         }
@@ -175,16 +192,40 @@ void JSField::setValue(const QJSValue &value)
     }
     case FormField::FormText: {
         FormFieldText *textField = static_cast<FormFieldText *>(m_field);
-        const QString text = value.toString();
-        if (text != textField->text()) {
-            textField->setText(text);
-            updateField(m_field);
+        Page *page = g_fieldCache->value(m_field);
+        if (page) {
+            Document *doc = PagePrivate::get(page)->m_doc->m_parent;
+            const QString text = value.toString();
+            if (text != textField->text()) {
+                textField->setText(text);
+            }
+            doc->processKVCFActions(textField);
+        } else {
+            qWarning() << "Could not get page of field" << m_field;
         }
         break;
     }
     case FormField::FormChoice: {
         FormFieldChoice *choice = static_cast<FormFieldChoice *>(m_field);
-        Q_UNUSED(choice); // ###
+        if (choice->choiceType() == FormFieldChoice::ComboBox) {
+            const QString text = value.toString();
+            Page *page = g_fieldCache->value(m_field);
+            if (page) {
+                Document *doc = PagePrivate::get(page)->m_doc->m_parent;
+                const int idx = choice->choices().indexOf(text);
+                if (idx == -1) {
+                    if (choice->isEditable()) {
+                        choice->setEditChoice(text);
+                        doc->processKVCFActions(choice);
+                    } else {
+                        qWarning() << "Set not possible, invalid or unknown";
+                    }
+                } else {
+                    choice->setCurrentChoices({idx});
+                    doc->processKVCFActions(choice);
+                }
+            }
+        }
         break;
     }
     case FormField::FormSignature: {
@@ -247,6 +288,58 @@ void JSField::setDisplay(int display)
     updateField(m_field);
 }
 
+QJSValue JSField::numItems() const
+{
+    QJSValue result(QJSValue::UndefinedValue);
+    if (m_field->type() == FormField::FormChoice) {
+        const FormFieldChoice *choice = static_cast<const FormFieldChoice *>(m_field);
+        result = static_cast<uint>(choice->choices().size());
+    }
+    return result;
+}
+
+QJSValue JSField::currentValueIndices() const
+{
+    QJSValue result(QJSValue::UndefinedValue);
+    if (m_field->type() == FormField::FormChoice) {
+        const FormFieldChoice *choice = static_cast<const FormFieldChoice *>(m_field);
+        const QList<int> currentChoices = choice->currentChoices();
+        if (choice->choiceType() == FormFieldChoice::ComboBox) {
+            if (currentChoices.count() == 0 && choice->isEditable()) {
+                result = -1;
+            }
+        } else if (choice->choiceType() == FormFieldChoice::ListBox && currentChoices.count() > 1) {
+            result = qjsEngine(this)->newArray(currentChoices.size());
+            int arrayIndex = 0;
+            for (const int &selectionIndex : currentChoices) {
+                result.setProperty(arrayIndex++, selectionIndex);
+            }
+        }
+        if (currentChoices.count() == 1) {
+            result = currentChoices[0];
+        }
+    }
+    return result;
+}
+
+void JSField::setCurrentValueIndices(const QJSValue &value)
+{
+    if (m_field->type() == FormField::FormChoice) {
+        FormFieldChoice *choice = static_cast<FormFieldChoice *>(m_field);
+        QList<int> tempChoiceList;
+        if (value.isArray()) {
+            for (quint32 i = 0; i < value.property(QStringLiteral("length")).toUInt(); i++) {
+                tempChoiceList << value.property(i).toInt();
+            }
+        } else if (value.isNumber()) {
+            tempChoiceList << value.toInt();
+        }
+        const QList<int> choiceList = tempChoiceList;
+        choice->setCurrentChoices(choiceList);
+        updateField(choice);
+    }
+}
+
 //  Instead of getting the Icon, we pick the field.
 QJSValue JSField::buttonGetIcon([[maybe_unused]] int nFace) const
 {
@@ -301,4 +394,26 @@ void JSField::clearCachedFields()
     if (g_buttonCache.exists()) {
         g_buttonCache->clear();
     }
+}
+
+QJSValue JSField::getItemAt(int nIdx, bool bExportValue)
+{
+    QJSValue result(QJSValue::UndefinedValue);
+    if (m_field->type() == FormField::FormChoice) {
+        const FormFieldChoice *choice = static_cast<const FormFieldChoice *>(m_field);
+        if (bExportValue) {
+            if (nIdx < 0 || nIdx >= choice->choices().size()) {
+                result = choice->exportValueForChoice(choice->choices().at(choice->choices().size() - 1));
+            } else {
+                result = choice->exportValueForChoice(choice->choices().at(nIdx));
+            }
+        } else {
+            if (nIdx < 0 || nIdx >= choice->choices().size()) {
+                result = choice->choices().at(choice->choices().size() - 1);
+            } else {
+                result = choice->choices().at(nIdx);
+            }
+        }
+    }
+    return result;
 }

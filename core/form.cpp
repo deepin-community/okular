@@ -77,6 +77,19 @@ void FormField::setPrintable(bool)
 {
 }
 
+void FormField::setValue(const QVariant &)
+{
+}
+
+void FormField::setAppearanceValue(const QVariant &)
+{
+}
+
+QVariant FormField::value() const
+{
+    return QVariant(QString());
+}
+
 Action *FormField::activationAction() const
 {
     Q_D(const FormField);
@@ -127,6 +140,30 @@ Page *FormField::page() const
 {
     Q_D(const FormField);
     return d->m_page;
+}
+
+QString FormField::committedValue() const
+{
+    Q_D(const FormField);
+    return d->m_committedValue;
+}
+
+void FormField::commitValue(const QString &value)
+{
+    Q_D(FormField);
+    d->m_committedValue = value;
+}
+
+QString FormField::committedFormattedValue() const
+{
+    Q_D(const FormField);
+    return d->m_committedFormattedValue;
+}
+
+void FormField::commitFormattedValue(const QString &value)
+{
+    Q_D(FormField);
+    d->m_committedFormattedValue = value;
 }
 
 class Okular::FormFieldButtonPrivate : public Okular::FormFieldPrivate
@@ -230,6 +267,21 @@ bool FormFieldText::canBeSpellChecked() const
     return false;
 }
 
+void FormFieldText::setValue(const QVariant &value)
+{
+    setText(value.toString());
+}
+
+void FormFieldText::setAppearanceValue(const QVariant &value)
+{
+    setAppearanceText(value.toString());
+}
+
+QVariant FormFieldText::value() const
+{
+    return QVariant(text());
+}
+
 class Okular::FormFieldChoicePrivate : public Okular::FormFieldPrivate
 {
 public:
@@ -263,7 +315,7 @@ public:
         QList<int> choices = q->currentChoices();
         std::sort(choices.begin(), choices.end());
         QStringList list;
-        for (const int c : qAsConst(choices)) {
+        for (const int c : std::as_const(choices)) {
             list.append(QString::number(c));
         }
         return list.join(QStringLiteral(";"));
@@ -324,6 +376,45 @@ QString FormFieldChoice::exportValueForChoice(const QString &choice) const
 {
     Q_D(const FormFieldChoice);
     return d->exportValues.value(choice, choice);
+}
+
+void FormFieldChoice::setValue(const QVariant &value)
+{
+    if (choiceType() == ComboBox) {
+        const QStringList availableChoices = choices();
+        const QString valueToSet = value.toString();
+        for (int i = 0; i < availableChoices.size(); i++) {
+            if (valueToSet == availableChoices[i]) {
+                const QList oneChoiceList = {i};
+                setCurrentChoices(oneChoiceList);
+                return; // We expect to set only one element for a combo box
+            }
+        }
+        // If the value to be set is not present in the available choices
+        setEditChoice(valueToSet);
+    } else {
+        // TODO what to set for ListBox.
+    }
+}
+
+QVariant FormFieldChoice::value() const
+{
+    if (choiceType() == ComboBox) {
+        if (currentChoices().isEmpty()) {
+            return QVariant(editChoice());
+        }
+        return QVariant(choices().at(currentChoices().constFirst()));
+    } else {
+        // TODO what to return for ListBox. Temporarily return empty string.
+        return QVariant(QString());
+    }
+}
+
+void FormFieldChoice::setAppearanceValue(const QVariant &value)
+{
+    if (choiceType() == ComboBox) {
+        setAppearanceChoiceText(value.toString());
+    }
 }
 
 class Okular::FormFieldSignaturePrivate : public Okular::FormFieldPrivate

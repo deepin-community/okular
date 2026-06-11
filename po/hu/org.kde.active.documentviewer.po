@@ -2,203 +2,202 @@
 # This file is distributed under the same license as the PACKAGE package.
 #
 # Balázs Úr <urbalazs@gmail.com>, 2012.
-# Kristof Kiszel <kiszel.kristof@gmail.com>, 2021.
+# SPDX-FileCopyrightText: 2021, 2024 Kristof Kiszel <kiszel.kristof@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2022-08-03 00:44+0000\n"
-"PO-Revision-Date: 2021-09-14 13:35+0200\n"
-"Last-Translator: Kristof Kiszel <kiszel.kristof@gmail.com>\n"
+"POT-Creation-Date: 2024-12-19 00:39+0000\n"
+"PO-Revision-Date: 2024-01-24 13:00+0100\n"
+"Last-Translator: Kristof Kiszel <ulysses@fsf.hu>\n"
 "Language-Team: Hungarian <kde-l10n-hu@kde.org>\n"
 "Language: hu\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 21.03.80\n"
+"X-Generator: Lokalize 24.01.90\n"
 
-#: package/contents/ui/Bookmarks.qml:20 package/contents/ui/OkularDrawer.qml:85
+#: ui/Bookmarks.qml:20 ui/OkularDrawer.qml:85
 msgid "Bookmarks"
 msgstr "Könyvjelzők"
 
-#: package/contents/ui/CertificateViewerDialog.qml:21
+#: ui/CertificateViewerPage.qml:23
 msgid "Certificate Viewer"
-msgstr ""
+msgstr "Tanúsítványmegjelenítő"
 
-#: package/contents/ui/CertificateViewerDialog.qml:32
+#: ui/CertificateViewerPage.qml:26
 msgid "Issued By"
-msgstr ""
+msgstr "Kibocsátó"
 
-#: package/contents/ui/CertificateViewerDialog.qml:37
-#: package/contents/ui/CertificateViewerDialog.qml:65
+#: ui/CertificateViewerPage.qml:31 ui/CertificateViewerPage.qml:56
 msgid "Common Name:"
-msgstr ""
+msgstr "Köznapi név:"
 
-#: package/contents/ui/CertificateViewerDialog.qml:43
-#: package/contents/ui/CertificateViewerDialog.qml:71
+#: ui/CertificateViewerPage.qml:38 ui/CertificateViewerPage.qml:63
 msgid "EMail:"
-msgstr ""
+msgstr "E-mail:"
 
-#: package/contents/ui/CertificateViewerDialog.qml:49
-#: package/contents/ui/CertificateViewerDialog.qml:77
+#: ui/CertificateViewerPage.qml:45 ui/CertificateViewerPage.qml:70
 msgid "Organization:"
-msgstr ""
+msgstr "Szervezet:"
 
-#: package/contents/ui/CertificateViewerDialog.qml:60
+#: ui/CertificateViewerPage.qml:51
 msgid "Issued To"
-msgstr ""
+msgstr "Kérelmező"
 
-#: package/contents/ui/CertificateViewerDialog.qml:88
+#: ui/CertificateViewerPage.qml:76
 msgid "Validity"
-msgstr ""
+msgstr "Érvényesség"
 
-#: package/contents/ui/CertificateViewerDialog.qml:93
+#: ui/CertificateViewerPage.qml:81
 msgid "Issued On:"
-msgstr ""
+msgstr "Kibocsátva:"
 
-#: package/contents/ui/CertificateViewerDialog.qml:99
+#: ui/CertificateViewerPage.qml:88
 msgid "Expires On:"
-msgstr ""
+msgstr "Lejárat:"
 
-#: package/contents/ui/CertificateViewerDialog.qml:110
+#: ui/CertificateViewerPage.qml:94
 msgid "Fingerprints"
-msgstr ""
+msgstr "Ujjlenyomatok"
 
-#: package/contents/ui/CertificateViewerDialog.qml:115
+#: ui/CertificateViewerPage.qml:99
 msgid "SHA-1 Fingerprint:"
-msgstr ""
+msgstr "SHA-1 ujjlenyomat:"
 
-#: package/contents/ui/CertificateViewerDialog.qml:121
+#: ui/CertificateViewerPage.qml:106
 msgid "SHA-256 Fingerprint:"
-msgstr ""
+msgstr "SHA-256 ujjlenyomat:"
 
-#: package/contents/ui/CertificateViewerDialog.qml:135
-msgid "Export..."
-msgstr ""
+#: ui/CertificateViewerPage.qml:118 ui/CertificateViewerPage.qml:130
+#, fuzzy
+#| msgid "Export..."
+msgid "Export…"
+msgstr "Exportálás…"
 
-#: package/contents/ui/CertificateViewerDialog.qml:141
-#: package/contents/ui/SignaturePropertiesDialog.qml:148
+#: ui/CertificateViewerPage.qml:137 ui/SignaturePropertiesPage.qml:148
 msgid "Close"
-msgstr ""
+msgstr "Bezárás"
 
-#: package/contents/ui/CertificateViewerDialog.qml:149
+#: ui/CertificateViewerPage.qml:146
 msgid "Certificate File (*.cer)"
-msgstr ""
+msgstr "Tanúsítványfájl (*.cer)"
 
-#: package/contents/ui/CertificateViewerDialog.qml:164
-#: package/contents/ui/SignaturePropertiesDialog.qml:168
+#: ui/CertificateViewerPage.qml:161 ui/SignaturePropertiesPage.qml:169
 msgid "Error"
-msgstr ""
+msgstr "Hiba"
 
-#: package/contents/ui/CertificateViewerDialog.qml:166
+#: ui/CertificateViewerPage.qml:163
 msgid "Could not export the certificate."
-msgstr ""
+msgstr "Nem sikerült exportálni a tanúsítványt."
 
-#: package/contents/ui/main.qml:23 package/contents/ui/main.qml:64
+#: ui/Main.qml:25 ui/Main.qml:66
 msgid "Okular"
 msgstr "Okular"
 
-#: package/contents/ui/main.qml:40
+#: ui/Main.qml:42
 msgid "Open..."
 msgstr "Megnyitás…"
 
-#: package/contents/ui/main.qml:47
+#: ui/Main.qml:49
 msgid "About"
 msgstr "Névjegy"
 
-#: package/contents/ui/main.qml:104
+#: ui/Main.qml:99
 msgid "Password Needed"
-msgstr ""
+msgstr "Jelszó szükséges"
 
-#: package/contents/ui/MainView.qml:25
+#: ui/MainView.qml:26
 msgid "Remove bookmark"
 msgstr "Könyvjelző eltávolítása"
 
-#: package/contents/ui/MainView.qml:25
+#: ui/MainView.qml:26
 msgid "Bookmark this page"
 msgstr "Könyvjelző erre az oldalra"
 
-#: package/contents/ui/MainView.qml:82
+#: ui/MainView.qml:82
 msgid "No document open"
 msgstr "Nincs megnyitva dokumentum"
 
-#: package/contents/ui/OkularDrawer.qml:57
+#: ui/OkularDrawer.qml:57
 msgid "Thumbnails"
 msgstr "Bélyegképek"
 
-#: package/contents/ui/OkularDrawer.qml:71
+#: ui/OkularDrawer.qml:71
 msgid "Table of contents"
 msgstr "Tartalomjegyzék"
 
-#: package/contents/ui/OkularDrawer.qml:99
+#: ui/OkularDrawer.qml:99
 msgid "Signatures"
-msgstr ""
+msgstr "Aláírások"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:30
+#: ui/SignaturePropertiesPage.qml:33
 msgid "Signature Properties"
-msgstr ""
+msgstr "Aláírás-tulajdonságok"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:44
+#: ui/SignaturePropertiesPage.qml:40
 msgid "Validity Status"
-msgstr ""
+msgstr "Aláírás állapota"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:50
+#: ui/SignaturePropertiesPage.qml:46
 msgid "Signature Validity:"
-msgstr ""
+msgstr "Aláírás érvényessége:"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:56
+#: ui/SignaturePropertiesPage.qml:53
 msgid "Document Modifications:"
-msgstr ""
+msgstr "Dokumentum módosításai:"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:63
+#: ui/SignaturePropertiesPage.qml:58
 msgid "Additional Information"
-msgstr ""
+msgstr "Egyéb jellemzők"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:72
+#: ui/SignaturePropertiesPage.qml:64
 msgid "Signed By:"
-msgstr ""
+msgstr "Aláíró:"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:78
+#: ui/SignaturePropertiesPage.qml:71
 msgid "Signing Time:"
-msgstr ""
+msgstr "Aláírás ideje:"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:84
+#: ui/SignaturePropertiesPage.qml:80
 msgid "Reason:"
-msgstr ""
+msgstr "Ok:"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:91
+#: ui/SignaturePropertiesPage.qml:90
 msgid "Location:"
-msgstr ""
+msgstr "Hely:"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:100
-#, fuzzy
-#| msgid "No document open"
+#: ui/SignaturePropertiesPage.qml:96
 msgid "Document Version"
-msgstr "Nincs megnyitva dokumentum"
+msgstr "Dokumentumverzió"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:110
+#: ui/SignaturePropertiesPage.qml:104
 msgctxt "Document Revision <current> of <total>"
 msgid "Document Revision %1 of %2"
-msgstr ""
+msgstr "Dokumentumváltozat %1 / %2"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:114
-msgid "Save Signed Version..."
-msgstr ""
+#: ui/SignaturePropertiesPage.qml:108
+#, fuzzy
+#| msgid "Save Signed Version..."
+msgid "Save Signed Version…"
+msgstr "Aláírt verzió mentése…"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:128
-msgid "View Certificate..."
-msgstr ""
+#: ui/SignaturePropertiesPage.qml:122 ui/SignaturePropertiesPage.qml:137
+#, fuzzy
+#| msgid "View Certificate..."
+msgid "View Certificate…"
+msgstr "Tanúsítvány megtekintése…"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:170
+#: ui/SignaturePropertiesPage.qml:171
 msgid "Could not save the signature."
-msgstr ""
+msgstr "Nem sikerült elmenteni az aláírást."
 
-#: package/contents/ui/Signatures.qml:27
+#: ui/Signatures.qml:27
 msgid "Not Available"
-msgstr ""
+msgstr "Nem érhető el"
 
-#: package/contents/ui/ThumbnailsBase.qml:43
+#: ui/ThumbnailsBase.qml:42
 msgid "No results found."
 msgstr "Nincs találat."
 

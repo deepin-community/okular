@@ -20,12 +20,15 @@
 
 #include "config-okular.h"
 #include "core/area.h"
+#include "core/document.h"
 #include "core/observer.h"
 #include "core/view.h"
 #include "pageviewutils.h"
 #include <QAbstractScrollArea>
 #include <QList>
 #include <QVector>
+
+#include "signaturepartutils.h"
 
 class QMenu;
 class QMimeData;
@@ -36,10 +39,12 @@ namespace Okular
 class Action;
 class Document;
 class DocumentViewport;
+class FormField;
 class FormFieldSignature;
 class Annotation;
 class MovieAction;
 class RenditionAction;
+class SignatureAnnotation;
 }
 
 class PageViewPrivate;
@@ -63,6 +68,12 @@ public:
     enum ZoomMode { ZoomFixed = 0, ZoomFitWidth = 1, ZoomFitPage = 2, ZoomFitAuto = 3, ZoomIn, ZoomOut, ZoomRefreshCurrent, ZoomActual };
 
     enum ClearMode { ClearAllSelection, ClearOnlyDividers };
+
+    enum FinishSigningResult {
+        Success,
+        Failed,
+        Cancelled,
+    };
 
     // create actions that interact with this widget
     void setupBaseActions(KActionCollection *ac);
@@ -92,8 +103,8 @@ public:
     QVariant capability(ViewCapability capability) const override;
     void setCapability(ViewCapability capability, const QVariant &option) override;
 
-    QList<Okular::RegularAreaRect *> textSelections(const QPoint start, const QPoint end, int &firstpage);
-    Okular::RegularAreaRect *textSelectionForItem(const PageViewItem *item, const QPoint startPoint = QPoint(), const QPoint endPoint = QPoint());
+    std::vector<std::unique_ptr<Okular::RegularAreaRect>> textSelections(const QPoint start, const QPoint end, int &firstpage);
+    std::unique_ptr<Okular::RegularAreaRect> textSelectionForItem(const PageViewItem *item, const QPoint startPoint = QPoint(), const QPoint endPoint = QPoint());
 
     void reparseConfig();
 
@@ -120,6 +131,8 @@ public:
 
     Okular::Document *document() const;
 
+    void startSigning(Okular::SignatureAnnotation *signatureAnnotation);
+
 public Q_SLOTS:
     void copyTextSelection() const;
     void selectAll();
@@ -130,9 +143,13 @@ public Q_SLOTS:
     void slotSelectPage();
 
     void slotAction(Okular::Action *action);
+    void slotMouseAction(Okular::Action *action, Okular::FormField *form, Okular::Document::MouseEventType fieldMouseEventType);
     void slotFormChanged(int pageNumber);
 
     void externalKeyPressEvent(QKeyEvent *e);
+#if HAVE_NEW_SIGNATURE_API
+    PageView::FinishSigningResult finishSigning();
+#endif
 
 Q_SIGNALS:
     void rightClick(const Okular::Page *, const QPoint);
@@ -141,7 +158,14 @@ Q_SIGNALS:
     void escPressed();
     void fitWindowToPage(const QSize pageViewPortSize, const QSize pageSize);
     void triggerSearch(const QString &text);
-    void requestOpenFile(const QString &filePath, int pageNumber);
+    /**
+     * Requests opening of a newly signed file
+     * \param filePath path to signed file
+     * \param pageNumber page to show (1-indexed)
+     */
+    void requestOpenNewlySignedFile(const QString &filePath, int pageNumber);
+    void signingStarted();
+    void signingFinished();
 
 protected:
     bool event(QEvent *event) override;
@@ -235,6 +259,12 @@ private:
      */
     bool getContinuousMode() const;
 
+    // Zoom around the point given as zoomCenter
+    // zoomCenter is given in viewport coordinates
+    // newZoom is the intended new zoom level.  A value of 0.0 means: Don't change the current zoom level.
+    // The zoomMode is set to newZoomMode.
+    void zoomWithFixedCenter(ZoomMode newZoomMode, QPointF zoomCenter, float newZoom = 0.0);
+
     // don't want to expose classes in here
     class PageViewPrivate *d;
 
@@ -291,6 +321,7 @@ private Q_SLOTS:
     void slotRefreshPage();
 #if HAVE_SPEECH
     void slotSpeakDocument();
+    void slotSpeakFromCurrentPage();
     void slotSpeakCurrentPage();
     void slotStopSpeaks();
     void slotPauseResumeSpeech();

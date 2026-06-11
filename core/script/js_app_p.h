@@ -10,7 +10,9 @@
 
 #include <QJSValue>
 #include <QObject>
+#include <QPoint>
 
+class QMenu;
 class QTimer;
 
 namespace Okular
@@ -57,9 +59,11 @@ public:
     Q_INVOKABLE void clearInterval(const QJSValue &oInterval);
     Q_INVOKABLE QJSValue setTimeOut(const QString &cExpr, int nMilliseconds);
     Q_INVOKABLE void clearTimeOut(const QJSValue &oTime);
+    Q_INVOKABLE QJSValue okular_popUpMenuEx(const QJSValue &arguments);
 
 private:
     QJSValue wrapTimer(QTimer *timer) const;
+    static bool createPopUpMenuTree(int depth, QMenu *rootMenu, const QJSValue &arguments);
 
     DocumentPrivate *m_doc = nullptr;
     QTimer *m_watchdogTimer = nullptr;

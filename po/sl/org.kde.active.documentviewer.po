@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2022-08-03 00:44+0000\n"
-"PO-Revision-Date: 2022-08-05 07:29+0200\n"
+"POT-Creation-Date: 2024-12-19 00:39+0000\n"
+"PO-Revision-Date: 2024-12-19 07:00+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -19,186 +19,181 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || n"
 "%100==4 ? 3 : 0);\n"
 "Translator: Andrej Mernik <andrejm@ubuntu.si>\n"
-"X-Generator: Lokalize 22.04.1\n"
+"X-Generator: Poedit 3.5\n"
 
-#: package/contents/ui/Bookmarks.qml:20 package/contents/ui/OkularDrawer.qml:85
+#: ui/Bookmarks.qml:20 ui/OkularDrawer.qml:85
 msgid "Bookmarks"
 msgstr "Zaznamki"
 
-#: package/contents/ui/CertificateViewerDialog.qml:21
+#: ui/CertificateViewerPage.qml:23
 msgid "Certificate Viewer"
 msgstr "Pregledovalnik potrdil"
 
-#: package/contents/ui/CertificateViewerDialog.qml:32
+#: ui/CertificateViewerPage.qml:26
 msgid "Issued By"
 msgstr "Izdajatelj"
 
-#: package/contents/ui/CertificateViewerDialog.qml:37
-#: package/contents/ui/CertificateViewerDialog.qml:65
+#: ui/CertificateViewerPage.qml:31 ui/CertificateViewerPage.qml:56
 msgid "Common Name:"
 msgstr "Splošno ime:"
 
-#: package/contents/ui/CertificateViewerDialog.qml:43
-#: package/contents/ui/CertificateViewerDialog.qml:71
+#: ui/CertificateViewerPage.qml:38 ui/CertificateViewerPage.qml:63
 msgid "EMail:"
 msgstr "E-naslov:"
 
-#: package/contents/ui/CertificateViewerDialog.qml:49
-#: package/contents/ui/CertificateViewerDialog.qml:77
+#: ui/CertificateViewerPage.qml:45 ui/CertificateViewerPage.qml:70
 msgid "Organization:"
 msgstr "Organizacija:"
 
-#: package/contents/ui/CertificateViewerDialog.qml:60
+#: ui/CertificateViewerPage.qml:51
 msgid "Issued To"
 msgstr "Izdano za"
 
-#: package/contents/ui/CertificateViewerDialog.qml:88
+#: ui/CertificateViewerPage.qml:76
 msgid "Validity"
 msgstr "Veljavnost"
 
-#: package/contents/ui/CertificateViewerDialog.qml:93
+#: ui/CertificateViewerPage.qml:81
 msgid "Issued On:"
 msgstr "Izdano:"
 
-#: package/contents/ui/CertificateViewerDialog.qml:99
+#: ui/CertificateViewerPage.qml:88
 msgid "Expires On:"
 msgstr "Preteče:"
 
-#: package/contents/ui/CertificateViewerDialog.qml:110
+#: ui/CertificateViewerPage.qml:94
 msgid "Fingerprints"
 msgstr "Prstni odtisi"
 
-#: package/contents/ui/CertificateViewerDialog.qml:115
+#: ui/CertificateViewerPage.qml:99
 msgid "SHA-1 Fingerprint:"
 msgstr "Prstni odtis SHA-1:"
 
-#: package/contents/ui/CertificateViewerDialog.qml:121
+#: ui/CertificateViewerPage.qml:106
 msgid "SHA-256 Fingerprint:"
 msgstr "Prstni odtis SHA-256:"
 
-#: package/contents/ui/CertificateViewerDialog.qml:135
-msgid "Export..."
-msgstr "Izvozi ..."
+#: ui/CertificateViewerPage.qml:118 ui/CertificateViewerPage.qml:130
+msgid "Export…"
+msgstr "Izvozi…"
 
-#: package/contents/ui/CertificateViewerDialog.qml:141
-#: package/contents/ui/SignaturePropertiesDialog.qml:148
+#: ui/CertificateViewerPage.qml:137 ui/SignaturePropertiesPage.qml:148
 msgid "Close"
 msgstr "Zapri"
 
-#: package/contents/ui/CertificateViewerDialog.qml:149
+#: ui/CertificateViewerPage.qml:146
 msgid "Certificate File (*.cer)"
 msgstr "Datoteka potrdila (*.cer)"
 
-#: package/contents/ui/CertificateViewerDialog.qml:164
-#: package/contents/ui/SignaturePropertiesDialog.qml:168
+#: ui/CertificateViewerPage.qml:161 ui/SignaturePropertiesPage.qml:169
 msgid "Error"
 msgstr "Napaka"
 
-#: package/contents/ui/CertificateViewerDialog.qml:166
+#: ui/CertificateViewerPage.qml:163
 msgid "Could not export the certificate."
 msgstr "Potrdila ni bilo mogoče izvoziti."
 
-#: package/contents/ui/main.qml:23 package/contents/ui/main.qml:64
+#: ui/Main.qml:25 ui/Main.qml:66
 msgid "Okular"
 msgstr "Okular"
 
-#: package/contents/ui/main.qml:40
+#: ui/Main.qml:42
 msgid "Open..."
 msgstr "Odpri ..."
 
-#: package/contents/ui/main.qml:47
+#: ui/Main.qml:49
 msgid "About"
 msgstr "O programu"
 
-#: package/contents/ui/main.qml:104
+#: ui/Main.qml:99
 msgid "Password Needed"
 msgstr "Potrebno geslo"
 
-#: package/contents/ui/MainView.qml:25
+#: ui/MainView.qml:26
 msgid "Remove bookmark"
 msgstr "Odstrani zaznamek"
 
-#: package/contents/ui/MainView.qml:25
+#: ui/MainView.qml:26
 msgid "Bookmark this page"
 msgstr "Zaznamuj to stran"
 
-#: package/contents/ui/MainView.qml:82
+#: ui/MainView.qml:82
 msgid "No document open"
 msgstr "Ni odprtih dokumentov"
 
-#: package/contents/ui/OkularDrawer.qml:57
+#: ui/OkularDrawer.qml:57
 msgid "Thumbnails"
 msgstr "Sličice"
 
-#: package/contents/ui/OkularDrawer.qml:71
+#: ui/OkularDrawer.qml:71
 msgid "Table of contents"
 msgstr "Kazalo vsebine"
 
-#: package/contents/ui/OkularDrawer.qml:99
+#: ui/OkularDrawer.qml:99
 msgid "Signatures"
 msgstr "Podpisi"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:30
+#: ui/SignaturePropertiesPage.qml:33
 msgid "Signature Properties"
 msgstr "Lastnosti podpisa"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:44
+#: ui/SignaturePropertiesPage.qml:40
 msgid "Validity Status"
 msgstr "Stanje veljavnosti"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:50
+#: ui/SignaturePropertiesPage.qml:46
 msgid "Signature Validity:"
 msgstr "Veljavnost podpisa:"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:56
+#: ui/SignaturePropertiesPage.qml:53
 msgid "Document Modifications:"
 msgstr "Spremembe dokumenta:"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:63
+#: ui/SignaturePropertiesPage.qml:58
 msgid "Additional Information"
 msgstr "Dodatne informacije"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:72
+#: ui/SignaturePropertiesPage.qml:64
 msgid "Signed By:"
 msgstr "Podpisal:"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:78
+#: ui/SignaturePropertiesPage.qml:71
 msgid "Signing Time:"
 msgstr "Čas podpisovanja:"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:84
+#: ui/SignaturePropertiesPage.qml:80
 msgid "Reason:"
 msgstr "Razlog:"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:91
+#: ui/SignaturePropertiesPage.qml:90
 msgid "Location:"
 msgstr "Mesto:"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:100
+#: ui/SignaturePropertiesPage.qml:96
 msgid "Document Version"
 msgstr "Različica dokumenta"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:110
+#: ui/SignaturePropertiesPage.qml:104
 msgctxt "Document Revision <current> of <total>"
 msgid "Document Revision %1 of %2"
 msgstr "Revizija dokumenta %1 od %2"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:114
-msgid "Save Signed Version..."
-msgstr "Shrani podpisano različico ..."
+#: ui/SignaturePropertiesPage.qml:108
+msgid "Save Signed Version…"
+msgstr "Shrani podpisano različico…"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:128
-msgid "View Certificate..."
-msgstr "Pokaži potrdilo ..."
+#: ui/SignaturePropertiesPage.qml:122 ui/SignaturePropertiesPage.qml:137
+msgid "View Certificate…"
+msgstr "Poglej potrdilo…"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:170
+#: ui/SignaturePropertiesPage.qml:171
 msgid "Could not save the signature."
 msgstr "Podpisa ni bilo mogoče shraniti."
 
-#: package/contents/ui/Signatures.qml:27
+#: ui/Signatures.qml:27
 msgid "Not Available"
 msgstr "Ni na voljo"
 
-#: package/contents/ui/ThumbnailsBase.qml:43
+#: ui/ThumbnailsBase.qml:42
 msgid "No results found."
 msgstr "Ni najdenih rezultatov."

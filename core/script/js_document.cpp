@@ -104,7 +104,7 @@ int JSDocument::numFields() const
 {
     unsigned int numFields = 0;
 
-    for (const Page *pIt : qAsConst(m_doc->m_pagesVector)) {
+    for (const Page *pIt : std::as_const(m_doc->m_pagesVector)) {
         numFields += pIt->formFields().size();
     }
 
@@ -169,14 +169,14 @@ QJSValue JSDocument::getField(const QString &cName) const
 // Document.getPageLabel()
 QString JSDocument::getPageLabel(int nPage) const
 {
-    Page *p = m_doc->m_pagesVector.value(nPage);
+    const Page *p = m_doc->m_pagesVector.value(nPage);
     return p ? p->label() : QString();
 }
 
 // Document.getPageRotation()
 int JSDocument::getPageRotation(int nPage) const
 {
-    Page *p = m_doc->m_pagesVector.value(nPage);
+    const Page *p = m_doc->m_pagesVector.value(nPage);
     return p ? p->orientation() * 90 : 0;
 }
 
@@ -197,7 +197,7 @@ void JSDocument::syncAnnotScan() const
 // Document.getNthFieldName
 QJSValue JSDocument::getNthFieldName(int nIndex) const
 {
-    for (const Page *pIt : qAsConst(m_doc->m_pagesVector)) {
+    for (const Page *pIt : std::as_const(m_doc->m_pagesVector)) {
         const QList<Okular::FormField *> pageFields = pIt->formFields();
 
         if (nIndex < pageFields.size()) {

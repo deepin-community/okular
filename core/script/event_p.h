@@ -44,22 +44,22 @@ public:
         BatchExec,       /// < Not implemented.
         BookmarkMouseUp, /// < Not implemented.
         ConsoleExec,     /// < Not implemented.
-        DocDidPrint,     /// < Not implemented.
-        DocDidSave,      /// < Not implemented.
-        DocOpen,         /// < Not implemented.
-        DocWillClose,    /// < Not implemented.
-        DocWillPrint,    /// < Not implemented.
-        DocWillSave,     /// < Not implemented.
+        DocDidPrint,     /// < When a document is printed.
+        DocDidSave,      /// < When a document is saved.
+        DocOpen,         /// < This event is triggered when a document is opened. The document level script functions are scanned and any exposed scripts are executed
+        DocWillClose,    /// < When a document is about to be closed.
+        DocWillPrint,    /// < When a document is about to be printed.
+        DocWillSave,     /// < When a document is about to be saved.
         ExternalExec,    /// < Not implemented.
         FieldBlur,       /// < Not implemented.
         FieldCalculate,  /// < This event is defined in a field re-calculation.
         FieldFocus,      /// < This event is defined when the field gains or loses focus.
         FieldFormat,     /// < When a format action is executed
         FieldKeystroke,  /// < Checks if the entered value is valid.
-        FieldMouseDown,  /// < Not implemented.
-        FieldMouseEnter, /// < Not implemented.
-        FieldMouseExit,  /// < Not implemented.
-        FieldMouseUp,    /// < Not implemented.
+        FieldMouseDown,  /// < This event is the result of a mouse down on a field.
+        FieldMouseEnter, /// < This event is the result of mouse entering in a field.
+        FieldMouseExit,  /// < This event is the result of mouse exiting from a field.
+        FieldMouseUp,    /// < This event is the result of a mouse up on a field.
         /* Validates the field after every change is committed
          * (clicked outside or tabbed to another field).
          * The enter event is not handled
@@ -111,11 +111,19 @@ public:
     QString change() const;
     void setChange(const QString &change);
 
+    int selStart() const;
+    void setSelStart(const int selStart);
+
+    int selEnd() const;
+    void setSelEnd(const int selEnd);
+
     static std::shared_ptr<Event> createFormCalculateEvent(FormField *target, Page *targetPage, FormField *source = nullptr, Page *sourcePage = nullptr, const QString &targetName = QString());
     static std::shared_ptr<Event> createFormatEvent(FormField *target, Page *targetPage, const QString &targetName = QString());
     static std::shared_ptr<Event> createKeystrokeEvent(FormField *target, Page *targetPage);
     static std::shared_ptr<Event> createFormFocusEvent(FormField *target, Page *targetPage, const QString &targetName = QString());
     static std::shared_ptr<Event> createFormValidateEvent(FormField *target, Page *targetPage, const QString &targetName = QString());
+    static std::shared_ptr<Event> createFieldMouseEvent(FormField *target, Page *targetPage, Event::EventType fieldMouseEventType);
+    static std::shared_ptr<Event> createDocEvent(Event::EventType type);
 
 private:
     class Private;

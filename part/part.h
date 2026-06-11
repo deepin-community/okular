@@ -15,7 +15,13 @@
 #ifndef _PART_H_
 #define _PART_H_
 
+#include <config-okular.h>
+
+#if HAVE_DBUS
 #include <QDBusAbstractAdaptor> // for Q_NOREPLY
+#else                           // HAVE_DBUS
+#define Q_NOREPLY
+#endif // HAVE_DBUS
 #include <QIcon>
 #include <QList>
 #include <QPointer>
@@ -34,8 +40,6 @@
 #include "../kdocumentviewer.h"
 
 #include "okularpart_export.h"
-
-#include <config-okular.h>
 
 class QAction;
 class QWidget;
@@ -95,7 +99,6 @@ enum EmbedMode {
     UnknownEmbedMode,
     NativeShellMode,  // embedded in the native Okular' shell
     PrintPreviewMode, // embedded to show the print preview of a document
-    KHTMLPartMode,    // embedded in KHTML
     ViewerWidgetMode  // the part acts as a widget that can display all kinds of documents
 };
 
@@ -124,7 +127,7 @@ public:
      * which config file should be used by adding a string containing "ConfigFileName=<file name>"
      * to 'args'.
      **/
-    Part(QWidget *parentWidget, QObject *parent, const QVariantList &args);
+    Part(QObject *parent, const QVariantList &args);
 
     // Destructor
     ~Part() override;
@@ -151,6 +154,12 @@ public:
     Q_INVOKABLE bool activateTabIfAlreadyOpenFile() const;
 
     void setModified(bool modified) override;
+
+    /** Accessor for the underlying annotations model
+     * \note: this is primarily meant for tests, if you need it elsewhere
+     * please reconsider or at least update this comment.
+     */
+    QAbstractItemModel *annotationsModel() const;
 
 public Q_SLOTS: // dbus
     Q_SCRIPTABLE Q_NOREPLY void goToPage(uint page) override;
@@ -184,6 +193,12 @@ Q_SIGNALS:
     void mimeTypeChanged(const QMimeType &mimeType);
     void urlsDropped(const QList<QUrl> &urls);
     void fitWindowToPage(const QSize pageViewPortSize, const QSize pageSize);
+    /**
+     * Request to open a newly signed file
+     * \param path file to open
+     * \param pageNumber page to show (1-indexed)
+     */
+    void requestOpenNewlySignedFile(const QString &path, int pageNumber);
 
 protected:
     // reimplemented from KParts::ReadWritePart
@@ -267,6 +282,9 @@ public Q_SLOTS:
     void noticeMessage(const QString &message, int duration = -1);
 
     void moveSplitter(const int sideWidgetSize);
+#if HAVE_NEW_SIGNATURE_API
+    void finishSigning();
+#endif
 
 private:
     bool aboutToShowContextMenu(QMenu *menu, QAction *action, QMenu *contextMenu);
@@ -320,9 +338,8 @@ private:
      * Determines the config file path, and performs configuration updates not handled by kconf_update.
      *
      * @param args As passed to Part::Part().
-     * @param componentName As KXMLGUIClient::componentName(), probably "okular".
      */
-    void setupConfigSkeleton(const QVariantList &args, const QString &componentName);
+    void setupConfigSkeleton(const QVariantList &args);
 
     static int numberOfParts;
 
@@ -346,6 +363,9 @@ private:
     KMessageWidget *m_formsMessage;
     KMessageWidget *m_infoMessage;
     KMessageWidget *m_signatureMessage;
+#if HAVE_NEW_SIGNATURE_API
+    KMessageWidget *m_signatureInProgressMessage;
+#endif
     QPointer<ThumbnailList> m_thumbnailList;
     QPointer<PageView> m_pageView;
     QPointer<TOC> m_toc;
@@ -398,7 +418,6 @@ private:
     QAction *m_findPrev;
     QAction *m_save;
     QAction *m_saveAs;
-    QAction *m_saveCopyAs;
     QAction *m_printPreview;
     QAction *m_showProperties;
     QAction *m_showEmbeddedFiles;

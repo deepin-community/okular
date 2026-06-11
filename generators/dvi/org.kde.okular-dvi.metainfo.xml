@@ -22,14 +22,17 @@
   <name xml:lang="fi">DVI-tiedostot</name>
   <name xml:lang="fr">Documents « DVI »</name>
   <name xml:lang="gl">Documentos DVI</name>
+  <name xml:lang="he">מסמכי DVI</name>
   <name xml:lang="hi">डीवीआइ दस्तावेज़</name>
   <name xml:lang="hu">DVI-dokumentumok</name>
   <name xml:lang="ia">Documentos DVI</name>
   <name xml:lang="ie">Documentes DVI</name>
+  <name xml:lang="is">DVI skjöl</name>
   <name xml:lang="it">Documenti DVI</name>
   <name xml:lang="ka">DVI დოკუმენტები</name>
   <name xml:lang="ko">DVI 문서</name>
   <name xml:lang="lt">DVI dokumentai</name>
+  <name xml:lang="lv">DVI dokumeni</name>
   <name xml:lang="ml">ഡിവിഐ പ്രമാണങ്ങൾ</name>
   <name xml:lang="nl">DVI-documenten</name>
   <name xml:lang="nn">DVI-dokument</name>
@@ -38,6 +41,7 @@
   <name xml:lang="pt-BR">Documentos DVI</name>
   <name xml:lang="ro">Documente DVI</name>
   <name xml:lang="ru">Документы DVI</name>
+  <name xml:lang="sa">डीवीआई दस्तावेज</name>
   <name xml:lang="sk">DVI dokumenty</name>
   <name xml:lang="sl">Dokumenti DVI</name>
   <name xml:lang="sr">ДВИ документи</name>
@@ -69,15 +73,18 @@
   <summary xml:lang="eu">DVI dokumentuak irakurtzeko euskarria gehitzen du</summary>
   <summary xml:lang="fi">Lisää DVI-tiedostojen lukutuen</summary>
   <summary xml:lang="fr">Permet la lecture des documents DVI</summary>
-  <summary xml:lang="gl">Engade a posibilidade de ler documentos DVI.</summary>
+  <summary xml:lang="gl">Engade a posibilidade de ler documentos DVI</summary>
+  <summary xml:lang="he">מוסיף תמיכה בקריאת מסמכי DVI (ללא תלות במכשיר)</summary>
   <summary xml:lang="hi">डीवीआइ दस्तावेज़ पढ़ने के लिए समर्थन जोड़ता है</summary>
   <summary xml:lang="hu">Támogatás DVI-dokumentumok olvasásához</summary>
   <summary xml:lang="ia">Adde supporto per leger documentos DVI</summary>
   <summary xml:lang="ie">Adjunte li supporte de letion de documentes DVI</summary>
+  <summary xml:lang="is">Bætir við stuðningi til að lesa DVI-skjöl</summary>
   <summary xml:lang="it">Aggiunge il supporto per la lettura di documenti DVI</summary>
   <summary xml:lang="ka">DVI დოკუმენტების კითხვის მხარდაჭერის დამატება</summary>
   <summary xml:lang="ko">DVI 문서 읽기 지원 추가</summary>
   <summary xml:lang="lt">Prideda palaikymą DVI dokumentų skaitymui</summary>
+  <summary xml:lang="lv">Pievieno atbalstu DVI dokumentu lasīšanai</summary>
   <summary xml:lang="ml">ഡിവിഐ പ്രമാണങ്ങൾ വായിക്കാൻ പിന്തുണ ചേർക്കുന്നു</summary>
   <summary xml:lang="nl">Voegt ondersteuning voor lezen van DVI-documenten toe</summary>
   <summary xml:lang="nn">Legg til støtte for å lesa DVI-dokument</summary>
@@ -86,6 +93,7 @@
   <summary xml:lang="pt-BR">Adiciona o suporte para leitura de documentos DVI</summary>
   <summary xml:lang="ro">Adaugă suport pentru citirea documentelor DVI</summary>
   <summary xml:lang="ru">Поддержка чтения документов DVI</summary>
+  <summary xml:lang="sa">DVI दस्तावेजानां पठनार्थं समर्थनं योजयति</summary>
   <summary xml:lang="sk">Pridá podporu pre čítanie DVI dokumentov</summary>
   <summary xml:lang="sl">Doda podporo za branje dokumentov DVI</summary>
   <summary xml:lang="sr">Подршка за читање ДВИ докумената</summary>
@@ -107,9 +115,23 @@
   </provides>
   <url type="homepage">https://okular.kde.org</url>
   <releases>
-    <release version="23.08.1" date="2023-09-14"/>
-    <release version="23.08.0" date="2023-08-24"/>
-    <release version="23.04.3" date="2023-07-06"/>
-    <release version="23.04.2" date="2023-06-08"/>
+    <release version="25.04.2" date="2025-06-05"/>
+    <release version="25.04.1" date="2025-05-08"/>
+    <release version="25.04.0" date="2025-04-17"/>
+    <release version="24.12.3" date="2025-03-06"/>
+    <release version="24.12.2" date="2025-02-06"/>
+    <release version="24.12.1" date="2025-01-09"/>
+    <release version="24.12.0" date="2024-12-12"/>
+    <release version="24.08.3" date="2024-11-07"/>
+    <release version="24.08.2" date="2024-10-10"/>
+    <release version="24.08.1" date="2024-09-12"/>
+    <release version="24.08.0" date="2024-08-22"/>
+    <release version="24.05.2" date="2024-07-04"/>
+    <release version="24.05.1" date="2024-06-13"/>
+    <release version="24.05.0" date="2024-05-23"/>
+    <release version="24.02.2" date="2024-04-11"/>
+    <release version="24.02.1" date="2024-03-21"/>
+    <release version="24.02.0" date="2024-02-28"/>
+    <release version="23.08.5" date="2024-02-15"/>
   </releases>
 </component>

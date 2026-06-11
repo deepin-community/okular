@@ -41,10 +41,10 @@ public:
         const RecentItemsModel *model = static_cast<RecentItemsModel *>(aModel);
         const RecentItemsModel::RecentItem *item = model->getItem(index);
 
-        bool willOpenMenu = false;
         QPoint menuPosition;
 
         if (item != nullptr) {
+            bool willOpenMenu = false;
             if (event->type() == QEvent::ContextMenu) {
                 willOpenMenu = true;
                 menuPosition = static_cast<QContextMenuEvent *>(event)->globalPos();
@@ -52,7 +52,7 @@ public:
             if (event->type() == QEvent::MouseButtonPress) {
                 if (static_cast<QMouseEvent *>(event)->button() == Qt::MouseButton::RightButton) {
                     willOpenMenu = true;
-                    menuPosition = static_cast<QMouseEvent *>(event)->globalPos();
+                    menuPosition = static_cast<QMouseEvent *>(event)->globalPosition().toPoint();
                 }
             }
 
@@ -160,7 +160,7 @@ void WelcomeScreen::showEvent(QShowEvent *e)
 
 void WelcomeScreen::loadRecents()
 {
-    m_recentsModel->loadEntries(KSharedConfig::openConfig()->group("Recent Files"));
+    m_recentsModel->loadEntries(KSharedConfig::openConfig()->group(QStringLiteral("Recent Files")));
 }
 
 int WelcomeScreen::recentsCount()

@@ -49,6 +49,9 @@ public:
     bool isSelfSigned = false;
     QByteArray certificateData;
     CertificateInfo::Backend backend = CertificateInfo::Backend::Unknown;
+    CertificateInfo::KeyLocation keyLocation = CertificateInfo::KeyLocation::Unknown;
+    CertificateInfo::CertificateType certificateType = CertificateInfo::CertificateType::X509;
+    bool isQualified = false;
     std::function<bool(QString)> checkPasswordFunction;
 };
 
@@ -250,6 +253,16 @@ void CertificateInfo::setCertificateData(const QByteArray &certificateData)
     d->certificateData = certificateData;
 }
 
+CertificateInfo::KeyLocation CertificateInfo::keyLocation() const
+{
+    return d->keyLocation;
+}
+
+void CertificateInfo::setKeyLocation(KeyLocation location)
+{
+    d->keyLocation = location;
+}
+
 CertificateInfo::Backend CertificateInfo::backend() const
 {
     return d->backend;
@@ -271,6 +284,26 @@ bool CertificateInfo::checkPassword(const QString &password) const
 void CertificateInfo::setCheckPasswordFunction(const std::function<bool(const QString &)> &passwordFunction)
 {
     d->checkPasswordFunction = passwordFunction;
+}
+
+bool CertificateInfo::isQualified() const
+{
+    return d->isQualified;
+}
+
+void CertificateInfo::setQualified(bool qualified)
+{
+    d->isQualified = qualified;
+}
+
+CertificateInfo::CertificateType CertificateInfo::certificateType() const
+{
+    return d->certificateType;
+}
+
+void CertificateInfo::setCertificateType(CertificateType type)
+{
+    d->certificateType = type;
 }
 
 class Okular::SignatureInfoPrivate : public QSharedData
@@ -442,7 +475,7 @@ QList<CertificateInfo> CertificateStore::signingCertificatesForNow(bool *userCan
     auto it = certs.begin();
     *nonDateValidCerts = false;
     while (it != certs.end()) {
-        if (it->validityStart() > now || now > it->validityEnd()) {
+        if (it->validityStart() > now || (it->validityEnd().isValid() && now > it->validityEnd())) {
             it = certs.erase(it);
             *nonDateValidCerts = true;
         } else {
@@ -450,4 +483,25 @@ QList<CertificateInfo> CertificateStore::signingCertificatesForNow(bool *userCan
         }
     }
     return certs;
+}
+
+QString Okular::errorString(SigningResult result, const QVariant &additionalMessage)
+{
+    switch (result) {
+    case SigningSuccess:
+        return {};
+    case FieldAlreadySigned: // We should not end up here, code should have caught it earlier and not allowed signature
+    case KeyMissing:         // Given we provide a key id back to poppler, this should only be able to happen if the user removes the key underneath us
+    case InternalSigningError:
+        return i18nc("%1 is a error code", "Internal signing error. Please report a bug with the steps to reproduce it. Error code %1", additionalMessage.toInt());
+    case GenericSigningError:
+        return xi18n("Could not sign document with location: <filename>%1</filename>", additionalMessage.toString());
+    case UserCancelled: // This is unlikely to actually happen in a way where we want to show a message
+        return i18n("Signing cancelled by user");
+    case BadPassphrase:
+        return i18n("Could not sign. Wrong passphrase");
+    case SignatureWriteFailed:
+        return xi18n("Could not write signed document at <filename>%1</filename>, please ensure you have selected a folder with write permission", additionalMessage.toString());
+    }
+    return i18n("Unknown signing error");
 }

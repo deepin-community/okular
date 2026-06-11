@@ -113,8 +113,6 @@ Context menu actions like Rename Bookmarks etc.)
 			<keyword
 >dvi</keyword>
 			<keyword
->chm</keyword>
-			<keyword
 >xps</keyword>
 			<keyword
 >comicbook</keyword>
@@ -125,8 +123,6 @@ Context menu actions like Rename Bookmarks etc.)
 			<keyword
 >mobipocket</keyword>
 			<keyword
->plucker</keyword>
-			<keyword
 >Anotación</keyword>
 		</keywordset>
 	</bookinfo>
@@ -136,7 +132,7 @@ Context menu actions like Rename Bookmarks etc.)
 		<para
 >&okular; es un visor universal de documentos para &kde; basado en el código de &kpdf;. Sin embargo, a pesar de estar basado en el código de &kpdf; &okular; tiene algunas funcionalidades únicas, tales como modo continuo y reconocimiento mejorado de presentaciones y uso de anotaciones. </para>
 		<para
->&okular; admite gran cantidad de formatos distintos, como &PDF;, &PostScript;, Tiff, CHM, DjVU, imágenes (png, jpg, &etc;) XPS, Fiction Books, Comic Book, Plucker, EPub, Fax y Markdown. Para ver todos los formatos reconocidos y sus características, consulte <ulink url="https://okular.kde.org/formats.php"
+>&okular; admite gran cantidad de formatos distintos, como &PDF;, &PostScript;, Tiff, DjVU, imágenes (png, jpg, &etc;) XPS, Fiction Books, Comic Book, Plucker, EPub, Fax y Markdown. Para ver todos los formatos reconocidos y sus características, consulte <ulink url="https://okular.kde.org/formats.php"
 >Manejadores de formatos de documentos de &okular;</ulink
 >. </para>
 		<screenshot>
@@ -807,7 +803,7 @@ Context menu actions like Rename Bookmarks etc.)
 ></menuchoice
 > o pulsando <keycap
 >F6</keycap
->. Una vez mostrada la barra de comentarios, solo hay que pulsar uno de sus botones o usar accesos rápidos de teclado (teclas desde <keycap
+>. Una vez mostrada la barra de comentarios, solo hay que pulsar uno de sus botones o usar atajos de teclado (teclas desde <keycap
 >1</keycap
 > a <keycap
 >9</keycap
@@ -1543,7 +1539,7 @@ Context menu actions like Rename Bookmarks etc.)
 > de la barra de herramientas principal. </para>
 					  <note>
 						  <para
->Puede usar los accesos rápidos de teclado de <keycombo action="simul"
+>Puede usar los atajos de teclado de <keycombo action="simul"
 >&Alt;<keycap
 >9</keycap
 ></keycombo
@@ -1926,7 +1922,7 @@ Context menu actions like Rename Bookmarks etc.)
 			<para
 >La función «ajustar ventana a la página» cambia el tamaño de la ventana para que tenga exactamente el mismo tamaño que la página con el factor de ampliación actual. Si la página no cabe completamente en la pantalla, se agranda la ventana para que se muestre la mayor parte posible de la página. </para>
 			<para
->Se puede acceder a esta función usando el acceso rápido de teclado <keycombo action="simul"
+>Se puede acceder a esta función usando el atajo de teclado <keycombo action="simul"
 >&Ctrl;<keycap
 >J</keycap
 ></keycombo
@@ -3038,7 +3034,7 @@ Context menu actions like Rename Bookmarks etc.)
 					</term>
 					<listitem>
 						<para
->El ratón puede trabajar como una herramienta de aumento. Pulsando el &LMB; y arrastrando puede aumentar la vista para ver el área seleccionada, pulsando el &RMB; se podrá ir a la anterior visualización del documento.</para>
+>El ratón puede trabajar como una herramienta de ampliación. Pulse el &LMB; y arrastre para ampliar la vista para ver el área seleccionada; pulse el &RMB; para ir a la anterior visualización del documento.</para>
 					</listitem>
 				</varlistentry>
 				<varlistentry>
@@ -3670,7 +3666,7 @@ Context menu actions like Rename Bookmarks etc.)
 						<para
 >Indica si se deben abrir en pestañas los documentos nuevos. No se usan pestañas por omisión.</para>
 						<para
->Los accesos rápidos de teclado predeterminados para cambiar entre pestañas son <keycombo
+>Los atajos de teclado predeterminados para cambiar entre pestañas son <keycombo
 >&Ctrl;<keycap
 >.</keycap
 ></keycombo
@@ -3786,11 +3782,11 @@ Context menu actions like Rename Bookmarks etc.)
 				<varlistentry>
 					<term
 ><guilabel
->Aumento predeterminado</guilabel
+>Ampliación predeterminada</guilabel
 ></term>
 					<listitem>
 						<para
->Estas opciones especifican el modo de zoom predeterminado para archivos que no se han abierto previamente. Para aquellos archivos que se abrieron con anterioridad se aplica el modo de zoom previo. </para>
+>Esta opción especifica el modo de ampliación predeterminado para archivos que no se han abierto previamente. Para los archivos que se abrieron con anterioridad se aplica el modo de ampliación previo. </para>
 					</listitem>
 				</varlistentry>
 			</variablelist>
@@ -3953,7 +3949,7 @@ Context menu actions like Rename Bookmarks etc.)
 						</variablelist>
                                                 <note
 ><para
->Puede configurar los accesos rápidos de teclado y las acciones de la barra de herramientas para los modos de color usando las correspondientes opciones del menú <guimenu
+>Puede configurar los atajos de teclado y las acciones de la barra de herramientas para los modos de color usando las correspondientes opciones del menú <guimenu
 >Preferencias</guimenu
 > de la ventana principal de &okular;.</para
 ></note>
@@ -4275,7 +4271,7 @@ Context menu actions like Rename Bookmarks etc.)
 >Por favor, recuerde que las herramientas de anotaciones en &okular; son altamente configurables. Por ejemplo, usted puede disponer de dos botones de la misma herramienta pero de distintos colores. No vacile en experimentar el elegir el conjunto de botones que se ajusten exactamente a su flujo de trabajo. </para>
 					  </note>
 					  <para
->Pulse sobre algún elemento en el cuadro de lista, a continuación pulse sobre el correspondiente botón en el lado derecho de la página a editar, elimine, mueva hacia arriba o abajo el elemento. El acceso rápido de teclado de la herramienta (teclas desde <keycap
+>Pulse sobre algún elemento en el cuadro de lista, a continuación pulse sobre el correspondiente botón en el lado derecho de la página a editar, elimine, mueva hacia arriba o abajo el elemento. El atajo de teclado de la herramienta (teclas desde <keycap
 >1</keycap
 > a <keycap
 >9</keycap

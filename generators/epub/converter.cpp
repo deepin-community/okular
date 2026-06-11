@@ -7,8 +7,8 @@
 #include "converter.h"
 
 #include <QAbstractTextDocumentLayout>
-#include <QApplication> // Because of the HACK
 #include <QFileInfo>
+#include <QRegularExpression>
 #include <QTextDocument>
 #include <QTextDocumentFragment>
 #include <QTextFrame>
@@ -61,7 +61,7 @@ void Converter::_emitData(Okular::DocumentInfo::Key key, enum epub_metadata type
         for (int i = 0; i < size; i++) {
             free(data[i]);
         }
-        free(data);
+        free(static_cast<void *>(data));
     }
 }
 
@@ -194,13 +194,6 @@ QTextDocument *Converter::convert(const QString &fileName)
     QVector<Okular::MovieAnnotation *> movieAnnots;
     QVector<Okular::SoundAction *> soundActions;
 
-    // HACK BEGIN Get the links without CSS to be blue
-    //            Remove if Qt ever gets fixed and the code in textdocumentgenerator.cpp works
-    const QPalette orig = qApp->palette();
-    QPalette p = orig;
-    p.setColor(QPalette::Link, Qt::blue);
-    // HACK END
-
     const QSize videoSize(320, 240);
     do {
         if (!epub_it_get_curr(it)) {
@@ -215,8 +208,10 @@ QTextDocument *Converter::convert(const QString &fileName)
         QString htmlContent = QString::fromUtf8(epub_it_get_curr(it));
 
         // as QTextCharFormat::anchorNames() ignores sections, replace it with <p>
-        htmlContent.replace(QRegExp(QStringLiteral("< *section")), QStringLiteral("<p"));
-        htmlContent.replace(QRegExp(QStringLiteral("< */ *section")), QStringLiteral("</p"));
+        static const QRegularExpression sectionStart {QStringLiteral("< *section")};
+        htmlContent.replace(sectionStart, QStringLiteral("<p"));
+        static const QRegularExpression sectionEnd {QStringLiteral("< */ *section")};
+        htmlContent.replace(sectionEnd, QStringLiteral("</p"));
 
         // convert svg tags to img
         const int maxHeight = mTextDocument->maxContentHeight();
@@ -250,7 +245,7 @@ QTextDocument *Converter::convert(const QString &fileName)
                         newDoc.setContent(QStringLiteral("<img src=\"%1\" height=\"%2\" width=\"%3\" />").arg(lnk).arg(ht).arg(wd));
                         imgNodes.append(newDoc.documentElement());
                     }
-                    for (const QDomNode &nd : qAsConst(imgNodes)) {
+                    for (const QDomNode &nd : std::as_const(imgNodes)) {
                         svgs.at(i).parentNode().replaceChild(nd, svgs.at(i));
                     }
                 }
@@ -296,10 +291,6 @@ QTextDocument *Converter::convert(const QString &fileName)
             htmlContent = dom.toString();
         }
 
-        // HACK BEGIN
-        qApp->setPalette(p);
-        // HACK END
-
         QTextBlock before;
         if (firstPage) {
             mTextDocument->setHtml(htmlContent);
@@ -309,9 +300,6 @@ QTextDocument *Converter::convert(const QString &fileName)
             before = _cursor->block();
             _cursor->insertHtml(htmlContent);
         }
-        // HACK BEGIN
-        qApp->setPalette(orig);
-        // HACK END
 
         QTextCursor csr(before); // a temporary cursor pointing at the begin of the last inserted block
         int index = 0;

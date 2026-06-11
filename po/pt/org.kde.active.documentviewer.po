@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: org\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2022-08-03 00:44+0000\n"
+"POT-Creation-Date: 2024-12-19 00:39+0000\n"
 "PO-Revision-Date: 2022-08-03 16:36+0100\n"
 "Last-Translator: José Nuno Coelho Pires <zepires@gmail.com>\n"
 "Language-Team: Portuguese <kde-i18n-pt@kde.org>\n"
@@ -13,184 +13,185 @@ msgstr ""
 "X-POFile-SpellExtra: Okular Android SHA cer\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
-#: package/contents/ui/Bookmarks.qml:20 package/contents/ui/OkularDrawer.qml:85
+#: ui/Bookmarks.qml:20 ui/OkularDrawer.qml:85
 msgid "Bookmarks"
 msgstr "Favoritos"
 
-#: package/contents/ui/CertificateViewerDialog.qml:21
+#: ui/CertificateViewerPage.qml:23
 msgid "Certificate Viewer"
 msgstr "Visualizador do Certificado"
 
-#: package/contents/ui/CertificateViewerDialog.qml:32
+#: ui/CertificateViewerPage.qml:26
 msgid "Issued By"
 msgstr "Emitido Por"
 
-#: package/contents/ui/CertificateViewerDialog.qml:37
-#: package/contents/ui/CertificateViewerDialog.qml:65
+#: ui/CertificateViewerPage.qml:31 ui/CertificateViewerPage.qml:56
 msgid "Common Name:"
 msgstr "Nome Comum:"
 
-#: package/contents/ui/CertificateViewerDialog.qml:43
-#: package/contents/ui/CertificateViewerDialog.qml:71
+#: ui/CertificateViewerPage.qml:38 ui/CertificateViewerPage.qml:63
 msgid "EMail:"
 msgstr "E-mail:"
 
-#: package/contents/ui/CertificateViewerDialog.qml:49
-#: package/contents/ui/CertificateViewerDialog.qml:77
+#: ui/CertificateViewerPage.qml:45 ui/CertificateViewerPage.qml:70
 msgid "Organization:"
 msgstr "Organização:"
 
-#: package/contents/ui/CertificateViewerDialog.qml:60
+#: ui/CertificateViewerPage.qml:51
 msgid "Issued To"
 msgstr "Emitido Para"
 
-#: package/contents/ui/CertificateViewerDialog.qml:88
+#: ui/CertificateViewerPage.qml:76
 msgid "Validity"
 msgstr "Validade"
 
-#: package/contents/ui/CertificateViewerDialog.qml:93
+#: ui/CertificateViewerPage.qml:81
 msgid "Issued On:"
 msgstr "Emitido a:"
 
-#: package/contents/ui/CertificateViewerDialog.qml:99
+#: ui/CertificateViewerPage.qml:88
 msgid "Expires On:"
 msgstr "Termina a:"
 
-#: package/contents/ui/CertificateViewerDialog.qml:110
+#: ui/CertificateViewerPage.qml:94
 msgid "Fingerprints"
 msgstr "Impressões Digitais"
 
-#: package/contents/ui/CertificateViewerDialog.qml:115
+#: ui/CertificateViewerPage.qml:99
 msgid "SHA-1 Fingerprint:"
 msgstr "Impressão Digital SHA-1:"
 
-#: package/contents/ui/CertificateViewerDialog.qml:121
+#: ui/CertificateViewerPage.qml:106
 msgid "SHA-256 Fingerprint:"
 msgstr "Impressão Digital SHA-256:"
 
-#: package/contents/ui/CertificateViewerDialog.qml:135
-msgid "Export..."
+#: ui/CertificateViewerPage.qml:118 ui/CertificateViewerPage.qml:130
+#, fuzzy
+#| msgid "Export..."
+msgid "Export…"
 msgstr "Exportar..."
 
-#: package/contents/ui/CertificateViewerDialog.qml:141
-#: package/contents/ui/SignaturePropertiesDialog.qml:148
+#: ui/CertificateViewerPage.qml:137 ui/SignaturePropertiesPage.qml:148
 msgid "Close"
 msgstr "Fechar"
 
-#: package/contents/ui/CertificateViewerDialog.qml:149
+#: ui/CertificateViewerPage.qml:146
 msgid "Certificate File (*.cer)"
 msgstr "Ficheiro de Certificado (*.cer)"
 
-#: package/contents/ui/CertificateViewerDialog.qml:164
-#: package/contents/ui/SignaturePropertiesDialog.qml:168
+#: ui/CertificateViewerPage.qml:161 ui/SignaturePropertiesPage.qml:169
 msgid "Error"
 msgstr "Erro"
 
-#: package/contents/ui/CertificateViewerDialog.qml:166
+#: ui/CertificateViewerPage.qml:163
 msgid "Could not export the certificate."
 msgstr "Não foi possível exportar o certificado."
 
-#: package/contents/ui/main.qml:23 package/contents/ui/main.qml:64
+#: ui/Main.qml:25 ui/Main.qml:66
 msgid "Okular"
 msgstr "Okular"
 
-#: package/contents/ui/main.qml:40
+#: ui/Main.qml:42
 msgid "Open..."
 msgstr "Abrir..."
 
-#: package/contents/ui/main.qml:47
+#: ui/Main.qml:49
 msgid "About"
 msgstr "Acerca"
 
-#: package/contents/ui/main.qml:104
+#: ui/Main.qml:99
 msgid "Password Needed"
 msgstr "Senha Necessária"
 
-#: package/contents/ui/MainView.qml:25
+#: ui/MainView.qml:26
 msgid "Remove bookmark"
 msgstr "Remover o favorito"
 
-#: package/contents/ui/MainView.qml:25
+#: ui/MainView.qml:26
 msgid "Bookmark this page"
 msgstr "Adicionar aos favoritos"
 
-#: package/contents/ui/MainView.qml:82
+#: ui/MainView.qml:82
 msgid "No document open"
 msgstr "Nenhum documento aberto"
 
-#: package/contents/ui/OkularDrawer.qml:57
+#: ui/OkularDrawer.qml:57
 msgid "Thumbnails"
 msgstr "Miniaturas"
 
-#: package/contents/ui/OkularDrawer.qml:71
+#: ui/OkularDrawer.qml:71
 msgid "Table of contents"
 msgstr "Índice analítico"
 
-#: package/contents/ui/OkularDrawer.qml:99
+#: ui/OkularDrawer.qml:99
 msgid "Signatures"
 msgstr "Assinaturas"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:30
+#: ui/SignaturePropertiesPage.qml:33
 msgid "Signature Properties"
 msgstr "Propriedades da Assinatura"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:44
+#: ui/SignaturePropertiesPage.qml:40
 msgid "Validity Status"
 msgstr "Estado da Validade"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:50
+#: ui/SignaturePropertiesPage.qml:46
 msgid "Signature Validity:"
 msgstr "Validade da Assinatura:"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:56
+#: ui/SignaturePropertiesPage.qml:53
 msgid "Document Modifications:"
 msgstr "Modificações do Documento:"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:63
+#: ui/SignaturePropertiesPage.qml:58
 msgid "Additional Information"
 msgstr "Dados Adicionais"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:72
+#: ui/SignaturePropertiesPage.qml:64
 msgid "Signed By:"
 msgstr "Assinado Por:"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:78
+#: ui/SignaturePropertiesPage.qml:71
 msgid "Signing Time:"
 msgstr "Hora da Assinatura:"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:84
+#: ui/SignaturePropertiesPage.qml:80
 msgid "Reason:"
 msgstr "Razão:"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:91
+#: ui/SignaturePropertiesPage.qml:90
 msgid "Location:"
 msgstr "Localização:"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:100
+#: ui/SignaturePropertiesPage.qml:96
 msgid "Document Version"
 msgstr "Versão do Documento"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:110
+#: ui/SignaturePropertiesPage.qml:104
 msgctxt "Document Revision <current> of <total>"
 msgid "Document Revision %1 of %2"
 msgstr "Versão %1 de %2 do Documento"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:114
-msgid "Save Signed Version..."
+#: ui/SignaturePropertiesPage.qml:108
+#, fuzzy
+#| msgid "Save Signed Version..."
+msgid "Save Signed Version…"
 msgstr "Gravar a Versão Assinada..."
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:128
-msgid "View Certificate..."
+#: ui/SignaturePropertiesPage.qml:122 ui/SignaturePropertiesPage.qml:137
+#, fuzzy
+#| msgid "View Certificate..."
+msgid "View Certificate…"
 msgstr "Ver o Certificado..."
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:170
+#: ui/SignaturePropertiesPage.qml:171
 msgid "Could not save the signature."
 msgstr "Não foi possível gravar a assinatura."
 
-#: package/contents/ui/Signatures.qml:27
+#: ui/Signatures.qml:27
 msgid "Not Available"
 msgstr "Não Disponível"
 
-#: package/contents/ui/ThumbnailsBase.qml:43
+#: ui/ThumbnailsBase.qml:42
 msgid "No results found."
 msgstr "Não foram encontrados resultados."

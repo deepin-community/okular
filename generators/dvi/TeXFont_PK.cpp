@@ -46,7 +46,7 @@
 #include <cmath>
 #include <math.h>
 
-//#define DEBUG_PK
+// #define DEBUG_PK
 
 #define PK_PRE 247
 #define PK_ID 89
@@ -597,7 +597,7 @@ void TeXFont_PK::read_PK_char(unsigned int ch)
         // that is, big endian. Since XWindows needs little endian, we
         // need to change the bit order now.
         unsigned char *bitmapData = (unsigned char *)characterBitmaps[ch]->bits;
-        unsigned char *endOfData = bitmapData + characterBitmaps[ch]->bytes_wide * characterBitmaps[ch]->h;
+        const unsigned char *endOfData = bitmapData + characterBitmaps[ch]->bytes_wide * characterBitmaps[ch]->h;
         while (bitmapData < endOfData) {
             *bitmapData = bitflip[*bitmapData];
             bitmapData++;
@@ -732,6 +732,11 @@ void TeXFont_PK::read_PK_index()
         } else {
             bytes_left = (flag_low_bits << 8) + one(file);
             ch = one(file);
+        }
+
+        if (ch >= TeXFontDefinition::max_num_of_chars_in_font) {
+            qCCritical(OkularDviDebug) << "TeXFont_PK::read_PK_index(): ch is out of bounds" << ch;
+            return;
         }
 
         glyphtable[ch].addr = ftell(file);

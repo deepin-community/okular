@@ -4,25 +4,25 @@
 # Thomas Boeglin <thomas.boeglin@gmail.com>, 2007, 2008.
 # Guillaume Pujol <guill.p@gmail.com>, 2008.
 # Florian Guillochon <florian.guillochon@gmail.com>, 2009.
-# xavier <xavier.besnard@neuf.fr>, 2012, 2013, 2020, 2021, 2023.
+# SPDX-FileCopyrightText: 2012, 2013, 2020, 2021, 2023, 2025 Xavier Besnard <xavier.besnard@kde.org>
 # Peter Potrowl <peter.potrowl@gmail.com>, 2018, 2019.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: okular_poppler\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2023-06-29 00:44+0000\n"
-"PO-Revision-Date: 2023-07-17 21:54+0200\n"
-"Last-Translator: Xavier BESNARD <xavier.besnard@neuf.fr>\n"
-"Language-Team: fr\n"
+"POT-Creation-Date: 2025-03-07 00:40+0000\n"
+"PO-Revision-Date: 2025-03-08 10:23+0100\n"
+"Last-Translator: Xavier Besnard <xavier.besnard@kde.org>\n"
+"Language-Team: French <French <kde-francophone@kde.org>>\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 23.04.3\n"
-"X-Environment: kde\n"
 "X-Accelerator-Marker: &\n"
+"X-Environment: kde\n"
+"X-Generator: Lokalize 24.12.3\n"
 "X-Text-Markup: kde4\n"
 
 #, kde-format
@@ -34,65 +34,83 @@ msgstr "Xavier Besnard, Thomas Boeglin, Florian Guillochon, Peter Potrowl"
 msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr ""
-"xavier.besnard@neuf.fr, thomas.boeglin@gmail.com, florian.guillochon@gmail."
+"xavier.besnard@kde.org, thomas.boeglin@gmail.com, florian.guillochon@gmail."
 "com, peter.potrowl@gmail.com"
 
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_OverprintPreviewEnabled)
-#: conf/pdfsettingswidget.ui:17
+#. i18n: ectx: property (text), widget (QLabel, label_3)
+#: conf/pdfsettingswidget.ui:19
 #, kde-format
-msgid "Enable overprint preview"
-msgstr "Activer un aperçu de sur-impression"
+msgid "Enable overprint preview:"
+msgstr "Activer un aperçu de sur-impression :"
+
+#. i18n: ectx: property (text), item, widget (QComboBox, kcfg_OverprintPreviewEnabled)
+#: conf/pdfsettingswidget.ui:27
+#, kde-format
+msgid "Never"
+msgstr "Jamais"
+
+#. i18n: ectx: property (text), item, widget (QComboBox, kcfg_OverprintPreviewEnabled)
+#: conf/pdfsettingswidget.ui:32
+#, kde-format
+msgid "Always"
+msgstr "Toujours"
+
+#. i18n: ectx: property (text), item, widget (QComboBox, kcfg_OverprintPreviewEnabled)
+#: conf/pdfsettingswidget.ui:37
+#, kde-format
+msgid "Automatic"
+msgstr "Automatique"
 
 #. i18n: ectx: property (text), widget (QLabel, label)
-#: conf/pdfsettingswidget.ui:26
+#: conf/pdfsettingswidget.ui:62
 #, kde-format
 msgid "Enhance thin lines:"
 msgstr "Épaissir les lignes fines :"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_EnhanceThinLines)
-#: conf/pdfsettingswidget.ui:37 generator_pdf.cpp:947
+#: conf/pdfsettingswidget.ui:73 generator_pdf.cpp:1031
 #, kde-format
 msgid "No"
 msgstr "Non"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_EnhanceThinLines)
-#: conf/pdfsettingswidget.ui:42
+#: conf/pdfsettingswidget.ui:78
 #, kde-format
 msgid "Solid"
 msgstr "Solide"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_EnhanceThinLines)
-#: conf/pdfsettingswidget.ui:47
+#: conf/pdfsettingswidget.ui:83
 #, kde-format
 msgid "Shape"
 msgstr "Forme"
 
 #. i18n: ectx: property (text), widget (QLabel, label_2)
-#: conf/pdfsettingswidget.ui:72
+#: conf/pdfsettingswidget.ui:108
 #, kde-format
 msgid "Default scaling mode when printing:"
 msgstr "Mode de mise à l'échelle par défaut pour l'impression :"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_PrintScaleMode)
-#: conf/pdfsettingswidget.ui:80 generator_pdf.cpp:103
+#: conf/pdfsettingswidget.ui:116 generator_pdf.cpp:101
 #, kde-format
 msgid "Fit to printable area"
 msgstr "Ajuster à la zone imprimable"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_PrintScaleMode)
-#: conf/pdfsettingswidget.ui:85 generator_pdf.cpp:104
+#: conf/pdfsettingswidget.ui:121 generator_pdf.cpp:102
 #, kde-format
 msgid "Fit to full page"
 msgstr "Ajuster à la page entière"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_PrintScaleMode)
-#: conf/pdfsettingswidget.ui:90 generator_pdf.cpp:105
+#: conf/pdfsettingswidget.ui:126 generator_pdf.cpp:103
 #, kde-format
 msgid "None; print original size"
 msgstr "Aucun ; imprimer en taille originale"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_CheckOCSPServers)
-#: conf/pdfsettingswidget.ui:113
+#: conf/pdfsettingswidget.ui:149
 #, kde-format
 msgid ""
 "Enabling this option will allow Okular to contact 3rd-party OCSP servers to "
@@ -104,7 +122,7 @@ msgstr ""
 "numérique ont été révoqués depuis leur création."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_CheckOCSPServers)
-#: conf/pdfsettingswidget.ui:116
+#: conf/pdfsettingswidget.ui:152
 #, kde-format
 msgid ""
 "Check revocation of digital signatures' certificates using 3rd-party servers"
@@ -113,57 +131,75 @@ msgstr ""
 "en utilisant des serveurs « OCSP » tiers."
 
 #. i18n: ectx: property (text), widget (QLabel, label_2)
-#: conf/pdfsettingswidget.ui:138
+#: conf/pdfsettingswidget.ui:174
 #, kde-format
 msgid "Signature backend:"
 msgstr "Moteur de signature :"
 
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_EnablePgp)
+#: conf/pdfsettingswidget.ui:200
+#, kde-format
+msgctxt "@info:tooltip"
+msgid ""
+"These signatures can only be validated by modern Okular users with GnuPG "
+"backend activated"
+msgstr ""
+"Ces signatures ne peuvent être validées que par les utilisateurs de versions "
+"récentes de Okular ayant le moteur GnuPG activé"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_EnablePgp)
+#: conf/pdfsettingswidget.ui:203
+#, kde-format
+msgctxt "@option:check"
+msgid "Allow PGP keys for signatures (Okular extension)"
+msgstr "Autoriser les clés « PGP » pour les signatures (Extension de Okular)"
+
 #. i18n: ectx: property (title), widget (QGroupBox, certDBGroupBox)
-#: conf/pdfsettingswidget.ui:164
+#: conf/pdfsettingswidget.ui:210
 #, kde-format
 msgid "Certificate Database"
 msgstr "Base de données de certificats"
 
 #. i18n: ectx: property (text), widget (QRadioButton, kcfg_UseDefaultCertDB)
-#: conf/pdfsettingswidget.ui:173
+#: conf/pdfsettingswidget.ui:219
 #, kde-format
 msgid "Default:"
 msgstr "Par défaut :"
 
 #. i18n: ectx: property (text), widget (QRadioButton, customRadioButton)
-#: conf/pdfsettingswidget.ui:180
+#: conf/pdfsettingswidget.ui:226
 #, kde-format
 msgid "Custom:"
 msgstr "Personnalisé :"
 
 #. i18n: ectx: property (title), widget (QGroupBox, certificatesGroup)
-#: conf/pdfsettingswidget.ui:197
+#: conf/pdfsettingswidget.ui:243
 #, kde-format
 msgid "Available Certificates"
 msgstr "Certificats disponibles"
 
 #. i18n: ectx: property (text), widget (QPushButton, loadSignaturesButton)
-#: conf/pdfsettingswidget.ui:205
+#: conf/pdfsettingswidget.ui:251
 #, kde-format
 msgid "&Load Signatures"
 msgstr "Charger &les signatures"
 
-#: generator_pdf.cpp:88
+#: generator_pdf.cpp:86
 #, kde-format
 msgid "PDF Options"
 msgstr "Options « PDF »"
 
-#: generator_pdf.cpp:90
+#: generator_pdf.cpp:88
 #, kde-format
 msgid "Print annotations"
 msgstr "Imprimer les annotations"
 
-#: generator_pdf.cpp:91
+#: generator_pdf.cpp:89
 #, kde-format
 msgid "Include annotations in the printed document"
 msgstr "Insérer les annotations dans le document imprimé"
 
-#: generator_pdf.cpp:92
+#: generator_pdf.cpp:90
 #, kde-format
 msgid ""
 "Includes annotations in the printed document. You can disable this if you "
@@ -172,17 +208,17 @@ msgstr ""
 "Insère les annotations dans le document imprimé. Vous pouvez désactiver ceci "
 "si vous souhaitez imprimer le document original sans annotation."
 
-#: generator_pdf.cpp:94
+#: generator_pdf.cpp:92
 #, kde-format
 msgid "Force rasterization"
 msgstr "Forcer la rastérisation (conversion en image)"
 
-#: generator_pdf.cpp:95
+#: generator_pdf.cpp:93
 #, kde-format
 msgid "Rasterize into an image before printing"
 msgstr "Rastériser (convertir en image) avant l'impression"
 
-#: generator_pdf.cpp:96
+#: generator_pdf.cpp:94
 #, kde-format
 msgid ""
 "Forces the rasterization of each page into an image before printing it. This "
@@ -194,53 +230,53 @@ msgstr ""
 "utile pour imprimer des documents dont l'impression directe semble "
 "incorrecte."
 
-#: generator_pdf.cpp:106
+#: generator_pdf.cpp:104
 #, kde-format
 msgid "Scaling mode for the printed pages"
 msgstr "Mode de mise à l'échelle pour les pages imprimées"
 
-#: generator_pdf.cpp:107
+#: generator_pdf.cpp:105
 #, kde-format
 msgid "Scale mode:"
 msgstr "Mode de mise à l'échelle :"
 
-#: generator_pdf.cpp:945
+#: generator_pdf.cpp:1029
 #, kde-format
 msgctxt "PDF v. <version>"
 msgid "PDF v. %1.%2"
 msgstr "PDF version %1.%2"
 
-#: generator_pdf.cpp:945
+#: generator_pdf.cpp:1029
 #, kde-format
 msgid "Format"
 msgstr "Format"
 
-#: generator_pdf.cpp:946
+#: generator_pdf.cpp:1030
 #, kde-format
 msgid "Encrypted"
 msgstr "Chiffré"
 
-#: generator_pdf.cpp:946
+#: generator_pdf.cpp:1030
 #, kde-format
 msgid "Unencrypted"
 msgstr "Non chiffré"
 
-#: generator_pdf.cpp:946
+#: generator_pdf.cpp:1030
 #, kde-format
 msgid "Security"
 msgstr "Sécurité"
 
-#: generator_pdf.cpp:947
+#: generator_pdf.cpp:1031
 #, kde-format
 msgid "Yes"
 msgstr "Oui"
 
-#: generator_pdf.cpp:947
+#: generator_pdf.cpp:1031
 #, kde-format
 msgid "Optimized"
 msgstr "Optimisé"
 
-#: generator_pdf.cpp:1378
+#: generator_pdf.cpp:1498
 #, kde-format
 msgid ""
 "Signed by: %1\n"
@@ -251,12 +287,12 @@ msgstr ""
 "\n"
 "Date : %2"
 
-#: generator_pdf.cpp:1581
+#: generator_pdf.cpp:1720
 #, kde-format
 msgid "Using Poppler %1"
 msgstr "Utilisation de Poppler %1"
 
-#: generator_pdf.cpp:1583
+#: generator_pdf.cpp:1722
 #, kde-format
 msgid ""
 "Using Poppler %1\n"
@@ -267,17 +303,17 @@ msgstr ""
 "\n"
 "Construit sur Poppler %2"
 
-#: generator_pdf.cpp:1618
+#: generator_pdf.cpp:1757
 #, kde-format
 msgid "PDF"
 msgstr "PDF"
 
-#: generator_pdf.cpp:1618
+#: generator_pdf.cpp:1757
 #, kde-format
 msgid "PDF Backend Configuration"
 msgstr "Configuration du moteur PDF"
 
-#: generator_pdf.cpp:2111
+#: generator_pdf.cpp:2243
 #, kde-format
 msgid ""
 "Some errors were found in the document, Okular might not be able to show the "
@@ -286,24 +322,40 @@ msgstr ""
 "Des erreurs ont été trouvées dans le document. Okular pourrait ne pas être "
 "en mesure d'afficher le contenu correctement."
 
-#: pdfsettingswidget.cpp:128
+#: pdfsettingswidget.cpp:122
+#, kde-format
+msgctxt "@info Kind of a notice/warning"
+msgid ""
+"These signatures only work between modern versions of Okular with the GnuPG "
+"based backend activated"
+msgstr ""
+"Ces signatures ne fonctionnent qu'entre les versions récentes de Okular "
+"ayant  le moteur  reposant sur GnuPG activé"
+
+#: pdfsettingswidget.cpp:123
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Enable PGP Signatures"
+msgstr "Activer les signatures « PGP »"
+
+#: pdfsettingswidget.cpp:157
 #, kde-format
 msgctxt "Name of the person to whom the cerficate was issued"
 msgid "Issued to"
 msgstr "Émis pour"
 
-#: pdfsettingswidget.cpp:128
+#: pdfsettingswidget.cpp:157
 #, kde-format
 msgid "E-mail"
 msgstr "Courriel"
 
-#: pdfsettingswidget.cpp:128
+#: pdfsettingswidget.cpp:157
 #, kde-format
 msgctxt "Certificate expiration date"
 msgid "Expiration date"
 msgstr "Date d'expiration"
 
-#: pdfsettingswidget.cpp:145
+#: pdfsettingswidget.cpp:174
 #, kde-format
 msgid ""
 "You are using a Poppler library built without NSS support.\n"
@@ -313,24 +365,30 @@ msgstr ""
 "prise en charge de « NSS ».\n"
 "L'ajout de signatures numériques est indisponible pour cette raison."
 
-#: pdfsettingswidget.cpp:186
+#: pdfsettingswidget.cpp:197
+#, kde-format
+msgctxt "certificate end validity"
+msgid "forever"
+msgstr "pour toujours"
+
+#: pdfsettingswidget.cpp:223
 #, kde-format
 msgid "Restart needed"
 msgstr "Redémarrage nécessaire"
 
-#: pdfsettingswidget.cpp:186
+#: pdfsettingswidget.cpp:223
 #, kde-format
 msgid "You need to restart Okular after changing the NSS directory settings"
 msgstr ""
 "Vous devez redémarrer Okular après modification des paramètres de dossier "
 "« NSS »."
 
-#: pdfsignatureutils.cpp:194
+#: pdfsignatureutils.cpp:239
 #, kde-format
 msgid "Enter Password"
 msgstr "Veuillez saisir le mot de passe"
 
-#: pdfsignatureutils.cpp:194
+#: pdfsignatureutils.cpp:239
 #, kde-format
 msgid "Enter password to open %1:"
 msgstr "Veuillez saisir le mot de passe pour ouvrir %1 :"

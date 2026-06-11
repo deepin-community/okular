@@ -12,6 +12,7 @@
 #ifndef _OKULAR_GENERATOR_H_
 #define _OKULAR_GENERATOR_H_
 
+#include "action.h"
 #include "document.h"
 #include "fontinfo.h"
 #include "global.h"
@@ -362,6 +363,32 @@ public:
     virtual const QList<EmbeddedFile *> *embeddedFiles() const;
 
     /**
+     * This enum identifies default page layouts.
+     *
+     * @since 24.12
+     */
+    enum PageLayout {
+        NoLayout = -1, ///< Layout not specified
+        SinglePage,    ///< Display a single page
+        TwoPageLeft,   ///< Display the pages in two columns, with odd-numbered pages on the left
+        TwoPageRight   ///< Display the pages in two columns, with odd-numbered pages on the right
+    };
+
+    /**
+     * This method returns the default page layout.
+     *
+     * @since 24.12
+     */
+    virtual PageLayout defaultPageLayout() const;
+
+    /**
+     * This method returns if the default page layout is continuous.
+     *
+     * @since 24.12
+     */
+    virtual bool defaultPageContinuous() const;
+
+    /**
      * This enum identifies the metric of the page size.
      */
     enum PageSizeMetric {
@@ -447,9 +474,9 @@ public:
     virtual QAbstractItemModel *layersModel() const;
 
     /**
-     * Calls the backend to execute an BackendOpaqueAction
+     * Calls the backend to execute a BackendOpaqueAction @p action and returns BackendOpaqueAction result
      */
-    virtual void opaqueAction(const BackendOpaqueAction *action);
+    virtual BackendOpaqueAction::OpaqueActionResult opaqueAction(const BackendOpaqueAction *action);
 
     /**
      * Frees the contents of the opaque action (if any);
@@ -457,6 +484,13 @@ public:
      * @since 22.04
      */
     virtual void freeOpaqueActionContents(const BackendOpaqueAction &action);
+
+    /**
+     * Retrieves the additional document action for the specified @p type .
+     *
+     * @since 24.08
+     */
+    virtual Okular::Action *additionalDocumentAction(Document::DocumentAdditionalActionType type);
 
 Q_SIGNALS:
     /**
@@ -615,18 +649,6 @@ class OKULARCORE_EXPORT PixmapRequest
 public:
     enum PixmapRequestFeature { NoFeature = 0, Asynchronous = 1, Preload = 2 };
     Q_DECLARE_FLAGS(PixmapRequestFeatures, PixmapRequestFeature)
-
-    /**
-     * Creates a new pixmap request.
-     *
-     * @param observer The observer.
-     * @param pageNumber The page number.
-     * @param width The width of the page in logical pixels.
-     * @param height The height of the page in logical pixels.
-     * @param priority The priority of the request.
-     * @param features The features of generation.
-     */
-    [[deprecated("This PixmapRequest constructor is deprecated, use the one including the device pixel ratio")]] PixmapRequest(DocumentObserver *observer, int pageNumber, int width, int height, int priority, PixmapRequestFeatures features);
 
     /**
      * Creates a new pixmap request.

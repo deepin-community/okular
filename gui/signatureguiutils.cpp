@@ -17,9 +17,9 @@ namespace SignatureGuiUtils
 QVector<const Okular::FormFieldSignature *> getSignatureFormFields(const Okular::Document *doc)
 {
     uint curPage = 0;
-    const uint endPage = doc->pages() - 1;
+    const uint numPages = doc->pages();
     QVector<const Okular::FormFieldSignature *> signatureFormFields;
-    while (curPage <= endPage) {
+    while (curPage < numPages) {
         const QList<Okular::FormField *> formFields = doc->page(curPage++)->formFields();
         for (Okular::FormField *f : formFields) {
             if (f->type() == Okular::FormField::FormSignature) {
@@ -68,6 +68,8 @@ QString getReadableCertStatus(Okular::SignatureInfo::CertificateStatus certStatu
         return i18n("Certificate has Expired.");
     case Okular::SignatureInfo::CertificateNotVerified:
         return i18n("Certificate has not yet been verified.");
+    case Okular::SignatureInfo::CertificateVerificationInProgress:
+        return i18n("Certificate validation in progress");
     default:
         return i18n("Unknown issue with Certificate or corrupted data.");
     }
@@ -175,10 +177,11 @@ QString getReadableModificationSummary(const Okular::SignatureInfo &signatureInf
 
 std::pair<KMessageWidget::MessageType, QString> documentSignatureMessageWidgetText(const Okular::Document *doc)
 {
+    uint curPage = 0;
     const uint numPages = doc->pages();
     bool isDigitallySigned = false;
-    for (uint i = 0; i < numPages; i++) {
-        const QList<Okular::FormField *> formFields = doc->page(i)->formFields();
+    while (curPage < numPages && !isDigitallySigned) {
+        const QList<Okular::FormField *> formFields = doc->page(curPage++)->formFields();
         for (const Okular::FormField *f : formFields) {
             if (f->type() == Okular::FormField::FormSignature) {
                 isDigitallySigned = true;

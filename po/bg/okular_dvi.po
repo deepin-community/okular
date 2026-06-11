@@ -3,20 +3,20 @@
 #
 # Zlatko Popov <zlatkopopov@fsa-bg.org>, 2007.
 # Yasen Pramatarov <yasen@lindeas.com>, 2009.
-# Mincho Kondarev <mkondarev@yahoo.de>, 2022.
+# SPDX-FileCopyrightText: 2022, 2024 Mincho Kondarev <mkondarev@yahoo.de>
 msgid ""
 msgstr ""
 "Project-Id-Version: okular_dvi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2022-04-09 00:43+0000\n"
-"PO-Revision-Date: 2022-05-21 22:25+0200\n"
+"POT-Creation-Date: 2024-08-16 00:38+0000\n"
+"PO-Revision-Date: 2024-11-10 20:12+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
-"Language-Team: Bulgarian <dict@fsa-bg.org>\n"
+"Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 22.04.0\n"
+"X-Generator: Lokalize 24.11.70\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
 #, kde-format
@@ -41,15 +41,15 @@ msgid ""
 "em> program.</p><p>Hint to the perplexed system administrator: Okular uses "
 "the PATH environment variable when looking for programs.</p></qt>"
 msgstr ""
-"<qt> <p> Okular не можа да намери програмата <em> dvipdfm </em> на вашия "
+"<qt><p> Okular не можа да намери програмата <em> dvipdfm </em> на вашия "
 "компютър. Тази програма е от съществено значение за работата на функцията за "
 "експортиране. Можете обаче да конвертирате DVI-файла в PDF с помощта на "
 "функция за печат на Okular, но това често води до документи, които се "
 "отпечатват добре, но са с по-ниско качество, ако се гледат в Acrobat Reader. "
 "Може да е разумно да надстроите до по-нова версия на вашата TeX дистрибуция, "
-"която включва <em> dvipdfm </ em> program. </p> <p> Съвет за недоумения "
+"която включва <em> dvipdfm </em> program.</p><p> Съвет за недоумения "
 "системен администратор: Okular използва променливата на средата PATH, когато "
-"търси програми. </p> </qt>"
+"търси програми.</p></qt>"
 
 #: dviexport.cpp:142
 #, kde-format
@@ -73,11 +73,11 @@ msgid ""
 "functionality that you require is therefore unavailable in this version of "
 "Okular.</qt>"
 msgstr ""
-"<qt> Този DVI файл се отнася до външни графични файлове, които не са във "
+"<qt>Този DVI файл се отнася до външни графични файлове, които не са във "
 "формат PostScript и не могат да бъдат обработвани от програмата <em> dvips </"
 "em>, която Okular използва вътрешно за отпечатване или експортиране в "
 "PostScript. Функционалността, която използвате следователно не е налице в "
-"тази версия на Okular. </qt>"
+"тази версия на Okular.</qt>"
 
 #: dviexport.cpp:176
 #, kde-format
@@ -87,10 +87,10 @@ msgid ""
 "perplexed system administrator: Okular uses the PATH environment variable "
 "when looking for programs.</p></qt>"
 msgstr ""
-"<qt> <p> Okular не можа да намери програмата <em> dvips </em> на вашия "
+"<qt><p> Okular не можа да намери програмата <em> dvips </em> на вашия "
 "компютър. Тази програма е от съществено значение за работата на функцията за "
-"експортиране. </p> <p> Съвет за недоумения системен администратор: Okular "
-"използва променливата на средата PATH, когато търси програми. </p> </qt>"
+"експортиране.</p><p> Съвет за недоумения системен администратор: Okular "
+"използва променливата на средата PATH, когато търси програми.</p></qt>"
 
 #: dviexport.cpp:270
 #, kde-format
@@ -157,18 +157,18 @@ msgid ""
 "strong> from the command line to check if it really works.</p><p><em>PATH:</"
 "em> %2</p></qt>"
 msgstr ""
-"<qt> <p> Външната програма <strong> pdf2ps </strong> не може да бъде "
+"<qt><p> Външната програма <strong> pdf2ps </strong> не може да бъде "
 "стартирана. В резултат PDF файлът %1 не може да бъде преобразуван в "
 "PostScript. Следователно някои графични елементи във вашия документ няма да "
-"бъдат показва се. </p> <p> <b> Възможна причина: </b> Програмата <strong> "
+"бъдат показва се.</p><p><b> Възможна причина: </b> Програмата <strong> "
 "pdf2ps </strong> може да не е инсталирана на вашата система или да не бъде "
-"намерена в текущата пътека за търсене. </p> > <p> <b> Какво можете да "
-"направите: </b> Програмата <strong> pdf2ps </strong> обикновено се съдържа в "
+"намерена в текущата пътека за търсене.</p>><p><b> Какво можете да направите: "
+"</b> Програмата <strong> pdf2ps </strong> обикновено се съдържа в "
 "дистрибуциите на системата за тълкуване на ghostscript PostScript. Ако "
 "ghostscript не е инсталиран на вашата система, можете да инсталирате го "
 "сега. Ако сте сигурни, че ghostscript е инсталиран, опитайте да използвате "
 "<strong> pdf2ps </strong> от командния ред, за да проверите дали наистина "
-"работи. </p> <p> <em> PATH: </em>  %2 </p> </qt>"
+"работи.</p><p><em> PATH: </em>  %2</p></qt>"
 
 #: dviFile.cpp:410
 #, kde-format
@@ -204,7 +204,7 @@ msgstr "Всички външни PostScript файлове са вграден�
 #: dviRenderer.cpp:419
 #, kde-format
 msgid "The specified file '%1' does not exist."
-msgstr "Посоченият файл '%1' не съществува."
+msgstr "Посоченият файл „%1“ не съществува."
 
 #: dviRenderer.cpp:565
 #, kde-format
@@ -231,7 +231,7 @@ msgstr ""
 msgid "The DVI code set a character of an unknown font."
 msgstr "DVI кодът зададе знак от непознат шрифт."
 
-#: dviRenderer_draw.cpp:270 dviRenderer_prescan.cpp:668
+#: dviRenderer_draw.cpp:270 dviRenderer_prescan.cpp:667
 #, kde-format
 msgid "The DVI code referred to font #%1, which was not previously defined."
 msgstr "DVI кодът отпраща към шрифт #%1, който предварително не е дефиниран."
@@ -284,7 +284,7 @@ msgstr "Страница %1:  PostScript файлът <strong>%2</strong> не �
 #: dviRenderer_prescan.cpp:261
 #, kde-format
 msgid "The papersize data '%1' could not be parsed."
-msgstr "Данните за размера '%1' не могат да бъдат обработени."
+msgstr "Данните за размера „%1“ не могат да бъдат обработени."
 
 #: fontpool.cpp:209
 #, kde-format
@@ -293,10 +293,9 @@ msgid ""
 "to display the current DVI file. Your document might be unreadable.</"
 "p><p><small><b>PATH:</b> %1</small></p><p><small>%2</small></p></qt>"
 msgstr ""
-"<qt> <p> Okular не успя да намери всички файлове с шрифтове, които са "
-"необходими за показване на текущия DVI файл. Документът ви може да е "
-"нечетим. </p> <p> <small> <b> PATH: </ b> %1 </small> </p> <p> <small> %2 </"
-"small> </p> </qt>"
+"<qt><p> Okular не успя да намери всички файлове с шрифтове, които са "
+"необходими за показване на текущия DVI файл. Документът ви може да е нечетим."
+"</p><p><small><b> PATH: </b> %1 </small></p><p><small> %2 </small></p></qt>"
 
 #: fontpool.cpp:284
 #, kde-format
@@ -307,12 +306,12 @@ msgid ""
 "your system, or it cannot be found in the current search path.</"
 "p><p><small><b>PATH:</b> %1</small></p><p><small>%2</small></p></qt>"
 msgstr ""
-"<qt> <p> Имаше проблеми при изпълнението на <em> kpsewhich </em>. В резултат "
+"<qt><p> Имаше проблеми при изпълнението на <em> kpsewhich </em>. В резултат "
 "на това някои шрифтови файлове не можаха да бъдат намерени и вашият документ "
 "може да е нечетим. <br/> Възможна причина: <em> kpsewhich </em> програмата "
 "може би не е инсталирана на вашата система или не може да бъде намерена в "
-"текущата пътека за търсене. </p> <p> <small> <b> PATH: </b> %1 </small> </"
-"p><p><small>%2</small></p> </qt>"
+"текущата пътека за търсене.</p><p><small><b> PATH: </b> %1 </small></"
+"p><p><small>%2</small></p></qt>"
 
 #: fontpool.cpp:305
 #, kde-format
@@ -321,24 +320,39 @@ msgid ""
 "error %2). As a result, some font files could not be located, and your "
 "document might be unreadable.</qt>"
 msgstr ""
-"<qt> Генерирането на шрифта от <em> kpsewhich </em> бе прекъснато (изходен "
+"<qt>Генерирането на шрифта от <em> kpsewhich </em> бе прекъснато (изходен "
 "код %1, грешка %2). В резултат на това някои шрифтови файлове не можаха да "
-"бъдат намерени и документът ви може да бъде нечетим. </ qt>"
+"бъдат намерени и документът ви може да бъде нечетим.</qt>"
 
-#: fontpool.cpp:481
+#: fontpool.cpp:482
 #, kde-format
 msgid "Currently generating %1 at %2 dpi..."
 msgstr "В момента се генерира %1 при %2 dpi..."
 
-#: generator_dvi.cpp:293
+#: generator_dvi.cpp:287
 #, kde-format
 msgid "Generator/Date"
 msgstr "Генератор/Дата"
 
-#: generator_dvi.cpp:382
+#: generator_dvi.cpp:376
 #, kde-format
 msgid "Font file not found"
 msgstr "Файлът с шрифтовете не е открит"
+
+#: pageSize.cpp:298
+#, kde-format
+msgid "%1 × %2"
+msgstr "%1 × %2"
+
+#: pageSize.cpp:311
+#, kde-format
+msgid "%1 × %2 mm"
+msgstr "%1 × %2 mm"
+
+#: pageSize.cpp:313
+#, kde-format
+msgid "%1 × %2 in"
+msgstr "%1 × %2 in"
 
 #: pageSize.cpp:318
 #, kde-format
@@ -350,7 +364,7 @@ msgstr "портрет"
 msgid "landscape"
 msgstr "пейзаж"
 
-#: psgs.cpp:284
+#: psgs.cpp:283
 #, kde-format
 msgid ""
 "The version of Ghostview that is installed on this computer does not contain "
@@ -373,7 +387,7 @@ msgid ""
 "Error in DVIfile '%1', page %2. Color pop command issued when the color "
 "stack is empty."
 msgstr ""
-"Грешка в DVI файла '%1', страница %2. Color pop команадта е използвана "
+"Грешка в DVI файла „%1“, страница %2. Color pop команадта е използвана "
 "когато стека с цветове е празен."
 
 #: special.cpp:318
@@ -400,13 +414,13 @@ msgid ""
 "Error in DVIfile '%1', page %2. Could not interpret angle in text rotation "
 "special."
 msgstr ""
-"Грешка в DVI файла '%1', страница %2. Грешка при интерпретиране ъгъла при "
+"Грешка в DVI файла „%1“, страница %2. Грешка при интерпретиране ъгъла при "
 "въртене на текст."
 
 #: special.cpp:714
 #, kde-format
 msgid "The special command '%1' is not implemented."
-msgstr "Специалната команда '%1' не е имплементирана."
+msgstr "Специалната команда „%1“ не е имплементирана."
 
 #: TeXFont_PFB.cpp:43
 #, kde-format

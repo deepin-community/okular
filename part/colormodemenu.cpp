@@ -6,6 +6,8 @@
 
 #include "colormodemenu.h"
 
+#include <QActionGroup>
+
 #include <KActionCollection>
 #include <KLocalizedString>
 #include <kwidgetsaddons_version.h> // TODO KF6: Remove, this was needed for KActionMenu::setPopupMode().
@@ -30,7 +32,7 @@ ColorModeMenu::ColorModeMenu(KActionCollection *ac, QObject *parent)
     m_colorModeActionGroup->addAction(m_aNormal);
 
     // Other color mode actions.
-    auto addColorMode = [=](KToggleAction *a, const QString &name, Okular::SettingsCore::EnumRenderMode::type id) {
+    auto addColorMode = [=, this](KToggleAction *a, const QString &name, Okular::SettingsCore::EnumRenderMode::type id) {
         a->setData(int(id));
         addAction(a);
         ac->addAction(name, a);

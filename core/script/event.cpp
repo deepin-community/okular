@@ -23,6 +23,8 @@ public:
         , m_returnCode(false)
         , m_shiftModifier(false)
         , m_willCommit(false)
+        , m_selStart(-1)
+        , m_selEnd(-1)
     {
     }
 
@@ -37,6 +39,8 @@ public:
     bool m_shiftModifier;
     bool m_willCommit;
     QString m_change;
+    int m_selStart;
+    int m_selEnd;
 };
 
 Event::Event()
@@ -57,17 +61,37 @@ Event::EventType Event::eventType() const
 QString Event::name() const
 {
     switch (d->m_eventType) {
-    case (FieldCalculate):
+    case FieldCalculate:
         return QStringLiteral("Calculate");
-    case (FieldFormat):
+    case FieldFormat:
         return QStringLiteral("Format");
-    case (FieldKeystroke):
+    case FieldKeystroke:
         return QStringLiteral("Keystroke");
-    case (FieldFocus):
+    case FieldFocus:
         return QStringLiteral("Focus");
-    case (FieldValidate):
+    case FieldValidate:
         return QStringLiteral("Validate");
-    case (UnknownEvent):
+    case DocOpen:
+        return QStringLiteral("Open");
+    case DocWillClose:
+        return QStringLiteral("WillClose");
+    case DocWillSave:
+        return QStringLiteral("WillSave");
+    case DocWillPrint:
+        return QStringLiteral("WillPrint");
+    case DocDidSave:
+        return QStringLiteral("DidSave");
+    case DocDidPrint:
+        return QStringLiteral("DidPrint");
+    case FieldMouseUp:
+        return QStringLiteral("MouseUp");
+    case FieldMouseDown:
+        return QStringLiteral("MouseDown");
+    case FieldMouseEnter:
+        return QStringLiteral("MouseEnter");
+    case FieldMouseExit:
+        return QStringLiteral("MouseExit");
+    case UnknownEvent:
     default:
         return QStringLiteral("Unknown");
     }
@@ -76,13 +100,24 @@ QString Event::name() const
 QString Event::type() const
 {
     switch (d->m_eventType) {
-    case (FieldCalculate):
-    case (FieldFormat):
-    case (FieldKeystroke):
-    case (FieldFocus):
-    case (FieldValidate):
+    case FieldCalculate:
+    case FieldFormat:
+    case FieldKeystroke:
+    case FieldFocus:
+    case FieldValidate:
+    case FieldMouseUp:
+    case FieldMouseDown:
+    case FieldMouseEnter:
+    case FieldMouseExit:
         return QStringLiteral("Field");
-    case (UnknownEvent):
+    case DocOpen:
+    case DocWillClose:
+    case DocWillSave:
+    case DocWillPrint:
+    case DocDidSave:
+    case DocDidPrint:
+        return QStringLiteral("Doc");
+    case UnknownEvent:
     default:
         return QStringLiteral("Unknown");
     }
@@ -192,6 +227,26 @@ void Event::setChange(const QString &change)
     d->m_change = change;
 }
 
+int Event::selStart() const
+{
+    return d->m_selStart;
+}
+
+void Event::setSelStart(const int selStart)
+{
+    d->m_selStart = selStart;
+}
+
+int Event::selEnd() const
+{
+    return d->m_selEnd;
+}
+
+void Event::setSelEnd(const int selEnd)
+{
+    d->m_selEnd = selEnd;
+}
+
 // static
 std::shared_ptr<Event> Event::createFormCalculateEvent(FormField *target, Page *targetPage, FormField *source, Page *sourcePage, const QString &targetName)
 {
@@ -202,10 +257,7 @@ std::shared_ptr<Event> Event::createFormCalculateEvent(FormField *target, Page *
     ret->setTargetPage(targetPage);
     ret->setTargetName(targetName);
 
-    FormFieldText *fft = dynamic_cast<FormFieldText *>(target);
-    if (fft) {
-        ret->setValue(QVariant(fft->text()));
-    }
+    ret->setValue(target->value());
     return ret;
 }
 
@@ -217,10 +269,7 @@ std::shared_ptr<Event> Event::createFormatEvent(FormField *target, Page *targetP
     ret->setTargetPage(targetPage);
     ret->setTargetName(targetName);
 
-    FormFieldText *fft = dynamic_cast<FormFieldText *>(target);
-    if (fft) {
-        ret->setValue(QVariant(fft->text()));
-    }
+    ret->setValue(target->value());
     return ret;
 }
 
@@ -231,11 +280,8 @@ std::shared_ptr<Event> Event::createKeystrokeEvent(FormField *target, Page *targ
     ret->setTarget(target);
     ret->setTargetPage(targetPage);
 
-    FormFieldText *fft = dynamic_cast<FormFieldText *>(target);
-    if (fft) {
-        ret->setReturnCode(true);
-        ret->setValue(QVariant(fft->text()));
-    }
+    ret->setReturnCode(true);
+    ret->setValue(target->value());
     return ret;
 }
 
@@ -247,10 +293,7 @@ std::shared_ptr<Event> Event::createFormFocusEvent(FormField *target, Page *targ
     ret->setTargetName(targetName);
     ret->setShiftModifier(QApplication::keyboardModifiers() & Qt::ShiftModifier);
 
-    FormFieldText *fft = dynamic_cast<FormFieldText *>(target);
-    if (fft) {
-        ret->setValue(QVariant(fft->text()));
-    }
+    ret->setValue(target->value());
     return ret;
 }
 
@@ -262,10 +305,24 @@ std::shared_ptr<Event> Event::createFormValidateEvent(FormField *target, Page *t
     ret->setTargetName(targetName);
     ret->setShiftModifier(QApplication::keyboardModifiers() & Qt::ShiftModifier);
 
-    FormFieldText *fft = dynamic_cast<FormFieldText *>(target);
-    if (fft) {
-        ret->setValue(QVariant(fft->text()));
-        ret->setReturnCode(true);
-    }
+    ret->setValue(target->value());
+    ret->setReturnCode(true);
+    return ret;
+}
+
+std::shared_ptr<Event> Event::createFieldMouseEvent(FormField *target, Page *targetPage, Event::EventType fieldMouseEventType)
+{
+    Q_ASSERT(fieldMouseEventType >= Okular::Event::FieldMouseDown && fieldMouseEventType <= Okular::Event::FieldMouseUp);
+    std::shared_ptr<Event> ret = std::make_shared<Event>(fieldMouseEventType);
+    ret->setTarget(target);
+    ret->setTargetPage(targetPage);
+    ret->setShiftModifier(QApplication::keyboardModifiers() & Qt::ShiftModifier);
+    return ret;
+}
+
+std::shared_ptr<Event> Event::createDocEvent(Event::EventType type)
+{
+    std::shared_ptr<Event> ret = std::make_shared<Event>(type);
+    // TODO set target name for DocOpen event only.
     return ret;
 }

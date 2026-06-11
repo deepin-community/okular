@@ -69,7 +69,7 @@ protected:
     void mouseMoveEvent(QMouseEvent *e) override;
     void paintEvent(QPaintEvent *e) override;
     void resizeEvent(QResizeEvent *e) override;
-    void enterEvent(QEvent *e) override;
+    void enterEvent(QEnterEvent *e) override;
     void leaveEvent(QEvent *e) override;
     bool gestureEvent(QGestureEvent *e);
 
@@ -77,10 +77,10 @@ protected:
     bool eventFilter(QObject *o, QEvent *ev) override;
 
 private:
-    const void *getObjectRect(Okular::ObjectRect::ObjectType type, int x, int y, QRect *geometry = nullptr) const;
-    const Okular::Action *getLink(int x, int y, QRect *geometry = nullptr) const;
-    const Okular::Annotation *getAnnotation(int x, int y, QRect *geometry = nullptr) const;
-    void testCursorOnLink(int x, int y);
+    const void *getObjectRect(Okular::ObjectRect::ObjectType type, QPointF point, QRect *geometry = nullptr) const;
+    const Okular::Action *getLink(QPointF point, QRect *geometry = nullptr) const;
+    const Okular::Annotation *getAnnotation(QPointF point, QRect *geometry = nullptr) const;
+    void testCursorOnLink(QPointF point);
     void overlayClick(const QPoint position);
     void changePage(int newPage);
     void generatePage(bool disableTransition = false);
@@ -88,6 +88,7 @@ private:
     void generateContentsPage(int page, QPainter &p);
     void generateOverlay();
     void initTransition(const Okular::PageTransition *transition);
+    void invalidatePixmaps();
     const Okular::PageTransition defaultTransition() const;
     const Okular::PageTransition defaultTransition(int) const;
     QRect routeMouseDrawingEvent(QMouseEvent *);

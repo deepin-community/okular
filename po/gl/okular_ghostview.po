@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: okular_ghostview\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2022-03-10 00:43+0000\n"
+"POT-Creation-Date: 2023-11-05 12:27+0000\n"
 "PO-Revision-Date: 2023-08-06 05:33+0200\n"
 "Last-Translator: Adrián Chaves (Gallaecio) <adrian@chaves.io>\n"
 "Language-Team: Galician <proxecto@trasno.gal>\n"
@@ -44,7 +44,7 @@ msgid ""
 "false only usage of fonts embedded in the document will be allowed."
 msgstr ""
 "Determina se debe permitírselle a Ghostscript usar as fontes da plataforma. "
-"Se é falso só se permitirá utilizar as fontes incrustadas no documento."
+"Se é falso só se permitirá usar as fontes incrustadas no documento."
 
 #. i18n: ectx: property (title), widget (QGroupBox, groupBox)
 #: conf/gssettingswidget.ui:28

@@ -9,6 +9,7 @@
 #include <KColumnResizer>
 #include <KLocalizedString>
 
+#include <QCoreApplication>
 #include <QDialogButtonBox>
 #include <QFormLayout>
 #include <QGroupBox>
@@ -39,7 +40,14 @@ SignaturePropertiesDialog::SignaturePropertiesDialog(Okular::Document *doc, cons
     setModal(true);
     setWindowTitle(i18n("Signature Properties"));
 
+#ifdef Q_OS_WIN
+    m_kleopatraPath = QStandardPaths::findExecutable(QStringLiteral("kleopatra.exe"), {QCoreApplication::applicationDirPath()});
+    if (m_kleopatraPath.isEmpty()) {
+        m_kleopatraPath = QStandardPaths::findExecutable(QStringLiteral("kleopatra.exe"));
+    }
+#else
     m_kleopatraPath = QStandardPaths::findExecutable(QStringLiteral("kleopatra"));
+#endif
 
     const Okular::SignatureInfo &signatureInfo = form->signatureInfo();
     const Okular::SignatureInfo::SignatureStatus signatureStatus = signatureInfo.signatureStatus();
@@ -63,7 +71,9 @@ SignaturePropertiesDialog::SignaturePropertiesDialog(Okular::Document *doc, cons
     extraInfoFormLayout->addRow(i18n("Signed By:"), new QLabel(signerName));
     extraInfoFormLayout->addRow(i18n("Signing Time:"), new QLabel(signingTime));
     if (!signingReason.isEmpty()) {
-        extraInfoFormLayout->addRow(i18n("Reason:"), new QLabel(signingReason));
+        auto label = std::make_unique<QLabel>(signingReason);
+        label->setWordWrap(true);
+        extraInfoFormLayout->addRow(i18n("Reason:"), label.release());
     }
     extraInfoFormLayout->addRow(i18n("Location:"), new QLabel(signingLocation));
 

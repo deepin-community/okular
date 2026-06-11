@@ -2,7 +2,7 @@
 # Copyright (C) YEAR This_file_is_part_of_KDE
 # This file is distributed under the same license as the PACKAGE package.
 #
-# A S Alam <aalam@users.sf.net>, 2007, 2009, 2010, 2011, 2012, 2018, 2019, 2020, 2021.
+# SPDX-FileCopyrightText: 2007, 2009, 2010, 2011, 2012, 2018, 2019, 2020, 2021, 2023, 2024 A S Alam <aalam@users.sf.net>
 # AP S Alam <aalam@users.sf.net>, 2007.
 # Amanpreet Singh Alam <apreet.alam@gmail.com>, 2008.
 # Amanpreet Singh <aalam@users.sf.net>, 2008, 2013, 2014, 2015.
@@ -10,26 +10,26 @@ msgid ""
 msgstr ""
 "Project-Id-Version: okular\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2023-09-12 02:25+0000\n"
-"PO-Revision-Date: 2021-12-31 11:00-0800\n"
-"Last-Translator: A S Alam <aalam@satluj.org>\n"
+"POT-Creation-Date: 2025-05-25 03:07+0000\n"
+"PO-Revision-Date: 2024-12-19 22:37-0600\n"
+"Last-Translator: aalam <aalam@punlinux.org>\n"
 "Language-Team: Punjabi <punjabi-users@lists.sf.net>\n"
 "Language: pa\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 21.04.3\n"
+"X-Generator: Lokalize 24.12.0\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
 msgid "Your names"
-msgstr "ਅ.ਸ.ਆਲਮ. ੨੦੦੯-੨੦੨੨"
+msgstr "ਅ.ਸ.ਆਲਮ. ੨੦੦੯-੨੦੨੪"
 
 #, kde-format
 msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
-msgstr "alam.yellow@gmail.com"
+msgstr "aalam@punlinux.org"
 
 #: aboutdata.h:19 part/annotationwidgets.cpp:433
 #, kde-format
@@ -39,7 +39,7 @@ msgstr "ਓਕੁਲਾਰ"
 #: aboutdata.h:21
 #, kde-format
 msgid "Okular, a universal document viewer"
-msgstr "ਓਕੁਲਾਰ, ਇੱਕ ਯੂਨੀਵਰਸਲ ਡੌਕੂਮੈਂਟ ਦਰਸ਼ਕ"
+msgstr "ਓਕੁਲਾਰ, ਯੂਨੀਵਰਸਲ ਦਸਤਾਵੇਜ਼ ਦਰਸ਼ਕ"
 
 #: aboutdata.h:23
 #, kde-format
@@ -114,7 +114,7 @@ msgstr ""
 #: aboutdata.h:36
 #, kde-format
 msgid "Annotations artwork"
-msgstr "ਟਿੱਪਣੀ ਕਲਾਕਾਰੀ"
+msgstr "ਵਿਆਖਿਆ ਕਲਾਕਾਰੀ"
 
 #: aboutdata.h:37
 #, kde-format
@@ -134,109 +134,109 @@ msgstr ""
 #: aboutdata.h:38
 #, kde-format
 msgid "Annotation improvements"
-msgstr "ਟਿੱਪਣੀ ਸੁਧਾਰ"
+msgstr "ਵਿਆਖਿਆ ਸੁਧਾਰ"
 
-#: core/action.cpp:125
+#: core/action.cpp:137
 #, kde-format
 msgid "Go to page %1"
 msgstr "%1 ਸਫ਼ੇ ਉੱਤੇ ਜਾਓ"
 
-#: core/action.cpp:125
+#: core/action.cpp:137
 #, kde-format
 msgid "Open external file"
 msgstr "ਬਾਹਰੀ ਫਾਇਲ ਖੋਲ੍ਹੋ"
 
-#: core/action.cpp:185
+#: core/action.cpp:197
 #, kde-format
 msgid "Execute '%1'..."
 msgstr "...'%1' ਚਲਾਓ"
 
-#: core/action.cpp:284
+#: core/action.cpp:296
 #, kde-format
 msgid "First Page"
 msgstr "ਪਹਿਲਾਂ ਸਫ਼ਾ"
 
-#: core/action.cpp:286 part/presentationwidget.cpp:177
+#: core/action.cpp:298 part/presentationwidget.cpp:184
 #, kde-format
 msgid "Previous Page"
 msgstr "ਪਿਛਲਾ ਸਫ਼ਾ"
 
-#: core/action.cpp:288 part/presentationwidget.cpp:194
+#: core/action.cpp:300 part/presentationwidget.cpp:201
 #, kde-format
 msgid "Next Page"
 msgstr "ਸਫ਼ਾ ਅੱਗੇ"
 
-#: core/action.cpp:290
+#: core/action.cpp:302
 #, kde-format
 msgid "Last Page"
 msgstr "ਆਖਰੀ ਸਫ਼ਾ"
 
-#: core/action.cpp:292
+#: core/action.cpp:304
 #, kde-format
 msgid "Back"
 msgstr "ਪਿੱਛੇ"
 
-#: core/action.cpp:294
+#: core/action.cpp:306
 #, kde-format
 msgid "Forward"
 msgstr "ਅੱਗੇ"
 
-#: core/action.cpp:296
+#: core/action.cpp:308
 #, kde-format
 msgid "Quit"
 msgstr "ਬਾਹਰ"
 
-#: core/action.cpp:298
+#: core/action.cpp:310
 #, kde-format
 msgid "Start Presentation"
 msgstr "ਪਰਿਜ਼ੈੱਨਟੇਸ਼ਨ ਸ਼ੁਰੂ ਕਰੋ"
 
-#: core/action.cpp:300
+#: core/action.cpp:312
 #, kde-format
 msgid "End Presentation"
 msgstr "ਪਰਿਜ਼ੈੱਨਟੇਸ਼ਨ ਖਤਮ ਕਰੋ"
 
-#: core/action.cpp:302
+#: core/action.cpp:314
 #, kde-format
 msgid "Find..."
-msgstr "...ਖੋਜ"
+msgstr "...ਖੋਜੋ"
 
-#: core/action.cpp:304
+#: core/action.cpp:316
 #, kde-format
 msgid "Go To Page..."
-msgstr "...ਪੇਜ਼ ਉੱਤੇ ਜਾਓ"
+msgstr "...ਸਫ਼ੇ ਉੱਤੇ ਜਾਓ"
 
-#: core/action.cpp:355
+#: core/action.cpp:367
 #, kde-format
 msgid "Play sound..."
 msgstr "...ਸਾਊਂਡ ਚਲਾਓ"
 
-#: core/action.cpp:423 core/action.cpp:539
+#: core/action.cpp:435 core/action.cpp:551
 #, kde-format
 msgid "JavaScript Script"
 msgstr "ਜਾਵਾਸਕ੍ਰਿਪਟ ਸਕ੍ਰਿਪਟ"
 
-#: core/action.cpp:473
+#: core/action.cpp:485
 #, kde-format
 msgid "Play movie..."
-msgstr "...ਮੂਵੀ ਚਲਾਓ"
+msgstr "...ਮੂਵੀ ਨੂੰ ਚਲਾਓ"
 
-#: core/action.cpp:544
+#: core/action.cpp:556
 #, kde-format
 msgid "Play movie"
 msgstr "ਮੂਵੀ ਚਲਾਓ"
 
-#: core/action.cpp:546
+#: core/action.cpp:558
 #, kde-format
 msgid "Stop movie"
 msgstr "ਮੂਵੀ ਰੋਕੋ"
 
-#: core/action.cpp:548
+#: core/action.cpp:560
 #, kde-format
 msgid "Pause movie"
 msgstr "ਮੂਵੀ ਵਿਰਾਮ"
 
-#: core/action.cpp:550
+#: core/action.cpp:562
 #, kde-format
 msgid "Resume movie"
 msgstr "ਮੂਵੀ ਮੁੜ-ਚਾਲੂ"
@@ -244,7 +244,7 @@ msgstr "ਮੂਵੀ ਮੁੜ-ਚਾਲੂ"
 #: core/audioplayer.cpp:315
 #, kde-format
 msgid "This Okular is built without audio support"
-msgstr ""
+msgstr "ਓਕੁਲਾਰ ਨੂੰ ਬਿਨਾਂ ਆਡੀਓ ਸਹਿਯੋਗ ਦੇ ਬਣਾਇਆ ਗਿਆ ਹੈ"
 
 #: core/chooseenginedialog.cpp:22
 #, kde-format
@@ -260,113 +260,113 @@ msgstr ""
 "<qt>MIME ਕਿਸਮ ਲਈ ਇੱਕ ਤੋਂ ਵੱਧ ਬੈਕਐਂਡ ਮਿਲੇ:<br /><b>%1</b> (%2)।<br /> <br />ਇਹਨਾਂ ਵਿੱਚੋਂ "
 "ਵਰਤਣ ਲਈ ਇੱਕ ਦੀ ਚੋਣ ਕਰੋ:</qt>"
 
-#: core/document.cpp:208
+#: core/document.cpp:205
 #, kde-format
 msgctxt "@info %1 is a page size"
 msgid "Most pages are %1."
 msgstr "ਬਹੁਤੇ ਸਫ਼ੇ %1 ਉੱਤੇ ਹਨ।"
 
-#: core/document.cpp:229
+#: core/document.cpp:226
 #, kde-format
 msgctxt "paper type and orientation (eg: Portrait A4)"
 msgid "Portrait %1"
 msgstr "ਪੋਰਟਰੇਟ %1"
 
-#: core/document.cpp:231
+#: core/document.cpp:228
 #, kde-format
 msgctxt "paper type and orientation (eg: Portrait A4)"
 msgid "Landscape %1"
 msgstr "ਲੈਂਡਸਕੇਪ %1"
 
-#: core/document.cpp:254
+#: core/document.cpp:251
 #, kde-format
 msgctxt "%1 is width, %2 is height, %3 is paper size name"
-msgid "%1 x %2 in (%3)"
-msgstr "%1 x %2 ਇੰ (%3)"
+msgid "%1 × %2 in (%3)"
+msgstr "%1 × %2 ਇੰਚ (%3)"
 
-#: core/document.cpp:256
+#: core/document.cpp:253
 #, kde-format
 msgctxt "%1 is width, %2 is height, %3 is paper size name"
-msgid "%1 x %2 mm (%3)"
-msgstr "%1 x %2 mm (%3)"
+msgid "%1 × %2 mm (%3)"
+msgstr "%1 x %2 ਮਿਮੀ (%3)"
 
-#: core/document.cpp:1690
+#: core/document.cpp:1720
 #, kde-format
 msgid "Continuing search from beginning"
 msgstr "ਸ਼ੁਰੂ ਤੋਂ ਲੱਭਣਾ ਜਾਰੀ ਰੱਖੋ"
 
-#: core/document.cpp:1693
+#: core/document.cpp:1723
 #, kde-format
 msgid "Continuing search from bottom"
 msgstr "ਹੇਠਾਂ ਤੋਂ ਲੱਭਣਾ ਜਾਰੀ ਰੱਖੋ"
 
-#: core/document.cpp:2453
+#: core/document.cpp:2469
 #, kde-format
 msgid ""
 "Can not find a plugin which is able to handle the document being passed."
-msgstr "ਦਿੱਤੇ ਡੌਕੂਮੈਂਟ ਨੂੰ ਹੈਂਡਲ ਕਰਨ ਵਾਸਤੇ ਇੱਕ ਪਲੱਗਇਨ ਨਹੀਂ ਲੱਭੀ ਜਾ ਸਕਦੀ ਹੈ।"
+msgstr "ਦਿੱਤੇ ਦਸਤਾਵੇਜ਼ ਨੂੰ ਹੈਂਡਲ ਕਰਨ ਵਾਸਤੇ ਇੱਕ ਪਲੱਗਇਨ ਨਹੀਂ ਲੱਭੀ ਜਾ ਸਕਦੀ ਹੈ।"
 
-#: core/document.cpp:3603
+#: core/document.cpp:3633
 #, kde-format
 msgctxt "remove a collection of annotations from the page"
 msgid "remove annotations"
-msgstr "ਟਿੱਪਣੀਆਂ ਹਟਾਓ"
+msgstr "ਵਿਆਖਿਆ ਨੂੰ ਹਟਾਓ"
 
-#: core/document.cpp:4187 core/document.cpp:4193
+#: core/document.cpp:4223 core/document.cpp:4229
 #, kde-format
 msgid ""
 "The document is trying to execute an external application and, for your "
 "safety, Okular does not allow that."
 msgstr ""
-"ਡੌਕੂਮੈਂਟ ਇੱਕ ਬਾਹਰੀ ਐਪਲੀਕੇਸ਼ਨ ਚਲਾਉਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰ ਰਿਹਾ ਹੈ, ਅਤੇ ਓਕੁਲਾਰ ਨੇ ਤੁਹਾਡੀ ਸੁਰੱਖਿਆ ਵਾਸਤੇ "
+"ਦਸਤਾਵੇਜ਼ ਇੱਕ ਬਾਹਰੀ ਐਪਲੀਕੇਸ਼ਨ ਚਲਾਉਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰ ਰਿਹਾ ਹੈ, ਅਤੇ ਓਕੁਲਾਰ ਨੇ ਤੁਹਾਡੀ ਸੁਰੱਖਿਆ ਵਾਸਤੇ "
 "ਇਹ ਮਨਜ਼ੂਰ ਨਹੀਂ ਕੀਤਾ ਹੈ।"
 
-#: core/document.cpp:4204 core/document.cpp:4214
+#: core/document.cpp:4239
 #, kde-format
 msgid "No application found for opening file of mimetype %1."
 msgstr "ਮਾਈਮ-ਟਾਈਪ %1 ਦੀ ਫਾਇਲ ਖੋਲ੍ਹਣ ਲਈ ਕੋਈ ਐਪਲੀਕੇਸ਼ਨ ਨਹੀਂ ਲੱਭੀ ਹੈ।"
 
-#: core/document.cpp:4643
+#: core/document.cpp:4878
 #, kde-format
 msgid "Could not open a temporary file"
-msgstr "ਆਰਜ਼ੀ ਫਾਇਲ ਖੋਲ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ"
+msgstr "ਆਰਜ਼ੀ ਫਾਇਲ ਨੂੰ ਖੋਲ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ"
 
-#: core/document.cpp:4645
+#: core/document.cpp:4880
 #, kde-format
 msgid "Print conversion failed"
 msgstr "ਕਨਵਰਜ਼ਨ ਪਰਿੰਟ ਕਰਨ ਲਈ ਫੇਲ੍ਹ"
 
-#: core/document.cpp:4647
+#: core/document.cpp:4882
 #, kde-format
 msgid "Printing process crashed"
 msgstr "ਪਰਿੰਟ ਕਰਨ ਦੀ ਕਾਰਵਾਈ ਕਰੈਸ਼ ਹੋ ਗਈ"
 
-#: core/document.cpp:4649
+#: core/document.cpp:4884
 #, kde-format
 msgid "Printing process could not start"
 msgstr "ਪਰਿੰਟ ਕਾਰਵਾਈ ਸ਼ੁਰੂ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕਦੀ"
 
-#: core/document.cpp:4651
+#: core/document.cpp:4886
 #, kde-format
 msgid "Printing to file failed"
 msgstr "ਫਾਇਲ ਪਰਿੰਟ ਕਰਨ ਲਈ ਫੇਲ੍ਹ"
 
-#: core/document.cpp:4653
+#: core/document.cpp:4888
 #, kde-format
 msgid "Printer was in invalid state"
 msgstr "ਪਰਿੰਟਰ ਦੀ ਹਾਲਤ ਅਢੁੱਕਵੀ ਹੈ"
 
-#: core/document.cpp:4655
+#: core/document.cpp:4890
 #, kde-format
 msgid "Unable to find file to print"
 msgstr "ਪਰਿੰਟ ਕਰਨ ਲਈ ਫਾਇਲ ਲੱਭਣ ਲਈ ਅਸਮਰੱਖ"
 
-#: core/document.cpp:4657
+#: core/document.cpp:4892
 #, kde-format
 msgid "There was no file to print"
 msgstr "ਪਰਿੰਟ ਕਰਨ ਲਈ ਕੋਈ ਫਾਇਲ ਨਹੀਂ ਹੈ"
 
-#: core/document.cpp:4659
+#: core/document.cpp:4894
 #, kde-format
 msgid ""
 "Could not find a suitable binary for printing. Make sure CUPS lpr binary is "
@@ -374,139 +374,139 @@ msgid ""
 msgstr ""
 "ਪਰਿੰਟ ਕਰਨ ਲਈ ਕੋਈ ਢੁੱਕਵੀਂ ਬਾਈਨਰੀ ਨਹੀਂ ਮਿਲੀ। ਚੈੱਕ ਕਰੋ ਕਿ ਕੀ CUPS lpr ਬਾਈਨਰੀ ਉਪਲੱਬਧ ਹੈ।"
 
-#: core/document.cpp:4661
+#: core/document.cpp:4896
 #, kde-format
 msgid "The page print size is invalid"
 msgstr ""
 
-#: core/document.cpp:5326 part/part.cpp:1162
+#: core/document.cpp:5574 part/part.cpp:1145
 #, kde-format
 msgid "Could not open '%1'. File does not exist"
 msgstr "'%1' ਨੂੰ ਖੋਲ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਫਾਇਲ ਮੌਜੂਦ ਨਹੀਂ ਹੈ"
 
-#: core/document.cpp:5836
+#: core/document.cpp:6084
 #, kde-format
 msgid "Title"
 msgstr "ਟਾਇਟਲ"
 
-#: core/document.cpp:5839
+#: core/document.cpp:6087
 #, kde-format
 msgid "Subject"
 msgstr "ਵਿਸ਼ਾ"
 
-#: core/document.cpp:5842
+#: core/document.cpp:6090
 #, kde-format
 msgid "Description"
-msgstr "ਵੇਰਵਾ"
+msgstr "ਵਰਣਨ"
 
-#: core/document.cpp:5845
+#: core/document.cpp:6093
 #, kde-format
 msgid "Author"
 msgstr "ਲੇਖਕ"
 
-#: core/document.cpp:5848
+#: core/document.cpp:6096
 #, kde-format
 msgid "Creator"
 msgstr "ਨਿਰਮਾਤਾ"
 
-#: core/document.cpp:5851
+#: core/document.cpp:6099
 #, kde-format
 msgid "Producer"
 msgstr "ਪਰੋਡਿਊਸਰ"
 
-#: core/document.cpp:5854
+#: core/document.cpp:6102
 #, kde-format
 msgid "Copyright"
 msgstr "ਕਾਪੀਰਾਈਟ"
 
-#: core/document.cpp:5857
+#: core/document.cpp:6105
 #, kde-format
 msgid "Pages"
-msgstr "ਪੇਜ਼"
+msgstr "ਸਫ਼ੇ"
 
-#: core/document.cpp:5860
+#: core/document.cpp:6108
 #, kde-format
 msgid "Created"
-msgstr "ਨਿਰਮਾਣ"
+msgstr "ਬਣਾਇਆ"
 
-#: core/document.cpp:5863
+#: core/document.cpp:6111
 #, kde-format
 msgid "Modified"
-msgstr "ਸੋਧ"
+msgstr "ਸੋਧ ਕੀਤੀ"
 
-#: core/document.cpp:5866
+#: core/document.cpp:6114
 #, kde-format
 msgid "MIME Type"
 msgstr "MIME ਕਿਸਮ"
 
-#: core/document.cpp:5869
+#: core/document.cpp:6117
 #, kde-format
 msgid "Category"
 msgstr "ਕੈਟਾਗਰੀ"
 
-#: core/document.cpp:5872
+#: core/document.cpp:6120
 #, kde-format
 msgid "Keywords"
 msgstr "ਸ਼ਬਦ"
 
-#: core/document.cpp:5875
+#: core/document.cpp:6123
 #, kde-format
 msgid "File Path"
 msgstr "ਫਾਇਲ ਪਾਥ"
 
-#: core/document.cpp:5878
+#: core/document.cpp:6126
 #, kde-format
 msgid "File Size"
-msgstr "ਫਾਇਲ ਸਾਈਜ਼"
+msgstr "ਫਾਇਲ ਦਾ ਆਕਾਰ"
 
-#: core/document.cpp:5881
+#: core/document.cpp:6129
 #, kde-format
 msgid "Page Size"
-msgstr "ਪੇਜ਼ ਸਾਈਜ਼"
+msgstr "ਸਫ਼ੇ ਦਾ ਆਕਾਰ"
 
 #: core/documentcommands.cpp:62
 #, kde-format
 msgctxt "Add an annotation to the page"
 msgid "add annotation"
-msgstr "ਟਿੱਪਣੀ ਸ਼ਾਮਲ ਕਰੋ"
+msgstr "ਵਿਆਖਿਆ ਨੂੰ ਜੋੜੋ"
 
 #: core/documentcommands.cpp:108
 #, kde-format
 msgctxt "Remove an annotation from the page"
 msgid "remove annotation"
-msgstr "ਟਿੱਪਣੀ ਹਟਾਓ"
+msgstr "ਵਿਆਖਿਆ ਨੂੰ ਹਟਾਓ"
 
 #: core/documentcommands.cpp:155
 #, kde-format
 msgctxt "Modify an annotation's internal properties (Color, line-width, etc.)"
 msgid "modify annotation properties"
-msgstr "ਟਿੱਪਣੀ ਵਿਸ਼ੇਸ਼ਤਾ ਸੋਧੋ"
+msgstr "ਵਿਆਖਿਆ ਵਿਸ਼ੇਸ਼ਤਾ ਨੂੰ ਸੋਧੋ"
 
 #: core/documentcommands.cpp:190
 #, kde-format
 msgctxt "Translate an annotation's position on the page"
 msgid "translate annotation"
-msgstr "ਟਿੱਪਣੀ ਅਨੁਵਾਦ"
+msgstr "ਵਿਆਖਿਆ ਦਾ ਅਨੁਵਾਦ"
 
 #: core/documentcommands.cpp:263
 #, kde-format
 msgctxt "Change an annotation's size"
 msgid "adjust annotation"
-msgstr "ਟਿੱਪਣੀ ਅਡਜੱਸਟ ਕਰੋ"
+msgstr "ਵਿਆਖਿਆ ਨੂੰ ਅਡਜੱਸਟ ਕਰੋ"
 
 #: core/documentcommands.cpp:333
 #, kde-format
 msgctxt "Generic text edit command"
 msgid "edit text"
-msgstr "ਲਿਖਤ ਸੋਧੋ"
+msgstr "ਲਿਖਤ ਨੂੰ ਸੋਧੋ"
 
-#: core/documentcommands.cpp:396
+#: core/documentcommands.cpp:398
 #, kde-format
 msgctxt "Edit an annotation's text contents"
 msgid "edit annotation contents"
-msgstr "ਟਿੱਪਣੀ ਸਮੱਗਰੀ ਸੋਧੋ"
+msgstr "ਵਿਆਖਿਆ ਸਮੱਗਰੀ ਸੋਧੋ"
 
-#: core/documentcommands.cpp:445
+#: core/documentcommands.cpp:447
 #, kde-format
 msgctxt "Edit an form's text contents"
 msgid "edit form contents"
@@ -524,29 +524,29 @@ msgctxt "Edit a combo form's selection"
 msgid "edit combo form selection"
 msgstr ""
 
-#: core/documentcommands.cpp:600
+#: core/documentcommands.cpp:598
 #, kde-format
 msgctxt "Edit the state of a group of form buttons"
 msgid "edit form button states"
 msgstr ""
 
-#: core/generator.cpp:763
+#: core/generator.cpp:775
 #, kde-format
 msgid "Plain &Text..."
 msgstr "ਸਰਲ ਲਿਖਤ(&T)..."
 
-#: core/generator.cpp:766
+#: core/generator.cpp:778
 #, kde-format
 msgid "PDF"
 msgstr "PDF"
 
-#: core/generator.cpp:770
+#: core/generator.cpp:782
 #, kde-format
 msgctxt "This is the document format"
 msgid "OpenDocument Text"
-msgstr "ਓਪਨ-ਡੌਕੂਮੈਂਟ ਲਿਖਤ"
+msgstr "ਓਪਨ-ਦਸਤਾਵੇਜ਼ ਲਿਖਤ"
 
-#: core/generator.cpp:773
+#: core/generator.cpp:785
 #, kde-format
 msgctxt "This is the document format"
 msgid "HTML"
@@ -572,15 +572,59 @@ msgstr "ਪੂਰੇ ਸਫ਼ੇ ਲਈ ਫਿੱਟ ਕਰੋ"
 msgid "Scale mode:"
 msgstr "ਸਕੇਲ ਮੋਡ:"
 
-#: core/script/js_app.cpp:202
+#: core/script/js_app.cpp:206
 #, kde-format
 msgid "Do not show this message again"
 msgstr "ਇਹ ਸੁਨੇਹਾ ਮੁੜ ਨਾ ਵੇਖਾਓ"
 
-#: core/signatureutils.cpp:19 part/signaturepropertiesdialog.cpp:31
+#: core/signatureutils.cpp:19 part/signaturepropertiesdialog.cpp:32
 #, kde-format
 msgid "Not Available"
 msgstr "ਉਪਲੱਬਧ ਨਹੀਂ"
+
+#: core/signatureutils.cpp:496
+#, kde-format
+msgctxt "%1 is a error code"
+msgid ""
+"Internal signing error. Please report a bug with the steps to reproduce it. "
+"Error code %1"
+msgstr ""
+
+#: core/signatureutils.cpp:498
+#, fuzzy, kde-kuit-format
+#| msgctxt "@info"
+#| msgid "Could not load the file <filename>%1</filename>"
+msgid "Could not sign document with location: <filename>%1</filename>"
+msgstr "<filename>%1</filename> ਫਾਇਲ ਨੂੰ ਲੋਡ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ"
+
+#: core/signatureutils.cpp:500
+#, kde-format
+msgid "Signing cancelled by user"
+msgstr ""
+
+#: core/signatureutils.cpp:502
+#, kde-format
+msgid "Could not sign. Wrong passphrase"
+msgstr ""
+
+#: core/signatureutils.cpp:504
+#, fuzzy, kde-kuit-format
+#| msgctxt "@info"
+#| msgid ""
+#| "Could not overwrite <filename>%1</filename> because that file is read-"
+#| "only. Try saving to another location or changing that file's permissions."
+msgid ""
+"Could not write signed document at <filename>%1</filename>, please ensure "
+"you have selected a folder with write permission"
+msgstr ""
+"<filename>%1</filename> ਫਾਇਲ ਸਿਰਫ਼ ਪੜ੍ਹਨ ਲਈ ਹੋਣ ਕਰਕੇ ਉਸ ਉੱਤੇ ਲਿਖਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ ਹੈ। "
+"ਹੋਰ ਟਿਕਾਣੇ ਉੱਤੇ ਸੰਭਾਲਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ ਜਾਂ ਫਾਇਲ ਲਈ ਇਜਾਜ਼ਤਾਂ ਨੂੰ ਬਦਲ ਕੇ ਵੇਖੋ।"
+
+#: core/signatureutils.cpp:506
+#, fuzzy, kde-format
+#| msgid "Unknown File"
+msgid "Unknown signing error"
+msgstr "ਅਣਜਾਣੀ ਫਾਇਲ"
 
 #: core/sourcereference.cpp:101
 #, kde-format
@@ -608,12 +652,12 @@ msgstr "ਲੜੀ ਨੰਬਰ"
 msgid "Issuer"
 msgstr "ਜਾਰੀ ਕਰਤਾ"
 
-#: gui/certificatemodel.cpp:45 part/certificateviewer.cpp:149
+#: gui/certificatemodel.cpp:45 part/certificateviewer.cpp:75
 #, kde-format
 msgid "Issued On"
 msgstr "ਇਸ ਨੂੰ ਜਾਰੀ ਕੀਤਾ"
 
-#: gui/certificatemodel.cpp:47 part/certificateviewer.cpp:150
+#: gui/certificatemodel.cpp:47 part/certificateviewer.cpp:76
 #, kde-format
 msgid "Expires On"
 msgstr "ਮਿਆਦ ਪੁੱਗਣੀ"
@@ -632,7 +676,7 @@ msgstr "ਪਬਲਿਕ ਕੁੰਜੀ"
 #: gui/certificatemodel.cpp:53
 #, kde-format
 msgid "Key Usage"
-msgstr "ਕੁੰਜੀ ਵਰਤੋ"
+msgstr "ਕੁੰਜੀ ਦੀ ਵਰਤੋਂ"
 
 #: gui/certificatemodel.cpp:72
 #, kde-format
@@ -655,19 +699,19 @@ msgid "Value"
 msgstr "ਮੁੱਲ"
 
 #: gui/guiutils.cpp:37 part/editannottooldialog.cpp:88
-#: part/pageviewannotator.cpp:233 part/pageviewannotator.cpp:1327
+#: part/pageviewannotator.cpp:233 part/pageviewannotator.cpp:1421
 #, kde-format
 msgid "Pop-up Note"
 msgstr "ਪੌਪ-ਅੱਪ ਨੋਟ"
 
 #: gui/guiutils.cpp:40 part/editannottooldialog.cpp:96
-#: part/pageviewannotator.cpp:220 part/pageviewannotator.cpp:1343
+#: part/pageviewannotator.cpp:220 part/pageviewannotator.cpp:1437
 #, kde-format
 msgid "Typewriter"
 msgstr "ਟਾਈਪ-ਰਾਈਟਰ"
 
 #: gui/guiutils.cpp:42 part/editannottooldialog.cpp:89
-#: part/pageviewannotator.cpp:215 part/pageviewannotator.cpp:1325
+#: part/pageviewannotator.cpp:215 part/pageviewannotator.cpp:1419
 #, kde-format
 msgid "Inline Note"
 msgstr "ਇਨ-ਲਾਈਨ ਨੋਟ"
@@ -675,22 +719,21 @@ msgstr "ਇਨ-ਲਾਈਨ ਨੋਟ"
 #: gui/guiutils.cpp:48
 #, kde-format
 msgid "Straight Line with Comment"
-msgstr "ਟਿੱਪਣੀ ਨਾਲ ਸਿੱਧੀ ਲਾਇਨ"
+msgstr "ਟਿੱਪਣੀ ਨਾਲ ਸਿੱਧੀ ਲਾਈਨ"
 
 #: gui/guiutils.cpp:48 part/editannottooldialog.cpp:91
-#: part/pageviewannotator.cpp:1337
+#: part/pageviewannotator.cpp:1431
 #, kde-format
 msgid "Straight Line"
 msgstr "ਸਿੱਧੀ ਲਾਈਨ"
 
 #: gui/guiutils.cpp:50
-#, fuzzy, kde-format
-#| msgid "Geometry with Comment"
+#, kde-format
 msgid "Polygon with Comment"
-msgstr "ਟਿੱਪਣੀ ਨਾਲ ਜੁਮੈਟਰੀ"
+msgstr "ਟਿੱਪਣੀ ਨਾਲ ਬਹੁਭੁਜ"
 
 #: gui/guiutils.cpp:50 part/editannottooldialog.cpp:92
-#: part/pageviewannotator.cpp:1329
+#: part/pageviewannotator.cpp:1423
 #, kde-format
 msgid "Polygon"
 msgstr "ਬਹੁਭੁਜ"
@@ -716,26 +759,23 @@ msgid "Highlight"
 msgstr "ਉਘਾੜੋ"
 
 #: gui/guiutils.cpp:62
-#, fuzzy, kde-format
-#| msgid "Select text"
+#, kde-format
 msgid "Squiggle with Comment"
-msgstr "ਚੁਣਿਆ ਟੈਕਸਟ"
+msgstr "ਟਿੱਪਣੀ ਨਾਲ ਲੈਹਰੀਆ ਲਿਖਤ"
 
 #: gui/guiutils.cpp:62 part/annotationwidgets.cpp:656
-#: part/pageviewannotator.cpp:1333
+#: part/pageviewannotator.cpp:1427
 #, kde-format
 msgid "Squiggle"
-msgstr ""
+msgstr "ਲੈਹਰੀਆ"
 
 #: gui/guiutils.cpp:65
-#, fuzzy, kde-format
-#| msgctxt "Annotation tool"
-#| msgid "Underline text"
+#, kde-format
 msgid "Underline with Comment"
-msgstr "ਟੈਕਸਟ ਹੇਠ ਲਾਈਨ"
+msgstr "ਟਿੱਪਣੀ ਨਾਲ ਹੇਠਾਂ-ਰੇਖਾ"
 
 #: gui/guiutils.cpp:65 part/annotationwidgets.cpp:657
-#: part/pageviewannotator.cpp:1341
+#: part/pageviewannotator.cpp:1435
 #, kde-format
 msgid "Underline"
 msgstr "ਹੇਠਾਂ ਲਾਈਨ"
@@ -751,25 +791,23 @@ msgid "Strike Out"
 msgstr "ਵਿੰਨ੍ਹੋ"
 
 #: gui/guiutils.cpp:73
-#, fuzzy, kde-format
-#| msgid "Strike Out with Comment"
+#, kde-format
 msgid "Stamp with Comment"
-msgstr "ਟਿੱਪਣੀ ਨਾਲ ਵਿੰਨ੍ਹੋ"
+msgstr "ਟਿੱਪਣੀ ਨਾਲ ਮੋਹਰ"
 
 #: gui/guiutils.cpp:73 part/editannottooldialog.cpp:95
-#: part/pageviewannotator.cpp:1335
+#: part/pageviewannotator.cpp:1429
 #, kde-format
 msgid "Stamp"
 msgstr "ਸਟੈਂਪ"
 
 #: gui/guiutils.cpp:76
-#, fuzzy, kde-format
-#| msgid "Freehand Line Properties"
+#, kde-format
 msgid "Freehand Line with Comment"
-msgstr "ਹੱਥ-ਨਾਲ ਖਿੱਚ ਲਾਇਨ ਵਿਸ਼ੇਸ਼ਤਾ"
+msgstr "ਟਿੱਪਣੀ ਨਾਲ ਹੱਥ-ਨਾਲ ਖਿੱਚੀ ਲਾਇਨ"
 
 #: gui/guiutils.cpp:76 part/editannottooldialog.cpp:90
-#: part/pageviewannotator.cpp:1323
+#: part/pageviewannotator.cpp:1417
 #, kde-format
 msgid "Freehand Line"
 msgstr "ਹੱਥ ਨਾਲ ਖਿੱਚੀ ਲਾਈਨ"
@@ -804,7 +842,7 @@ msgstr "ਸਕਰੀਨ"
 #, kde-format
 msgctxt "Caption for a widget annotation"
 msgid "Widget"
-msgstr "ਵਿਦਜੈਟ"
+msgstr "ਵਿਜੈਟ"
 
 #: gui/guiutils.cpp:97
 #, kde-format
@@ -818,7 +856,7 @@ msgctxt "Unknown author"
 msgid "Unknown"
 msgstr "ਅਣਜਾਣ"
 
-#: gui/guiutils.cpp:126 part/presentationwidget.cpp:370
+#: gui/guiutils.cpp:126 part/presentationwidget.cpp:376
 #, kde-format
 msgid "Author: %1"
 msgstr "ਲੇਖਕ: %1"
@@ -895,126 +933,131 @@ msgstr "ਸਰਟੀਫਿਕੇਟ ਹਾਲੇ ਤਸਦੀਕ ਕੀਤਾ �
 
 #: gui/signatureguiutils.cpp:72
 #, kde-format
+msgid "Certificate validation in progress"
+msgstr ""
+
+#: gui/signatureguiutils.cpp:74
+#, kde-format
 msgid "Unknown issue with Certificate or corrupted data."
 msgstr ""
 
-#: gui/signatureguiutils.cpp:80
+#: gui/signatureguiutils.cpp:82
 #, kde-format
 msgid "MD2"
 msgstr "MD2"
 
-#: gui/signatureguiutils.cpp:82
+#: gui/signatureguiutils.cpp:84
 #, kde-format
 msgid "MD5"
 msgstr "MD5"
 
-#: gui/signatureguiutils.cpp:84
+#: gui/signatureguiutils.cpp:86
 #, kde-format
 msgid "SHA1"
 msgstr "SHA1"
 
-#: gui/signatureguiutils.cpp:86
+#: gui/signatureguiutils.cpp:88
 #, kde-format
 msgid "SHA256"
 msgstr "SHA256"
 
-#: gui/signatureguiutils.cpp:88
+#: gui/signatureguiutils.cpp:90
 #, kde-format
 msgid "SHA384"
 msgstr "SHA384"
 
-#: gui/signatureguiutils.cpp:90
+#: gui/signatureguiutils.cpp:92
 #, kde-format
 msgid "SHA512"
 msgstr "SHA512"
 
-#: gui/signatureguiutils.cpp:92
+#: gui/signatureguiutils.cpp:94
 #, kde-format
 msgid "SHA224"
 msgstr "SHA224"
 
-#: gui/signatureguiutils.cpp:94
+#: gui/signatureguiutils.cpp:96
 #, kde-format
 msgid "Unknown Algorithm"
 msgstr "ਅਣਪਛਾਤਾ ਐਲੋਗਰਿਥਮ"
 
-#: gui/signatureguiutils.cpp:102
+#: gui/signatureguiutils.cpp:104
 #, kde-format
 msgid "RSA"
 msgstr "RSA"
 
-#: gui/signatureguiutils.cpp:104
+#: gui/signatureguiutils.cpp:106
 #, kde-format
 msgid "DSA"
 msgstr "DSA"
 
-#: gui/signatureguiutils.cpp:106
+#: gui/signatureguiutils.cpp:108
 #, kde-format
 msgid "EC"
 msgstr "EC"
 
-#: gui/signatureguiutils.cpp:108 gui/signatureguiutils.cpp:111
+#: gui/signatureguiutils.cpp:110 gui/signatureguiutils.cpp:113
 #, kde-format
 msgid "Unknown Type"
 msgstr "ਅਣਪਛਾਤੀ ਕਿਸਮ"
 
-#: gui/signatureguiutils.cpp:118
+#: gui/signatureguiutils.cpp:120
 #, kde-format
 msgid "Digital Signature"
-msgstr "ਡਿਜ਼ਿਟਲ ਦਸਤਖਤ"
+msgstr "ਡਿਜ਼ਿਟਲ ਦਸਤਖ਼ਤ"
 
-#: gui/signatureguiutils.cpp:121
+#: gui/signatureguiutils.cpp:123
 #, kde-format
 msgid "Non-Repudiation"
 msgstr ""
 
-#: gui/signatureguiutils.cpp:124
+#: gui/signatureguiutils.cpp:126
 #, kde-format
 msgid "Encrypt Keys"
 msgstr "ਇੰਕ੍ਰਿਪਟ ਕੁੰਜੀਆਂ"
 
-#: gui/signatureguiutils.cpp:127
+#: gui/signatureguiutils.cpp:129
 #, kde-format
 msgid "Decrypt Keys"
 msgstr "ਡਿਸਕ੍ਰਿਪਟ ਕੁੰਜੀਆਂ"
 
-#: gui/signatureguiutils.cpp:130
+#: gui/signatureguiutils.cpp:132
 #, kde-format
 msgid "Key Agreement"
 msgstr "ਕੁੰਜੀ ਇਕਰਾਰ"
 
-#: gui/signatureguiutils.cpp:133
+#: gui/signatureguiutils.cpp:135
 #, kde-format
 msgid "Sign Certificate"
 msgstr "ਸਾਈਨ ਸਰਟੀਫਿਕੇਟ"
 
-#: gui/signatureguiutils.cpp:136
+#: gui/signatureguiutils.cpp:138
 #, kde-format
 msgid "Sign CRL"
 msgstr "ਸਾਈਨ CRL"
 
-#: gui/signatureguiutils.cpp:139
+#: gui/signatureguiutils.cpp:141
 #, kde-format
 msgid "Encrypt Only"
-msgstr "ਸਿਰਫ਼ ਇੰਕ੍ਰਿਪਟ"
+msgstr "ਸਿਰਫ਼ ਇੰਕ੍ਰਿਪਟ ਹੀ"
 
-#: gui/signatureguiutils.cpp:142
+#: gui/signatureguiutils.cpp:144
 #, kde-format
 msgid "No Usage Specified"
 msgstr ""
 
-#: gui/signatureguiutils.cpp:149
+#: gui/signatureguiutils.cpp:151
 #, kde-format
 msgctxt "Joins the various ways a signature key can be used in a longer string"
 msgid ", "
 msgstr ", "
 
-#: gui/signatureguiutils.cpp:163
+#: gui/signatureguiutils.cpp:165
 #, kde-format
 msgid "The document has not been modified since it was signed."
 msgstr "ਦਸਤਖਤ ਕਰਨ ਤੋਂ ਬਾਅਦ ਦਸਤਾਵੇਜ਼ ਨੂੰ ਸੋਧਿਆ ਨਹੀਂ ਗਿਆ ਹੈ।"
 
-#: gui/signatureguiutils.cpp:166
+#: gui/signatureguiutils.cpp:168
 #, kde-format
 msgid ""
 "The revision of the document that was covered by this signature has not been "
@@ -1022,51 +1065,51 @@ msgid ""
 "however there have been subsequent changes to the document."
 msgstr ""
 
-#: gui/signatureguiutils.cpp:170
+#: gui/signatureguiutils.cpp:172
 #, fuzzy, kde-format
 #| msgid "The document has not been modified since it was signed."
 msgid ""
 "The document has been modified in a way not permitted by a previous signer."
 msgstr "ਦਸਤਖਤ ਕਰਨ ਤੋਂ ਬਾਅਦ ਦਸਤਾਵੇਜ਼ ਨੂੰ ਸੋਧਿਆ ਨਹੀਂ ਗਿਆ ਹੈ।"
 
-#: gui/signatureguiutils.cpp:172
+#: gui/signatureguiutils.cpp:174
 #, kde-format
 msgid "The document integrity verification could not be completed."
 msgstr ""
 
-#: gui/signatureguiutils.cpp:205
-#, fuzzy, kde-format
-#| msgid "This document is digitally signed."
-msgid "This document has unsigned signature fields."
-msgstr "ਇਹ ਡੌਕੂਮੈਂਟ ਨੂੰ ਡਿਜ਼ੀਟਲ ਰੂਪ ਵਿੱਚ ਦਸਖਤ ਕੀਤਾ ਹੈ।"
-
 #: gui/signatureguiutils.cpp:208
 #, kde-format
-msgid "This document is digitally signed."
-msgstr "ਇਹ ਡੌਕੂਮੈਂਟ ਨੂੰ ਡਿਜ਼ੀਟਲ ਰੂਪ ਵਿੱਚ ਦਸਖਤ ਕੀਤਾ ਹੈ।"
+msgid "This document has unsigned signature fields."
+msgstr "ਇਸ ਦਸਤਾਵੇਜ਼ ਵਿੱਚ ਗ਼ੈਰ-ਦਸਤਖ਼ਤੀ ਦਸਤਖ਼ਤ ਖੇਤਰ ਹਨ।"
 
-#: gui/signatureguiutils.cpp:210
-#, fuzzy, kde-format
-#| msgid "This document is digitally signed."
-msgid ""
-"This document is digitally signed. There have been changes since last signed."
-msgstr "ਇਹ ਡੌਕੂਮੈਂਟ ਨੂੰ ਡਿਜ਼ੀਟਲ ਰੂਪ ਵਿੱਚ ਦਸਖਤ ਕੀਤਾ ਹੈ।"
+#: gui/signatureguiutils.cpp:211
+#, kde-format
+msgid "This document is digitally signed."
+msgstr "ਇਹ ਦਸਤਾਵੇਜ਼ ਨੂੰ ਡਿਜ਼ੀਟਲ ਰੂਪ ਵਿੱਚ ਦਸਤਖਤ ਕੀਤਾ ਹੈ।"
 
 #: gui/signatureguiutils.cpp:213
-#, fuzzy, kde-format
-#| msgid "This document is digitally signed."
+#, kde-format
+msgid ""
+"This document is digitally signed. There have been changes since last signed."
+msgstr ""
+"ਇਹ ਦਸਤਾਵੇਜ਼ ਨੂੰ ਡਿਜ਼ੀਟਲ ਰੂਪ ਵਿੱਚ ਦਸਤਖਤ ਕੀਤਾ ਹੈ। ਆਖਰੀ ਵਾਰ ਦਸਤਖਤ ਕਰਨ ਤੋਂ ਬਾਅਦ ਇਹਨਾਂ ਨੂੰ "
+"ਬਦਲਿਆ ਗਿਆ ਹੈ।"
+
+#: gui/signatureguiutils.cpp:216
+#, kde-format
 msgid ""
 "This document is digitally signed. Some of the signatures could not be "
 "validated properly."
-msgstr "ਇਹ ਡੌਕੂਮੈਂਟ ਨੂੰ ਡਿਜ਼ੀਟਲ ਰੂਪ ਵਿੱਚ ਦਸਖਤ ਕੀਤਾ ਹੈ।"
+msgstr ""
+"ਇਹ ਦਸਤਾਵੇਜ਼ ਨੂੰ ਡਿਜ਼ੀਟਲ ਰੂਪ ਵਿੱਚ ਦਸਤਖਤ ਕੀਤਾ ਹੈ। ਕੁਝ ਦਸਤਖਤਾਂ ਨੂੰ ਪੂਰੀ ਤਰ੍ਹਾਂ ਤਸਦੀਕ ਨਹੀਂ ਕੀਤਾ "
+"ਜਾ ਸਕਿਆ ਹੈ।"
 
 #: gui/signaturemodel.cpp:141
-#, fuzzy, kde-format
-#| msgid "Digital Signature"
+#, kde-format
 msgid "Unsigned Signature %1"
-msgstr "ਡਿਜ਼ਿਟਲ ਦਸਤਖਤ"
+msgstr "ਬਿਨਾਂ-ਦਸਤਖਤ ਦਸਤਖਤ %1"
 
-#: gui/signaturemodel.cpp:144 gui/signaturemodel.cpp:172
+#: gui/signaturemodel.cpp:144 gui/signaturemodel.cpp:181
 #, kde-format
 msgid "Field: %1 on page %2"
 msgstr "ਖੇਤਰ: %2 ਸਫ਼ੇ ਉਤੇ %1"
@@ -1076,214 +1119,259 @@ msgstr "ਖੇਤਰ: %2 ਸਫ਼ੇ ਉਤੇ %1"
 msgid "Rev. %1: Signed By %2"
 msgstr "ਰਿਵਿਜ਼ਨ %1: %2 ਨੇ ਦਸਖਤ ਕੀਤੇ"
 
-#: gui/signaturemodel.cpp:158
+#: gui/signaturemodel.cpp:167
 #, kde-format
 msgid "Signing Time: %1"
 msgstr "ਦਸਤਖ਼ਤ ਦਾ ਵੇਲਾ: %1"
 
-#: gui/signaturemodel.cpp:163
+#: gui/signaturemodel.cpp:172
 #, kde-format
 msgid "Reason: %1"
 msgstr "ਕਾਰਨ: %1"
 
-#: gui/signaturemodel.cpp:168
-#, fuzzy, kde-format
-#| msgid "Location:"
+#: gui/signaturemodel.cpp:177
+#, kde-format
 msgid "Location: %1"
-msgstr "ਟਿਕਾਣਾ:"
+msgstr "ਟਿਕਾਣਾ: %1"
 
-#: part/annotationactionhandler.cpp:147
+#: gui/signaturemodel.cpp:185
+#, fuzzy, kde-format
+#| msgid "Signatures"
+msgctxt "Signature type"
+msgid "PGP Signature"
+msgstr "ਦਸਤਖ਼ਤ"
+
+#: gui/signaturemodel.cpp:187
+#, kde-format
+msgctxt "Signature type"
+msgid "Adobe PKCS7"
+msgstr ""
+
+#: gui/signaturemodel.cpp:189
+#, kde-format
+msgctxt "Signature type"
+msgid "Adobe PKCS7 Sha1"
+msgstr ""
+
+#: gui/signaturemodel.cpp:191
+#, kde-format
+msgctxt "Signature type"
+msgid "ETSI CAdES"
+msgstr ""
+
+#: gui/signaturemodel.cpp:193
+#, fuzzy, kde-format
+#| msgctxt "Unknown author"
+#| msgid "Unknown"
+msgctxt "Signature type"
+msgid "Unknown"
+msgstr "ਅਣਜਾਣ"
+
+#: gui/signaturemodel.cpp:195
+#, fuzzy, kde-format
+#| msgid "Unsigned Signature %1"
+msgctxt "Signature type"
+msgid "Unsigned signature"
+msgstr "ਬਿਨਾਂ-ਦਸਤਖਤ ਦਸਤਖਤ %1"
+
+#: gui/signaturemodel.cpp:201
+#, fuzzy, kde-format
+#| msgid "Signature Validity:"
+msgid "Signature Type: %1"
+msgstr "ਦਸਤਖਤ ਵੈਧਤਾ:"
+
+#: part/annotationactionhandler.cpp:148
 #, kde-format
 msgctxt "@item:inlistbox Color name"
 msgid "Red"
 msgstr "ਲਾਲ"
 
-#: part/annotationactionhandler.cpp:148
+#: part/annotationactionhandler.cpp:149
 #, kde-format
 msgctxt "@item:inlistbox Color name"
 msgid "Orange"
 msgstr "ਸੰਤਰੀ"
 
-#: part/annotationactionhandler.cpp:149
+#: part/annotationactionhandler.cpp:150
 #, kde-format
 msgctxt "@item:inlistbox Color name"
 msgid "Yellow"
 msgstr "ਪੀਲਾ"
 
-#: part/annotationactionhandler.cpp:150
+#: part/annotationactionhandler.cpp:151
 #, kde-format
 msgctxt "@item:inlistbox Color name"
 msgid "Green"
 msgstr "ਹਰਾ"
 
-#: part/annotationactionhandler.cpp:151
+#: part/annotationactionhandler.cpp:152
 #, kde-format
 msgctxt "@item:inlistbox Color name"
 msgid "Cyan"
 msgstr "ਹਰਾ-ਨੀਲਾ"
 
-#: part/annotationactionhandler.cpp:152
+#: part/annotationactionhandler.cpp:153
 #, kde-format
 msgctxt "@item:inlistbox Color name"
 msgid "Blue"
 msgstr "ਨੀਲਾ"
 
-#: part/annotationactionhandler.cpp:153
+#: part/annotationactionhandler.cpp:154
 #, kde-format
 msgctxt "@item:inlistbox Color name"
 msgid "Magenta"
 msgstr "ਵੈਂਗਣੀ-ਲਾਲ"
 
-#: part/annotationactionhandler.cpp:154
+#: part/annotationactionhandler.cpp:155
 #, kde-format
 msgctxt "@item:inlistbox Color name"
 msgid "White"
 msgstr "ਚਿੱਟਾ"
 
-#: part/annotationactionhandler.cpp:155
+#: part/annotationactionhandler.cpp:156
 #, kde-format
 msgctxt "@item:inlistbox Color name"
 msgid "Gray"
 msgstr "ਸਲੇਟੀ"
 
-#: part/annotationactionhandler.cpp:156
+#: part/annotationactionhandler.cpp:157
 #, kde-format
 msgctxt "@item:inlistbox Color name"
 msgid "Black"
 msgstr "ਕਾਲਾ"
 
-#: part/annotationactionhandler.cpp:245 part/annotationactionhandler.cpp:685
+#: part/annotationactionhandler.cpp:246 part/annotationactionhandler.cpp:686
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Width %1"
 msgstr "ਚੌੜਾਈ %1"
 
-#: part/annotationactionhandler.cpp:251
+#: part/annotationactionhandler.cpp:252
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "%1%"
 msgstr "%1%"
 
-#: part/annotationactionhandler.cpp:295
-#, kde-format
-msgctxt "@info:tooltip"
-msgid "Annotation line width (No annotation selected)"
-msgstr ""
-
 #: part/annotationactionhandler.cpp:296
 #, kde-format
 msgctxt "@info:tooltip"
-msgid "Annotation color (No annotation selected)"
-msgstr ""
+msgid "Annotation line width (No annotation selected)"
+msgstr "ਵਿਆਖਿਆ ਲਾਈਨ ਦੀ ਚੌੜਾਈ (ਕੋਈ ਵਿਆਖਿਆ ਨਹੀਂ ਚੁਣੀ)"
 
 #: part/annotationactionhandler.cpp:297
 #, kde-format
 msgctxt "@info:tooltip"
-msgid "Annotation fill color (No annotation selected)"
-msgstr ""
+msgid "Annotation color (No annotation selected)"
+msgstr "ਵਿਆਖਿਆ ਰੰਗ (ਕੋਈ ਵਿਆਖਿਆ ਨਹੀਂ ਚੁਣੀ)"
 
 #: part/annotationactionhandler.cpp:298
 #, kde-format
 msgctxt "@info:tooltip"
-msgid "Annotation opacity (No annotation selected)"
-msgstr ""
+msgid "Annotation fill color (No annotation selected)"
+msgstr "ਵਿਆਖਿਆ ਭਰਨ ਰੰਗ (ਕੋਈ ਵਿਆਖਿਆ ਨਹੀਂ ਚੁਣੀ)"
 
 #: part/annotationactionhandler.cpp:299
 #, kde-format
 msgctxt "@info:tooltip"
-msgid "Annotation font (No annotation selected)"
-msgstr ""
+msgid "Annotation opacity (No annotation selected)"
+msgstr "ਵਿਆਖਿਆ ਪਾਰਦਰਸ਼ਤਾ (ਕੋਈ ਵਿਆਖਿਆ ਨਹੀਂ ਚੁਣੀ)"
 
 #: part/annotationactionhandler.cpp:300
 #, kde-format
 msgctxt "@info:tooltip"
-msgid ""
-"Add the current annotation to the quick annotations menu (No annotation "
-"selected)"
-msgstr ""
+msgid "Annotation font (No annotation selected)"
+msgstr "ਵਿਆਖਿਆ ਫ਼ੋਂਟ (ਕੋਈ ਵਿਆਖਿਆ ਨਹੀਂ ਚੁਣੀ)"
 
 #: part/annotationactionhandler.cpp:301
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
-"Constrain shape ratio to 1:1 or line angle to 15° steps (No annotation "
+"Add the current annotation to the quick annotations menu (No annotation "
 "selected)"
-msgstr ""
+msgstr "ਮੌਜੂਦਾ ਵਿਆਖਿਆ ਨੂੰ ਫ਼ੌਰੀ ਵਿਆਖਿਆ ਮੇਨੂ ਵਿੱਚ ਜੋੜੋ (ਕੋਈ ਵਿਆਖਿਆ ਨਹੀਂ ਚੁਣੀ)"
 
 #: part/annotationactionhandler.cpp:302
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
-"Advanced settings for the current annotation tool (No annotation selected)"
-msgstr ""
+"Constrain shape ratio to 1:1 or line angle to 15° steps (No annotation "
+"selected)"
+msgstr "ਸ਼ਕਲ ਅਨੁਪਾਤ 1:1 ਲਈ ਜਾਂ ਲਾਈਨ ਦਾ ਕੋਣ 15° ਸਟੈਪ ਲਈ ਸੀਮਤ (ਕੋਈ ਵਿਆਖਿਆ ਨਹੀਂ ਚੁਣੀ)"
 
-#: part/annotationactionhandler.cpp:307
+#: part/annotationactionhandler.cpp:303
+#, kde-format
+msgctxt "@info:tooltip"
+msgid ""
+"Advanced settings for the current annotation tool (No annotation selected)"
+msgstr "ਮੌਜੂਦਾ ਵਿਆਖਿਆ ਟੂਲ ਲਈ ਤਕਨੀਕੀ ਸੈਟਿੰਗਾਂ (ਕੋਈ ਵਿਆਖਿਆ ਨਹੀਂ ਚੁਣੀ)"
+
+#: part/annotationactionhandler.cpp:308
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Annotation line width"
-msgstr "ਟਿੱਪਣੀ ਲਾਈਨ ਚੌੜਾਈ"
+msgstr "ਵਿਆਖਿਆ ਲਾਈਨ ਚੌੜਾਈ"
 
-#: part/annotationactionhandler.cpp:309
+#: part/annotationactionhandler.cpp:310
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Annotation line width (Current annotation has no line width)"
-msgstr ""
+msgstr "ਵਿਆਖਿਆ ਲਾਈਨ ਦੀ ਚੌੜਾਈ (ਮੌਜੂਦਾ ਵਿਆਖਿਆ ਦੀ ਕੋਈ ਲਾਈਨ ਚੌੜਾਈ ਨਹੀਂ ਹੈ)"
 
-#: part/annotationactionhandler.cpp:313
+#: part/annotationactionhandler.cpp:314
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Annotation text color"
-msgstr "ਟਿੱਪਣੀ ਲਿਖਤ ਰੰਗ"
+msgstr "ਵਿਆਖਿਆ ਲਿਖਤ ਦਾ ਰੰਗ"
 
-#: part/annotationactionhandler.cpp:315
+#: part/annotationactionhandler.cpp:316
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Annotation border color"
-msgstr "ਟਿੱਪਣੀ ਹਾਸ਼ੀਏ ਦਾ ਰੰਗ"
+msgstr "ਵਿਆਖਿਆ ਹਾਸ਼ੀਏ ਦਾ ਰੰਗ"
 
-#: part/annotationactionhandler.cpp:317
+#: part/annotationactionhandler.cpp:318
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Annotation color"
-msgstr "ਟਿੱਪਣੀ ਦਾ ਰੰਗ"
+msgstr "ਵਿਆਖਿਆ ਦਾ ਰੰਗ"
 
-#: part/annotationactionhandler.cpp:321
+#: part/annotationactionhandler.cpp:322
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Annotation fill color"
-msgstr "ਟਿੱਪਣੀ ਭਰਨ ਰੰਗ"
+msgstr "ਵਿਆਖਿਆ ਭਰਨ ਰੰਗ"
 
-#: part/annotationactionhandler.cpp:323
+#: part/annotationactionhandler.cpp:324
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Annotation fill color (Current annotation has no fill color)"
-msgstr ""
+msgstr "ਵਿਆਖਿਆ ਭਰਨ ਰੰਗ (ਮੌਜੂਦਾ ਵਿਆਖਿਆ ਲਈ ਕੋਈ ਭਰਨ ਵਾਲਾ ਰੰਗ ਨਹੀਂ ਹੈ)"
 
-#: part/annotationactionhandler.cpp:327
+#: part/annotationactionhandler.cpp:328
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Annotation font"
-msgstr "ਟਿੱਪਣੀ ਫ਼ੋਂਟ"
+msgstr "ਵਿਆਖਿਆ ਫ਼ੋਂਟ"
 
-#: part/annotationactionhandler.cpp:329
+#: part/annotationactionhandler.cpp:330
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Annotation font (Current annotation has no font)"
-msgstr ""
+msgstr "ਵਿਆਖਿਆ ਫ਼ੋਂਟ (ਮੌਜੂਦਾ ਵਿਆਖਿਆ ਲਈ ਕੋਈ ਫ਼ੋਂਟ ਨਹੀਂ ਹੈ)"
 
-#: part/annotationactionhandler.cpp:333
+#: part/annotationactionhandler.cpp:334
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Constrain line angle to 15° steps"
-msgstr ""
+msgstr "ਲਾਈਨ ਦਾ ਕੋਣ 15° ਸਟੈਪ ਲਈ ਸੀਮਤ"
 
-#: part/annotationactionhandler.cpp:335
+#: part/annotationactionhandler.cpp:336
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Constrain shape ratio to 1:1"
-msgstr ""
+msgstr "ਸ਼ਕਲ ਅਨੁਪਾਤ 1:1 ਲਈ ਸੀਮਤ"
 
-#: part/annotationactionhandler.cpp:337
+#: part/annotationactionhandler.cpp:338
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -1291,187 +1379,186 @@ msgid ""
 "current annotation)"
 msgstr ""
 
-#: part/annotationactionhandler.cpp:340
-#, kde-format
-msgctxt "@info:tooltip"
-msgid "Annotation opacity"
-msgstr "ਟਿੱਪਣੀ ਧੁੰਦਲਾਪਨ"
-
 #: part/annotationactionhandler.cpp:341
 #, kde-format
 msgctxt "@info:tooltip"
-msgid "Add the current annotation to the quick annotations menu"
-msgstr ""
+msgid "Annotation opacity"
+msgstr "ਵਿਆਖਿਆ ਪਾਰਦਰਸ਼ਤਾ"
 
 #: part/annotationactionhandler.cpp:342
 #, kde-format
 msgctxt "@info:tooltip"
-msgid "Advanced settings for the current annotation tool"
-msgstr ""
+msgid "Add the current annotation to the quick annotations menu"
+msgstr "ਮੌਜੂਦਾ ਵਿਆਖਿਆ ਨੂੰ ਫ਼ੌਰੀ ਵਿਆਖਿਆ ਮੇਨੂ ਵਿੱਚ ਜੋੜੋ"
 
-#: part/annotationactionhandler.cpp:431
+#: part/annotationactionhandler.cpp:343
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Advanced settings for the current annotation tool"
+msgstr "ਮੌਜੂਦਾ ਵਿਆਖਿਆ ਟੂਲ ਲਈ ਤਕਨੀਕੀ ਸੈਟਿੰਗਾਂ"
+
+#: part/annotationactionhandler.cpp:432
 #, kde-format
 msgctxt "@action:intoolbar Current annotation config option"
 msgid "Color"
 msgstr "ਰੰਗ"
 
-#: part/annotationactionhandler.cpp:433
+#: part/annotationactionhandler.cpp:434
 #, kde-format
 msgctxt "@action:intoolbar Current annotation config option"
 msgid "Fill Color"
 msgstr "ਰੰਗ ਭਰੋ"
 
-#: part/annotationactionhandler.cpp:434
+#: part/annotationactionhandler.cpp:435
 #, kde-format
 msgctxt "@item:inlistbox Color name"
 msgid "Transparent"
 msgstr "ਪਾਰਦਰਸ਼ੀ"
 
-#: part/annotationactionhandler.cpp:444
+#: part/annotationactionhandler.cpp:445
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Custom Color..."
-msgstr ""
+msgstr "ਪਸੰਦੀਦਾ ਰੰਗ..."
 
-#: part/annotationactionhandler.cpp:498
+#: part/annotationactionhandler.cpp:499
 #, kde-format
 msgctxt "@title:window"
 msgid "Select color"
 msgstr "ਰੰਗ ਚੁਣੋ"
 
-#: part/annotationactionhandler.cpp:550
+#: part/annotationactionhandler.cpp:551
 #, kde-format
 msgid "&Annotations"
-msgstr "ਟਿੱਪਣੀਆਂ(&A)"
+msgstr "ਵਿਆਖਿਆ(&A)"
 
-#: part/annotationactionhandler.cpp:551
+#: part/annotationactionhandler.cpp:552
 #, kde-format
 msgctxt "@action:intoolbar Hide the toolbar"
 msgid "Hide"
 msgstr "ਲੁਕਾਓ"
 
-#: part/annotationactionhandler.cpp:552
+#: part/annotationactionhandler.cpp:553
 #, kde-format
 msgctxt "@action:intoolbar Show the builtin annotation toolbar"
 msgid "Show more annotation tools"
-msgstr "ਹੋਰ ਟਿੱਪਣੀ ਟੂਲ ਵੇਖਾਓ"
+msgstr "ਹੋਰ ਵਿਆਖਿਆ ਟੂਲ ਵੇਖਾਓ"
 
-#: part/annotationactionhandler.cpp:555
+#: part/annotationactionhandler.cpp:556
 #, kde-format
 msgctxt "@action:intoolbar Annotation tool"
 msgid "Highlighter"
-msgstr "ਹਾਈਲਾਈਰ"
+msgstr "ਹਾਈਲਾਈਟਰ"
 
-#: part/annotationactionhandler.cpp:556
+#: part/annotationactionhandler.cpp:557
 #, kde-format
 msgctxt "@action:intoolbar Annotation tool"
 msgid "Underline"
 msgstr "ਹੇਠਾਂ ਲਾਈਨ"
 
-#: part/annotationactionhandler.cpp:557
-#, fuzzy, kde-format
-#| msgid "Select text"
+#: part/annotationactionhandler.cpp:558
+#, kde-format
 msgctxt "@action:intoolbar Annotation tool"
 msgid "Squiggle"
-msgstr "ਚੁਣਿਆ ਟੈਕਸਟ"
+msgstr "ਲੈਹਰੀਆ"
 
-#: part/annotationactionhandler.cpp:558
+#: part/annotationactionhandler.cpp:559
 #, kde-format
 msgctxt "@action:intoolbar Annotation tool"
 msgid "Strike Out"
 msgstr "ਵਿੰਨ੍ਹੋ"
 
-#: part/annotationactionhandler.cpp:560
+#: part/annotationactionhandler.cpp:561
 #, kde-format
 msgctxt "@action:intoolbar Annotation tool"
 msgid "Typewriter"
 msgstr "ਟਾਈਪ-ਰਾਈਟਰ"
 
-#: part/annotationactionhandler.cpp:561
+#: part/annotationactionhandler.cpp:562
 #, kde-format
 msgctxt "@action:intoolbar Annotation tool"
 msgid "Inline Note"
 msgstr "ਇਨ-ਲਾਈਨ ਨੋਟ"
 
-#: part/annotationactionhandler.cpp:562
+#: part/annotationactionhandler.cpp:563
 #, kde-format
 msgctxt "@action:intoolbar Annotation tool"
 msgid "Popup Note"
 msgstr "ਪੌਪ-ਅੱਪ ਨੋਟ"
 
-#: part/annotationactionhandler.cpp:563
+#: part/annotationactionhandler.cpp:564
 #, kde-format
 msgctxt "@action:intoolbar Annotation tool"
 msgid "Freehand Line"
 msgstr "ਹੱਥ ਨਾਲ ਖਿੱਚੀ ਲਾਈਨ"
 
-#: part/annotationactionhandler.cpp:565
+#: part/annotationactionhandler.cpp:566
 #, kde-format
 msgctxt "@action:intoolbar Annotation tool"
 msgid "Straight line"
 msgstr "ਸਿੱਧੀ ਲਾਈਨ"
 
-#: part/annotationactionhandler.cpp:566
+#: part/annotationactionhandler.cpp:567
 #, kde-format
 msgctxt "@action:intoolbar Annotation tool"
 msgid "Arrow"
 msgstr "ਤੀਰ"
 
-#: part/annotationactionhandler.cpp:567
+#: part/annotationactionhandler.cpp:568
 #, kde-format
 msgctxt "@action:intoolbar Annotation tool"
 msgid "Rectangle"
-msgstr "ਚਤੁਰਭੁਜ"
+msgstr "ਆਇਤਾਕਾਰ"
 
-#: part/annotationactionhandler.cpp:568
+#: part/annotationactionhandler.cpp:569
 #, kde-format
 msgctxt "@action:intoolbar Annotation tool"
 msgid "Ellipse"
 msgstr "ਅੰਡਾਕਾਰ"
 
-#: part/annotationactionhandler.cpp:569
+#: part/annotationactionhandler.cpp:570
 #, kde-format
 msgctxt "@action:intoolbar Annotation tool"
 msgid "Polygon"
 msgstr "ਬਹੁਭੁਜ"
 
-#: part/annotationactionhandler.cpp:570
+#: part/annotationactionhandler.cpp:571
 #, kde-format
 msgctxt "@action"
 msgid "Geometrical shapes"
 msgstr "ਜੁਮੈਟਰੀ ਵਾਲੀਆਂ ਸ਼ਕਲਾਂ"
 
-#: part/annotationactionhandler.cpp:616
+#: part/annotationactionhandler.cpp:617
 #, kde-format
 msgctxt "@action"
 msgid "Stamp"
 msgstr "ਮੋਹਰ"
 
-#: part/annotationactionhandler.cpp:636
+#: part/annotationactionhandler.cpp:637
 #, kde-format
 msgctxt "@action:intoolbar Show list of quick annotation tools"
 msgid "Quick Annotations"
-msgstr "ਫ਼ੌਰੀ ਟਿੱਪਣੀਆਂ"
+msgstr "ਫ਼ੌਰੀ ਵਿਆਖਿਆਵਾਂ"
 
-#: part/annotationactionhandler.cpp:639
+#: part/annotationactionhandler.cpp:640
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Choose an annotation tool from the quick annotations"
-msgstr ""
+msgstr "ਫ਼ੌਰੀ ਵਿਆਖਿਆਵਾਂ ਤੋਂ ਵਿਆਖਿਆ ਟੂਲ ਚੁਣੋ"
 
-#: part/annotationactionhandler.cpp:649
+#: part/annotationactionhandler.cpp:650
 #, kde-format
 msgid "Quick Annotation Bar"
-msgstr "ਫ਼ੌਰੀ ਟਿੱਪਣੀ ਪੱਟੀ"
+msgstr "ਫ਼ੌਰੀ ਵਿਆਖਿਆ ਪੱਟੀ"
 
-#: part/annotationactionhandler.cpp:663
+#: part/annotationactionhandler.cpp:664
 #, kde-format
 msgctxt ""
 "@action:intoolbar Add current annotation tool to the quick annotations list"
 msgid "Add to Quick Annotations"
-msgstr "ਫ਼ੌਰੀ ਟਿੱਪਣੀਆਂ ਜੋੜੋ"
+msgstr "ਫ਼ੌਰੀ ਵਿਆਖਿਆ ਵਿੱਚ ਜੋੜੋ"
 
-#: part/annotationactionhandler.cpp:666
+#: part/annotationactionhandler.cpp:667
 #, kde-format
 msgctxt ""
 "@action:intoolbar When checked keep the current annotation tool active after "
@@ -1479,66 +1566,75 @@ msgctxt ""
 msgid "Keep Active"
 msgstr "ਸਰਗਰਮ ਰੱਖੋ"
 
-#: part/annotationactionhandler.cpp:667
-#, fuzzy, kde-format
-#| msgid "Create annotation tool"
+#: part/annotationactionhandler.cpp:668
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Keep the annotation tool active after use"
-msgstr "ਟਿੱਪਣੀ ਟੂਲ ਬਣਾਓ"
+msgstr "ਵਰਤਣ ਦੇ ਬਾਅਦ ਵਿਆਖਿਆ ਟੂਲ ਨੂੰ ਸਰਗਰਮ ਰੱਖੋ"
 
-#: part/annotationactionhandler.cpp:672
+#: part/annotationactionhandler.cpp:673
 #, kde-format
 msgctxt ""
 "@action When checked, line annotations are constrained to 15° steps, shape "
 "annotations to 1:1 ratio"
 msgid "Constrain Ratio and Angle of Annotation Tools"
-msgstr ""
+msgstr "ਵਿਆਖਿਆ ਟੂਲਾਂ ਲਈ ਆਕਾਰ ਅਨੁਪਾਤ ਅਤੇ ਕੋਣ"
 
-#: part/annotationactionhandler.cpp:678
+#: part/annotationactionhandler.cpp:679
 #, kde-format
 msgctxt "@action:intoolbar Current annotation config option"
 msgid "Font"
 msgstr "ਫ਼ੋਂਟ"
 
-#: part/annotationactionhandler.cpp:679
+#: part/annotationactionhandler.cpp:680
 #, kde-format
 msgctxt "@action:intoolbar Current annotation advanced settings"
 msgid "Annotation Settings"
-msgstr "ਟਿੱਪਣੀ ਲਈ ਸੈਟਿੰਗਾਂ"
+msgstr "ਵਿਆਖਿਆ ਲਈ ਸੈਟਿੰਗਾਂ"
 
-#: part/annotationactionhandler.cpp:682
+#: part/annotationactionhandler.cpp:683
 #, kde-format
 msgctxt "@action:intoolbar Current annotation config option"
 msgid "Line width"
 msgstr "ਲਾਈਨ ਦੀ ਚੌੜਾਈ"
 
-#: part/annotationactionhandler.cpp:691
+#: part/annotationactionhandler.cpp:692
 #, kde-format
 msgctxt "@action:intoolbar Current annotation config option"
 msgid "Opacity"
 msgstr "ਪਾਰਦਰਸ਼ਤਾ"
 
-#: part/annotationactionhandler.cpp:694
-#, fuzzy, kde-format
-#| msgctxt "@item:inlistbox"
-#| msgid "%1%"
+#: part/annotationactionhandler.cpp:695
+#, kde-format
 msgctxt ""
 "@item:inlistbox Annotation opacity percentage level, make sure to include %1 "
 "in your translation"
 msgid "%1%"
 msgstr "%1%"
 
-#: part/annotationmodel.cpp:324 part/part.cpp:3166
+#: part/annotationmodel.cpp:320
+#, kde-format
+msgctxt "Page label (number)"
+msgid "Page %1 (%2)"
+msgstr "ਸਫ਼ਾ %1 (%2)"
+
+#: part/annotationmodel.cpp:322 part/part.cpp:3160
 #, kde-format
 msgid "Page %1"
 msgstr "%1 ਸਫ਼ਾ"
+
+#: part/annotationmodel.cpp:336
+#, kde-format
+msgctxt "Annotation type: contents"
+msgid "%1: %2"
+msgstr "%1: %2"
 
 #: part/annotationpopup.cpp:83
 #, kde-format
 msgid "Annotation"
 msgid_plural "%1 Annotations"
-msgstr[0] "ਟਿੱਪਣੀ"
-msgstr[1] "%1 ਟਿੱਪਣੀਆਂ"
+msgstr[0] "ਵਿਆਖਿਆ"
+msgstr[1] "%1 ਵਿਆਖਿਆਵਾਂ"
 
 #: part/annotationpopup.cpp:85 part/annotationpopup.cpp:131
 #, kde-format
@@ -1546,34 +1642,33 @@ msgid "&Open Pop-up Note"
 msgstr "ਪੌਪ-ਅੱਪ ਨੋਟਿਸ ਖੋਲ੍ਹੋ(&O)"
 
 #: part/annotationpopup.cpp:90 part/annotationpopup.cpp:135
-#, fuzzy, kde-format
-#| msgid "Copy to Clipboard"
+#, kde-format
 msgid "Copy Text to Clipboard"
-msgstr "ਕਲਿੱਪਬੋਰਡ ਵਿੱਚ ਕਾਪੀ ਕਰੋ"
+msgstr "ਲਿਖਤ ਨੂੰ ਕਲਿੱਪਬੋਰਡ ਵਿੱਚ ਕਾਪੀ ਕਰੋ"
 
 #: part/annotationpopup.cpp:94 part/annotationpopup.cpp:139
-#: part/pageview.cpp:2545 part/pageview.cpp:2865 part/pageview.cpp:3009
-#: part/pageview.cpp:3066
+#: part/pageview.cpp:2521 part/pageview.cpp:2841 part/pageview.cpp:2985
+#: part/pageview.cpp:3042
 #, kde-format
 msgid "Copy forbidden by DRM"
-msgstr "ਕਾਪੀ DRM ਵਲੋਂ ਓਹਲੇ ਹੈ"
+msgstr "ਕਾਪੀ ਨੂੰ DRM ਰਾਹੀਂ ਮਨ੍ਹਾਂ ਕੀਤਾ ਹੈ"
 
 #: part/annotationpopup.cpp:99 part/annotationpopup.cpp:144
 #, kde-format
 msgid "&Delete"
 msgstr "ਹਟਾਓ(&D)"
 
-#: part/annotationpopup.cpp:113 part/annotationpopup.cpp:148 part/part.cpp:793
+#: part/annotationpopup.cpp:113 part/annotationpopup.cpp:148 part/part.cpp:772
 #: part/propertiesdialog.cpp:54
 #, kde-format
 msgid "&Properties"
-msgstr "ਵਿਸ਼ੇਸ਼ਤਾ(&P)"
+msgstr "ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ(&P)"
 
 #: part/annotationpopup.cpp:120 part/annotationpopup.cpp:154
 #, kde-format
 msgctxt "%1 is the name of the file to save"
 msgid "&Save '%1'..."
-msgstr "'%1' ਸੰਭਾਲੋ(&S)..."
+msgstr "'%1' ਨੂੰ ਸੰਭਾਲੋ(&S)..."
 
 #: part/annotationpropertiesdialog.cpp:54
 #, kde-format
@@ -1598,7 +1693,7 @@ msgstr "ਬਣਾਇਆ:"
 #: part/annotationpropertiesdialog.cpp:74
 #, kde-format
 msgid "Modified:"
-msgstr "ਸੋਧਿਆ:"
+msgstr "ਸੋਧ ਕੀਤੀ:"
 
 #: part/annotationpropertiesdialog.cpp:108
 #, kde-format
@@ -1633,7 +1728,7 @@ msgstr "ਜੁਮੈਟਰੀ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ"
 #: part/annotationpropertiesdialog.cpp:128
 #, kde-format
 msgid "Text Markup Properties"
-msgstr "ਟੈਕਸਟ ਨਿਸ਼ਾਨ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ"
+msgstr "ਲਿਖਤ ਨਿਸ਼ਾਨ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ"
 
 #: part/annotationpropertiesdialog.cpp:131
 #, kde-format
@@ -1668,26 +1763,24 @@ msgstr "ਮੂਵੀ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ"
 #: part/annotationpropertiesdialog.cpp:149
 #, kde-format
 msgid "Annotation Properties"
-msgstr "ਟਿੱਪਣੀ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ"
+msgstr "ਵਿਆਖਿਆ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ"
 
 #: part/annotationpropertiesdialog.cpp:175
 #, kde-format
 msgid "Modified: %1"
-msgstr "ਸੋਧ: %1"
+msgstr "ਸੋਧ ਕੀਤੀ: %1"
 
 #: part/annotationwidgets.cpp:56
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Select a custom stamp symbol from file"
-msgstr ""
+msgstr "ਫਾਇਲ ਤੋਂ ਪਸੰਦੀਦਾ ਸਟੈਂਪ ਨਿਸ਼ਾਨ ਚੁਣੋ"
 
 #: part/annotationwidgets.cpp:156
-#, fuzzy, kde-format
-#| msgctxt "Annotation tool"
-#| msgid "Put a stamp symbol"
+#, kde-format
 msgctxt "@title:window file chooser"
 msgid "Select custom stamp symbol"
-msgstr "ਇੱਕ ਸਟੈਂਪ ਨਿਸ਼ਾਨ ਲਾਓ"
+msgstr "ਪਸੰਦੀਦਾ ਸਟੈਂਪ ਨਿਸ਼ਾਨ ਚੁਣੋ"
 
 #: part/annotationwidgets.cpp:156
 #, kde-format
@@ -1957,16 +2050,14 @@ msgid "Slash"
 msgstr "ਟੱਕ"
 
 #: part/annotationwidgets.cpp:533
-#, fuzzy, kde-format
-#| msgid "Leader Line Length:"
+#, kde-format
 msgid "Leader line length:"
 msgstr "ਲੀਡਰ ਲਾਈਨ ਲੰਬਾਈ:"
 
 #: part/annotationwidgets.cpp:535
-#, fuzzy, kde-format
-#| msgid "Leader Line Extensions Length:"
+#, kde-format
 msgid "Leader line extensions length:"
-msgstr "ਲੀਡਰ ਲਾਈਨ ਐਕਸ਼ਟੇਸ਼ਨ ਲੰਬਾਈ:"
+msgstr "ਲੀਡਰ ਲਾਈਨ ਇਕਸ਼ਟੈਨਸ਼ਨ ਲੰਬਾਈ:"
 
 #: part/annotationwidgets.cpp:549 part/annotationwidgets.cpp:693
 #, kde-format
@@ -1983,17 +2074,17 @@ msgstr "ਸ਼ਕਲ ਭਰਨ:"
 msgid "Type:"
 msgstr "ਕਿਸਮ:"
 
-#: part/annotationwidgets.cpp:658 part/pageviewannotator.cpp:1339
+#: part/annotationwidgets.cpp:658 part/pageviewannotator.cpp:1433
 #, kde-format
 msgid "Strike out"
 msgstr "ਵਿੰਨ੍ਹੋ"
 
-#: part/annotationwidgets.cpp:702 part/pageviewannotator.cpp:1331
+#: part/annotationwidgets.cpp:702 part/pageviewannotator.cpp:1425
 #, kde-format
 msgid "Rectangle"
-msgstr "ਚਤੁਰਭੁਜ"
+msgstr "ਆਇਤਾਕਾਰ"
 
-#: part/annotationwidgets.cpp:703 part/pageviewannotator.cpp:1319
+#: part/annotationwidgets.cpp:703 part/pageviewannotator.cpp:1413
 #, kde-format
 msgid "Ellipse"
 msgstr "ਅੰਡਾਕਾਰ"
@@ -2033,7 +2124,7 @@ msgctxt "'File' as normal file, that can be opened, saved, etc.."
 msgid "File"
 msgstr "ਫਾਇਲ"
 
-#: part/annotationwidgets.cpp:766 part/embeddedfilesdialog.cpp:87
+#: part/annotationwidgets.cpp:766 part/embeddedfilesdialog.cpp:90
 #, kde-format
 msgctxt "Not available size"
 msgid "N/A"
@@ -2079,7 +2170,7 @@ msgstr "ਇਹ ਨੋਟ ਬੰਦ ਕਰੋ"
 #: part/annotwindow.cpp:95 part/findbar.cpp:63
 #, kde-format
 msgid "Options"
-msgstr "ਚੋਣ"
+msgstr "ਚੋਣਾਂ"
 
 #: part/annotwindow.cpp:106
 #, kde-format
@@ -2088,28 +2179,28 @@ msgid ""
 "Click here to render."
 msgstr ""
 
-#: part/annotwindow.cpp:415
+#: part/annotwindow.cpp:416
 #, kde-format
 msgid "Cannot find latex executable."
 msgstr ""
 
-#: part/annotwindow.cpp:415 part/annotwindow.cpp:420 part/annotwindow.cpp:425
-#: part/annotwindow.cpp:430
+#: part/annotwindow.cpp:416 part/annotwindow.cpp:421 part/annotwindow.cpp:426
+#: part/annotwindow.cpp:431
 #, kde-format
 msgid "LaTeX rendering failed"
 msgstr "LaTeX ਰੈਂਡਰਿੰਗ ਫੇਲ੍ਹ ਹੋਈ ਹੈ"
 
-#: part/annotwindow.cpp:420
+#: part/annotwindow.cpp:421
 #, kde-format
 msgid "Cannot find dvipng executable."
 msgstr "dvipng ਚੱਲਣਯੋਗ ਨਹੀਂ ਲੱਭੀ।"
 
-#: part/annotwindow.cpp:425
+#: part/annotwindow.cpp:426
 #, kde-format
 msgid "A problem occurred during the execution of the 'latex' command."
 msgstr "'latex' ਕਮਾਂਡ ਚਲਾਉਣ ਦੇ ਦੌਰਾਨ ਸਮੱਸਿਆ ਆਈ ਹੈ।"
 
-#: part/annotwindow.cpp:430
+#: part/annotwindow.cpp:431
 #, kde-format
 msgid "A problem occurred during the execution of the 'dvipng' command."
 msgstr "'dvipng' ਕਮਾਂਡ ਚਲਾਉਣ ਦੇ ਦੌਰਾਨ ਸਮੱਸਿਆ ਆਈ ਹੈ।"
@@ -2134,18 +2225,17 @@ msgstr[1] ""
 "\n"
 "%2 ਬੁੱਕਮਾਰਕ"
 
-#: part/bookmarklist.cpp:131 part/part.cpp:415
+#: part/bookmarklist.cpp:131 part/part.cpp:413
 #, kde-format
 msgid "Bookmarks"
 msgstr "ਬੁੱਕਮਾਰਕ"
 
 #: part/bookmarklist.cpp:135
-#, fuzzy, kde-format
-#| msgid "End of the document"
+#, kde-format
 msgid "Show for all documents"
-msgstr "ਡੌਕੂਮੈਂਟ ਦਾ ਅੰਤ"
+msgstr "ਸਭ ਦਸਤਾਵੇਜ਼ਾਂ ਲਈ ਵੇਖਾਓ"
 
-#: part/bookmarklist.cpp:142 part/searchwidget.cpp:37 part/side_reviews.cpp:124
+#: part/bookmarklist.cpp:142 part/searchwidget.cpp:38 part/side_reviews.cpp:129
 #: part/toc.cpp:43
 #, kde-format
 msgid "Search..."
@@ -2154,183 +2244,182 @@ msgstr "ਖੋਜੋ..."
 #: part/bookmarklist.cpp:257
 #, kde-format
 msgid "Go to This Bookmark"
-msgstr "ਇਹ ਬੁੱਕਮਾਰਕ ਉੱਤੇ ਜਾਓ"
+msgstr "ਇਸ ਬੁੱਕਮਾਰਕ ਉੱਤੇ ਜਾਓ"
 
-#: part/bookmarklist.cpp:258 part/bookmarklist.cpp:289 part/part.cpp:725
-#: part/part.cpp:2467
+#: part/bookmarklist.cpp:258 part/bookmarklist.cpp:289 part/part.cpp:704
+#: part/part.cpp:2461
 #, kde-format
 msgid "Rename Bookmark"
-msgstr "ਬੁੱਕਮਾਰਕ ਨਾਂ ਬਦਲੋ"
+msgstr "ਬੁੱਕਮਾਰਕ ਦਾ ਨਾਂ ਬਦਲੋ"
 
-#: part/bookmarklist.cpp:259 part/part.cpp:2272 part/part.cpp:3172
+#: part/bookmarklist.cpp:259 part/part.cpp:2266 part/part.cpp:3166
 #, kde-format
 msgid "Remove Bookmark"
-msgstr "ਬੁੱਕਮਾਰਕ ਹਟਾਓ"
+msgstr "ਬੁੱਕਮਾਰਕ ਨੂੰ ਹਟਾਓ"
 
 #: part/bookmarklist.cpp:287
 #, kde-format
 msgctxt "Opens the selected document"
 msgid "Open Document"
-msgstr "ਡੌਕੂਮੈਂਟ ਖੋਲ੍ਹੋ"
+msgstr "ਦਸਤਾਵੇਜ਼ ਨੂੰ ਖੋਲ੍ਹੋ"
 
 #: part/bookmarklist.cpp:290
 #, kde-format
 msgid "Remove all Bookmarks for this Document"
-msgstr ""
+msgstr "ਇਸ ਦਸਤਾਵੇਜ਼ ਲਈ ਸਭ ਬੁੱਕਮਾਰਕਾਂ ਨੂੰ ਹਟਾਓ"
 
-#: part/certificateviewer.cpp:121
+#: part/certificateviewer.cpp:47
 #, kde-format
 msgid "Certificate Viewer"
 msgstr "ਸਰਟੀਫਿਕੇਟ ਦਰਸ਼ਕ"
 
-#: part/certificateviewer.cpp:124
+#: part/certificateviewer.cpp:50
 #, kde-format
 msgid "Export..."
 msgstr "ਐਕਸਪੋਰਟ..."
 
-#: part/certificateviewer.cpp:130 part/preferencesdialog.cpp:41
+#: part/certificateviewer.cpp:56 part/preferencesdialog.cpp:41
 #, kde-format
 msgid "General"
 msgstr "ਸਧਾਰਨ"
 
-#: part/certificateviewer.cpp:132
+#: part/certificateviewer.cpp:58
 #, kde-format
 msgid "Issued By"
 msgstr "ਇਸ ਵਲੋਂ ਜਾਰੀ"
 
-#: part/certificateviewer.cpp:135 part/certificateviewer.cpp:142
+#: part/certificateviewer.cpp:61 part/certificateviewer.cpp:68
 #, kde-format
 msgid "Common Name(CN)"
 msgstr "ਆਮ ਨਾਂ(CN)"
 
-#: part/certificateviewer.cpp:136 part/certificateviewer.cpp:143
+#: part/certificateviewer.cpp:62 part/certificateviewer.cpp:69
 #, kde-format
 msgid "EMail"
 msgstr "ਈਮੇਲ"
 
-#: part/certificateviewer.cpp:137 part/certificateviewer.cpp:144
+#: part/certificateviewer.cpp:63 part/certificateviewer.cpp:70
 #, kde-format
 msgid "Organization(O)"
 msgstr "ਸੰਗਠਨ(O)"
 
-#: part/certificateviewer.cpp:139
+#: part/certificateviewer.cpp:65
 #, kde-format
 msgid "Issued To"
 msgstr "ਇਸ ਨੂੰ ਜਾਰੀ ਕੀਤਾ"
 
-#: part/certificateviewer.cpp:146
+#: part/certificateviewer.cpp:72
 #, kde-format
 msgid "Validity"
 msgstr "ਵੈਧਤਾ"
 
-#: part/certificateviewer.cpp:152
+#: part/certificateviewer.cpp:78
 #, kde-format
 msgid "Fingerprints"
 msgstr "ਫਿੰਗਰਪਰਿੰਟ"
 
-#: part/certificateviewer.cpp:160
+#: part/certificateviewer.cpp:87
 #, kde-format
 msgid "SHA-1 Fingerprint"
 msgstr "SHA-1 ਫਿੰਗਰਪਰਿੰਟ"
 
-#: part/certificateviewer.cpp:161
+#: part/certificateviewer.cpp:88
 #, kde-format
 msgid "SHA-256 Fingerprint"
 msgstr "SHA-256 ਫਿੰਗਰਪਰਿੰਟ"
 
-#: part/certificateviewer.cpp:179
+#: part/certificateviewer.cpp:106
 #, kde-format
 msgid "Details"
 msgstr "ਵੇਰਵੇ"
 
-#: part/certificateviewer.cpp:180
+#: part/certificateviewer.cpp:107
 #, kde-format
 msgid "Certificate Data:"
 msgstr "ਸਰਟੀਫਿਕੇਟ ਡਾਟਾ:"
 
-#: part/certificateviewer.cpp:232
+#: part/certificateviewer.cpp:159
 #, kde-format
 msgid "Where do you want to save this certificate?"
 msgstr "ਤੁਸੀਂ ਇਸ ਸਰਟੀਫਿਕੇਟ ਨੂੰ ਕਿੱਥੇ ਸੰਭਾਲਣਾ ਚਾਹੁੰਦੇ ਹੋ?"
 
-#: part/certificateviewer.cpp:233
+#: part/certificateviewer.cpp:160
 #, kde-format
 msgid "Certificate File (*.cer)"
 msgstr "ਸਰਟੀਫਿਕੇਟ ਫਾਇਲ (*.cer)"
 
-#: part/certificateviewer.cpp:236
+#: part/certificateviewer.cpp:163
 #, kde-format
 msgid "Could not export the certificate"
 msgstr ""
 
-#: part/colormodemenu.cpp:17
+#: part/colormodemenu.cpp:19
 #, kde-format
 msgctxt "@title:menu"
 msgid "&Color Mode"
 msgstr "ਰੰਗ ਮੋਡ(&C)"
 
-#: part/colormodemenu.cpp:19
+#: part/colormodemenu.cpp:21
 #, kde-format
 msgctxt "@action Change Colors feature toggle action"
 msgid "Change Colors"
 msgstr "ਰੰਗ ਬਦਲੋ"
 
-#: part/colormodemenu.cpp:27
+#: part/colormodemenu.cpp:29
 #, kde-format
 msgctxt "@item:inmenu color mode"
 msgid "&Normal Colors"
 msgstr "ਸਧਾਰਨ ਰੰਗ(&N)"
 
-#: part/colormodemenu.cpp:39
+#: part/colormodemenu.cpp:41
 #, kde-format
 msgctxt "@item:inmenu color mode"
 msgid "&Invert Colors"
 msgstr "ਉਲਟ ਰੰਗ(&I)"
 
-#: part/colormodemenu.cpp:40
+#: part/colormodemenu.cpp:42
 #, kde-format
 msgctxt "@item:inmenu color mode"
 msgid "Change &Paper Color"
 msgstr "ਪੇਪਰ ਰੰਗ ਬਦਲੋ(&P)"
 
-#: part/colormodemenu.cpp:42
+#: part/colormodemenu.cpp:44
 #, kde-format
 msgctxt "@item:inmenu color mode"
 msgid "Change &Dark && Light Colors"
 msgstr "ਗੂੜੇ ਅਤੇ ਫਿੱਕੇ ਰੰਗ ਬਦਲੋ(&D)"
 
-#: part/colormodemenu.cpp:44
+#: part/colormodemenu.cpp:46
 #, kde-format
 msgctxt "@item:inmenu color mode"
 msgid "Convert to &Black && White"
 msgstr "ਕਾਲੇ ਅਤੇ ਚਿੱਟੇ ਲਈ ਬਦਲੋ(&B)"
 
-#: part/colormodemenu.cpp:47
-#, fuzzy, kde-format
-#| msgid "Invert Colors"
+#: part/colormodemenu.cpp:49
+#, kde-format
 msgctxt "@item:inmenu color mode"
 msgid "Invert &Lightness"
-msgstr "ਉਲਟ ਰੰਗ"
+msgstr "ਉਲਟ ਚਮਕ(&L)"
 
-#: part/colormodemenu.cpp:50
+#: part/colormodemenu.cpp:52
 #, kde-format
 msgctxt "@item:inmenu color mode"
 msgid "Invert L&uma (sRGB Linear)"
 msgstr ""
 
-#: part/colormodemenu.cpp:53
+#: part/colormodemenu.cpp:55
 #, kde-format
 msgctxt "@item:inmenu color mode"
 msgid "Invert Luma (&Symmetric)"
 msgstr ""
 
-#: part/colormodemenu.cpp:56
+#: part/colormodemenu.cpp:58
 #, kde-format
 msgctxt "@item:inmenu color mode"
 msgid "Shift Hue P&ositive"
 msgstr ""
 
-#: part/colormodemenu.cpp:59
+#: part/colormodemenu.cpp:61
 #, kde-format
 msgctxt "@item:inmenu color mode"
 msgid "Shift Hue N&egative"
@@ -2439,11 +2528,10 @@ msgid "Convert to black & white"
 msgstr "ਕਾਲੇ ਅਤੇ ਚਿੱਟੇ ਲਈ ਬਦਲੋ"
 
 #: part/dlgaccessibility.cpp:64
-#, fuzzy, kde-format
-#| msgid "Invert Colors"
+#, kde-format
 msgctxt "@item:inlistbox Config dialog, accessibility page"
 msgid "Invert lightness"
-msgstr "ਉਲਟ ਰੰਗ"
+msgstr "ਉਲਟ ਚਮਕ"
 
 #: part/dlgaccessibility.cpp:65
 #, kde-format
@@ -2509,32 +2597,31 @@ msgstr "ਕਾਨਟਰੈਸਟ:"
 #, kde-format
 msgctxt "@label:listbox Config dialog, accessibility page"
 msgid "Text-to-speech engine:"
-msgstr ""
+msgstr "ਲਿਖਤ-ਤੋਂ-ਬੋਲ ਇੰਜਣ:"
 
 #: part/dlgaccessibility.cpp:165
-#, fuzzy, kde-format
-#| msgid "Text to search for"
+#, kde-format
 msgctxt "&label:listbox Config dialog, accessibility page"
 msgid "Text-to-speech voice:"
-msgstr "ਲਿਖਤ ਲਈ ਖੋਜ"
+msgstr "ਲਿਖਤ-ਤੋਂ-ਬੋਲ ਆਵਾਜ਼:"
 
 #: part/dlgannotations.cpp:25
 #, kde-format
 msgctxt "item:inlistbox Config dialog, general page"
 msgid "Full Annotation Toolbar"
-msgstr "ਪੂਰੀ ਟਿੱਪਣੀ ਟੂਲਬਾਰ"
+msgstr "ਪੂਰੀ ਵਿਆਖਿਆ ਟੂਲਬਾਰ"
 
 #: part/dlgannotations.cpp:26
 #, kde-format
 msgctxt "item:inlistbox Config dialog, general page"
 msgid "Quick Annotation Toolbar"
-msgstr "ਫ਼ੌਰੀ ਟਿੱਪਣੀ ਟੂਲਬਾਰ"
+msgstr "ਫ਼ੌਰੀ ਵਿਆਖਿਆ ਟੂਲਬਾਰ"
 
 #: part/dlgannotations.cpp:28
 #, kde-format
 msgctxt "label:listbox Config dialog, general page"
 msgid "Annotation toolbar:"
-msgstr "ਟਿੱਪਣੀ ਟੂਲਬਾਰ:"
+msgstr "ਵਿਆਖਿਆ ਟੂਲਬਾਰ:"
 
 #: part/dlgannotations.cpp:34
 #, kde-format
@@ -2543,18 +2630,15 @@ msgid "Author:"
 msgstr "ਲੇਖਕ:"
 
 #: part/dlgannotations.cpp:38
-#, fuzzy, kde-format
-#| msgid ""
-#| "<b>Note</b>: the information here is used only for comments and reviews. "
-#| "Information inserted here will not be transmitted without your knowledge."
+#, kde-format
 msgctxt "@info Config dialog, annotations page"
 msgid ""
 "<b>Note:</b> the information here is used only for annotations. The "
 "information is saved in annotated documents, and so will be transmitted "
 "together with the document."
 msgstr ""
-"<b>ਨੋਟ</b>: ਇੱਥੇ ਦਿੱਤੀ ਜਾਣਕਾਰੀ ਨੂੰ ਕੇਵਲ ਟਿੱਪਣੀਆਂ ਤੇ ਪੜਤਾਲ ਲਈ ਹੀ ਵਰਤਿਆ ਜਾਵੇਗਾ। ਇਹ ਦਿੱਤੀ "
-"ਜਾਣਕਾਰੀ ਨੂੰ ਤੁਹਾਡੀ ਜਾਣਕਾਰੀ ਤੋਂ ਬਿਨਾਂ ਕੀਤੇ ਵੀ ਭੇਜਿਆ ਨਹੀਂ ਜਾਵੇਗਾ।"
+"<b>ਨੋਟ:</b> ਇੱਥੇ ਦਿੱਤੀ ਜਾਣਕਾਰੀ ਨੂੰ ਕੇਵਲ ਵਿਆਖਿਆ ਲਈ ਹੀ ਵਰਤਿਆ ਜਾਵੇਗਾ। ਜਾਣਕਾਰੀ ਨੂੰ ਵਿਆਖਿਆ "
+"ਕੀਤੇ ਦਸਤਾਵੇਜ਼ਾਂ ਵਿੱਚ ਸੰਭਾਲਿਆ ਜਾਂਦਾ ਹੈ ਅਤੇ ਇਸ ਕਰਕੇ ਦਸਤਾਵੇਜ਼ ਨਾਲ ਹੀ ਭੇਜਿਆ ਜਾਵੇਗਾ।"
 
 #: part/dlgannotations.cpp:48
 #, kde-format
@@ -2562,18 +2646,14 @@ msgctxt ""
 "@label Config dialog, annotations page, heading line for Quick Annotations "
 "tool manager"
 msgid "<h3>Quick Annotation Tools</h3>"
-msgstr "<h3>ਫ਼ੌਰੀ ਟਿੱਪਣੀ ਟੂਲ</h3>"
+msgstr "<h3>ਫ਼ੌਰੀ ਵਿਆਖਿਆ ਟੂਲ</h3>"
 
 #: part/dlgeditor.cpp:28
-#, fuzzy, kde-format
-#| msgctxt "@info:whatsthis"
-#| msgid ""
-#| "Choose the editor you want to launch when Okular wants to open a source "
-#| "file."
+#, kde-format
 msgctxt "@info:whatsthis Config dialog, editor page"
 msgid ""
 "Choose the editor you want to launch when Okular wants to open a source file."
-msgstr "ਐਡੀਟਰ ਚੁਣੋ, ਜੋ ਕਿ ਤੁਸੀਂ ਚਲਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ, ਜਦੋਂ ਓਕੁਲਾਰ ਇੱਕ ਸਰੋਤ ਫਾਇਲ ਖੋਲ੍ਹਦਾ ਹੈ।"
+msgstr "ਸੰਪਾਦਕ ਚੁਣੋ, ਜੋ ਕਿ ਤੁਸੀਂ ਚਲਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ, ਜਦੋਂ ਓਕੁਲਾਰ ਇੱਕ ਸਰੋਤ ਫਾਇਲ ਖੋਲ੍ਹਦਾ ਹੈ।"
 
 #: part/dlgeditor.cpp:29
 #, kde-format
@@ -2650,150 +2730,157 @@ msgctxt "@label:textbox Config dialog, editor page"
 msgid "Command:"
 msgstr "ਕਮਾਂਡ:"
 
-#: part/dlggeneral.cpp:33
+#: part/dlggeneral.cpp:35
 #, kde-format
 msgctxt "@option:check Config dialog, general page"
 msgid "Use smooth scrolling"
 msgstr ""
 
-#: part/dlggeneral.cpp:35
+#: part/dlggeneral.cpp:37
 #, kde-format
 msgctxt "@title:group Config dialog, general page"
 msgid "Appearance:"
 msgstr "ਦਿੱਖ:"
 
-#: part/dlggeneral.cpp:39
+#: part/dlggeneral.cpp:41
 #, kde-format
 msgctxt "@option:check Config dialog, general page"
 msgid "Show scrollbars"
 msgstr "ਸਕਰੋਲਪੱਟੀ ਵੇਖੋ"
 
-#: part/dlggeneral.cpp:46
-#, fuzzy, kde-format
-#| msgid "Link the &thumbnails with the page"
+#: part/dlggeneral.cpp:48
+#, kde-format
 msgctxt "@option:check Config dialog, general page"
 msgid "Link the thumbnails with the page"
-msgstr "ਥੰਮਨੇਲ ਪੇਜ਼ ਨਾਲ ਲਿੰਕ ਕਰੋ(&t)"
+msgstr "ਥੰਮਨੇਲ ਸਫ਼ੇ ਨਾਲ ਲਿੰਕ ਕਰੋ"
 
-#: part/dlggeneral.cpp:53
-#, fuzzy, kde-format
-#| msgid "Show &hints and info messages"
+#: part/dlggeneral.cpp:55
+#, kde-format
 msgctxt "@option:check Config dialog, general page"
 msgid "Show hints and info messages"
-msgstr "ਸੰਕੇਤ ਅਤੇ ਜਾਣਕਾਰੀ ਸੁਨੇਹੇ ਵੇਖੋ(&h)"
+msgstr "ਸੰਕੇਤ ਅਤੇ ਜਾਣਕਾਰੀ ਸੁਨੇਹੇ ਵੇਖਾਓ"
 
-#: part/dlggeneral.cpp:59
+#: part/dlggeneral.cpp:61
 #, kde-format
 msgctxt "@option:check Config dialog, general page"
 msgid "Notify about embedded files, forms, or signatures"
-msgstr ""
+msgstr "ਇਮਬੈੱਡ ਕੀਤੀਆਂ ਫਾਇਲਾਂ, ਫਾਰਮ ਜਾਂ ਦਸਤਖ਼ਤਾਂ ਬਾਰੇ ਸੂਚਨਾ ਦਿਓ"
 
-#: part/dlggeneral.cpp:66
-#, fuzzy, kde-format
-#| msgid "Display document title in titlebar if available"
+#: part/dlggeneral.cpp:68
+#, kde-format
 msgctxt "@option:check Config dialog, general page"
 msgid "Display document title in titlebar if available"
-msgstr "ਟਾਈਟਲ ਪੱਟੀ ਵਿੱਚ ਡੌਕੂਮੈਂਟ ਟਾਈਟਲ ਤਾਂ ਵੇਖਾਉ, ਜੇ ਉਪਲੱਬਧ ਹੈ"
+msgstr "ਟਾਈਟਲ ਪੱਟੀ ਵਿੱਚ ਦਸਤਾਵੇਜ਼ ਟਾਈਟਲ ਤਾਂ ਵੇਖਾਓ, ਜੇ ਮੌਜੂਦ ਹੋਵੇ"
 
-#: part/dlggeneral.cpp:72
+#: part/dlggeneral.cpp:74
 #, kde-format
 msgctxt "item:inlistbox Config dialog, general page"
 msgid "Display file name only"
 msgstr "ਸਿਰਫ਼ ਫਾਇਲ ਨਾਂ ਹੀ ਵੇਖਾਓ"
 
-#: part/dlggeneral.cpp:73
+#: part/dlggeneral.cpp:75
 #, kde-format
 msgctxt "item:inlistbox Config dialog, general page"
 msgid "Display full file path"
 msgstr "ਪੂਰਾ ਫਾਇਲ ਪਾਥ ਵੇਖਾਓ"
 
-#: part/dlggeneral.cpp:75
-#, fuzzy, kde-format
-#| msgid "When not displaying document title:"
+#: part/dlggeneral.cpp:77
+#, kde-format
 msgctxt "label:listbox Config dialog, general page"
 msgid "When not displaying document title:"
-msgstr "ਡੌਕੂਮੈਂਟ ਟਾਈਟਲ ਨਾ ਵੇਖਾਉਣਾ ਹੋਵੇ ਜਦੋਂ:"
+msgstr "ਦਸਤਾਵੇਜ਼ ਟਾਈਟਲ ਨਾ ਵੇਖਾਉਣਾ ਹੋਵੇ ਜਦੋਂ:"
 
-#: part/dlggeneral.cpp:90
-#, fuzzy, kde-format
-#| msgid "Background color:"
+#: part/dlggeneral.cpp:92
+#, kde-format
 msgctxt "@label:listbox Config dialog, general page"
 msgid "Use custom background color:"
-msgstr "ਬੈਕਗਰਾਊਂਡ ਰੰਗ:"
+msgstr "ਕਸਟਮ ਬੈਕਗਰਾਊਂਡ ਰੰਗ ਵਰਤੋਂ:"
 
-#: part/dlggeneral.cpp:112
-#, fuzzy, kde-format
-#| msgid "Program Features"
+#: part/dlggeneral.cpp:114
+#, kde-format
 msgctxt "@title:group Config dialog, general page"
 msgid "Program features:"
-msgstr "ਪ੍ਰੋਗਰਾਮ ਫੀਚਰ"
+msgstr "ਪ੍ਰੋਗਰਾਮ ਫੀਚਰ:"
 
-#: part/dlggeneral.cpp:119
-#, fuzzy, kde-format
-#| msgid "Open new files in &tabs"
+#: part/dlggeneral.cpp:121
+#, kde-format
 msgctxt "@option:check Config dialog, general page"
 msgid "Open new files in tabs"
-msgstr "ਨਵੀਆਂ ਫਾਇਲਾਂ ਟੈਬਾਂ ਵਿੱਚ ਖੋਲ੍ਹੋ(&t)"
+msgstr "ਨਵੀਆਂ ਫਾਇਲਾਂ ਨੂੰ ਟੈਬਾਂ ਵਿੱਚ ਖੋਲ੍ਹੋ"
 
-#: part/dlggeneral.cpp:124
+#: part/dlggeneral.cpp:126
 #, kde-format
 msgctxt "@option:check Config dialog, general page"
 msgid "Switch to existing tab if file is already open"
-msgstr ""
+msgstr "ਜੇ ਫਾਇਲ ਪਹਿਲਾਂ ਹੀ ਖੁੱਲ੍ਹੀ ਹੋਵੇ ਤਾਂ ਮੌਜੂਦਾ ਟੈਬ ਉੱਤੇ ਜਾਓ"
 
-#: part/dlggeneral.cpp:137
-#, fuzzy, kde-format
-#| msgid "&Obey DRM limitations"
+#: part/dlggeneral.cpp:139
+#, kde-format
 msgctxt "@option:check Config dialog, general page"
 msgid "Obey DRM limitations"
-msgstr "DRM ਸੀਮਾਵਾਂ ਦਾ ਖਿਆਲ ਰੱਖੋ(&O)"
+msgstr "DRM ਸੀਮਾਵਾਂ ਦੀ ਪਾਲਣਾ ਕਰੋ"
 
-#: part/dlggeneral.cpp:146
-#, fuzzy, kde-format
-#| msgid "&Reload document on file change"
+#: part/dlggeneral.cpp:148
+#, kde-format
 msgctxt "@option:check Config dialog, general page"
 msgid "Reload document on file change"
-msgstr "ਫਾਇਲ ਬਦਲਾਅ ਹੋਣ ਨਾਲ ਡੌਕੂਮੈਂਟ ਮੁੜ-ਲੋਡ ਕਰੋ(&R)"
+msgstr "ਫਾਇਲ ਬਦਲਾਅ ਹੋਣ ਨਾਲ ਦਸਤਾਵੇਜ਼ ਮੁੜ-ਲੋਡ ਕਰੋ"
 
-#: part/dlggeneral.cpp:153
-#, fuzzy, kde-format
-#| msgid "Show backend selection dialog"
+#: part/dlggeneral.cpp:155
+#, kde-format
 msgctxt "@option:check Config dialog, general page"
 msgid "Show backend selection dialog"
 msgstr "ਬੈਕਐਂਡ ਚੋਣ ਡਾਈਲਾਗ ਵੇਖੋ"
 
-#: part/dlggeneral.cpp:160
+#: part/dlggeneral.cpp:162
 #, kde-format
 msgctxt "@option:check Config dialog, general page"
 msgid "Right to left reading direction"
+msgstr "ਸੱਜਿਓ ਖੱਬੇ ਪੜ੍ਹਨ ਦੀ ਦਿਸ਼ਾ"
+
+#: part/dlggeneral.cpp:168
+#, kde-format
+msgctxt "@option:check Config dialog, general page"
+msgid ""
+"Use file information to determine whether to open in continuous mode by "
+"default"
 msgstr ""
 
-#: part/dlggeneral.cpp:166
+#: part/dlggeneral.cpp:178
+#, fuzzy, kde-format
+#| msgctxt "@option:check Config dialog, general page"
+#| msgid "Open in continuous mode by default"
+msgctxt "@option:check Config dialog, general page"
+msgid "For files without file information, open in continuous mode by default"
+msgstr "ਮੂਲ ਰੂਪ ਵਿੱਚ ਹੀ ਲਗਾਤਾਰ ਢੰਗ ਨਾਲ ਖੋਲ੍ਹੋ"
+
+#: part/dlggeneral.cpp:180
 #, kde-format
 msgctxt "@option:check Config dialog, general page"
 msgid "Open in continuous mode by default"
-msgstr ""
+msgstr "ਮੂਲ ਰੂਪ ਵਿੱਚ ਹੀ ਲਗਾਤਾਰ ਢੰਗ ਨਾਲ ਖੋਲ੍ਹੋ"
 
-#: part/dlggeneral.cpp:173
+#: part/dlggeneral.cpp:190
 #, kde-format
 msgctxt "@option:check Config dialog, general page"
 msgid "When using Browse Tool, wrap cursor at screen edges"
-msgstr ""
+msgstr "ਜਦੋਂ ਝਲਕ ਟੂਲ ਵਰਤਿਆ ਜਾਵੇ ਤਾਂ ਸਕਰੀਨ ਦੇ ਕੋਨਿਆਂ ਤੋਂ ਕਰਸਰ ਨੂੰ ਸਮੇਟੋ"
 
-#: part/dlggeneral.cpp:190
-#, fuzzy, kde-format
-#| msgid "Overview &columns:"
+#: part/dlggeneral.cpp:207
+#, kde-format
 msgctxt "@label:spinbox Config dialog, general page"
 msgid "Overview columns:"
-msgstr "ਸੰਖੇਪ ਕਾਲਮ(&c):"
+msgstr "ਸੰਖੇਪ ਕਾਲਮ:"
 
-#: part/dlggeneral.cpp:197
-#, kde-format
-msgctxt "Page Up/Down overlap, spinbox suffix"
-msgid "%"
-msgstr "%"
+#: part/dlggeneral.cpp:214
+#, fuzzy, kde-format
+#| msgctxt "item:inlistbox Config dialog, general page, custom zoom factor"
+#| msgid "%v%"
+msgctxt "@item:spinbox Config dialog, general page, page overlap factor"
+msgid "%v%"
+msgstr "%v%"
 
-#: part/dlggeneral.cpp:198
+#: part/dlggeneral.cpp:215
 #, kde-format
 msgctxt "@info:tooltip Config dialog, general page"
 msgid ""
@@ -2801,45 +2888,66 @@ msgid ""
 "pressing the Page Up/Down keys."
 msgstr ""
 
-#: part/dlggeneral.cpp:200
+#: part/dlggeneral.cpp:217
 #, kde-format
 msgctxt "@label:spinbox Config dialog, general page"
 msgid "Page Up/Down overlap:"
-msgstr "ਸਫ਼ੇ ਉੱਤੇ/ਹੇਠਾਂ ਓਵਰਲੈਪ:"
+msgstr "ਸਫ਼ੇ ਉੱਤੋ/ਹੇਠੋਂ ਓਵਰਲੈਪ:"
 
-#: part/dlggeneral.cpp:204
-#, kde-format
-msgctxt "item:inlistbox Config dialog, general page, default zoom"
+#: part/dlggeneral.cpp:222
+#, fuzzy, kde-format
+#| msgctxt "item:inlistbox Config dialog, general page, custom zoom factor"
+#| msgid "%v%"
+msgctxt "@item:inlistbox Config dialog, general page, custom zoom factor"
+msgid "%v%"
+msgstr "%v%"
+
+#: part/dlggeneral.cpp:226
+#, fuzzy, kde-format
+#| msgctxt "item:inlistbox Config dialog, general page, default zoom"
+#| msgid "100%"
+msgctxt "@item:inlistbox Config dialog, general page, default zoom"
 msgid "100%"
 msgstr "100%"
 
-#: part/dlggeneral.cpp:205
-#, kde-format
-msgctxt "item:inlistbox Config dialog, general page, default zoom"
+#: part/dlggeneral.cpp:227
+#, fuzzy, kde-format
+#| msgid "Fit Width"
+msgctxt "@item:inlistbox Config dialog, general page, default zoom"
 msgid "Fit Width"
 msgstr "ਚੌੜਾਈ ਫਿੱਟ"
 
-#: part/dlggeneral.cpp:206
-#, kde-format
-msgctxt "item:inlistbox Config dialog, general page, default zoom"
+#: part/dlggeneral.cpp:228
+#, fuzzy, kde-format
+#| msgid "Fit Page"
+msgctxt "@item:inlistbox Config dialog, general page, default zoom"
 msgid "Fit Page"
-msgstr "ਸਫ਼ਾ ਫਿੱਟ"
+msgstr "ਸਫ਼ਾ ਫਿੱਟ"
 
-#: part/dlggeneral.cpp:207
-#, kde-format
-msgctxt "item:inlistbox Config dialog, general page, default zoom"
+#: part/dlggeneral.cpp:229
+#, fuzzy, kde-format
+#| msgid "Auto Fit"
+msgctxt "@item:inlistbox Config dialog, general page, default zoom"
 msgid "Auto Fit"
 msgstr "ਆਟੋ ਫਿੱਟ"
 
-#: part/dlggeneral.cpp:208
+#: part/dlggeneral.cpp:230
+#, fuzzy, kde-format
+#| msgctxt "item:inlistbox Config dialog, general page, default zoom"
+#| msgid "Custom"
+msgctxt "@item:inlistbox Config dialog, general page, default zoom"
+msgid "Custom"
+msgstr "ਕਸਟਮ"
+
+#: part/dlggeneral.cpp:231
 #, kde-format
-msgctxt "item:inlistbox Config dialog, general page, default zoom"
+msgctxt "@item:inlistbox Config dialog, general page, default zoom"
 msgid ""
 "Defines the default zoom mode for files which were never opened before. For "
 "files which were opened before the previous zoom is applied."
 msgstr ""
 
-#: part/dlggeneral.cpp:210
+#: part/dlggeneral.cpp:235
 #, kde-format
 msgctxt "label:listbox Config dialog, general page, default zoom"
 msgid "Default zoom:"
@@ -2876,11 +2984,10 @@ msgid "Aggressive"
 msgstr "ਆਕਰਮਣਸ਼ੀਲ"
 
 #: part/dlgperformance.cpp:38
-#, fuzzy, kde-format
-#| msgid "Green"
+#, kde-format
 msgctxt "@item:inlistbox Config dialog, performance page, memory usage"
 msgid "Greedy"
-msgstr "ਹਰਾ"
+msgstr "ਗਰੀਡੀ"
 
 #: part/dlgperformance.cpp:40
 #, kde-format
@@ -2892,7 +2999,7 @@ msgstr "ਮੈਮੋਰੀ ਵਰਤੋਂ:"
 #, kde-format
 msgctxt "@option:check Config dialog, performance page"
 msgid "Enable text antialias"
-msgstr "ਟੈਕਸਟ ਐਂਟੀਲਾਈਸਿੰਗ ਸਮਰੱਥ"
+msgstr "ਲਿਖਤ ਐਂਟੀਲਾਈਸਿੰਗ ਸਮਰੱਥ"
 
 #: part/dlgperformance.cpp:56
 #, kde-format
@@ -2934,7 +3041,7 @@ msgid ""
 "Keeps everything in memory. Preload next pages. Boost searches. (For systems "
 "with more than 4GB of memory.)"
 msgstr ""
-"ਹਰ ਚੀਜ਼ ਮੈਮੋਰੀ ਵਿੱਚ ਰੱਖੋ। ਪਹਿਲਾਂ ਲੋਡ ਕੀਤੇ ਅਗਲੇ ਪੇਜ਼। ਖੋਜ ਬਹੁਤ ਤੇਜ਼ ਹੋ ਜਾਂਦੀ ਹੈ (4GB ਤੋਂ ਵੱਧ ਮੈਮੋਰੀ "
+"ਹਰ ਚੀਜ਼ ਮੈਮੋਰੀ ਵਿੱਚ ਰੱਖੋ। ਪਹਿਲਾਂ ਲੋਡ ਕੀਤੇ ਅਗਲੇ ਸਫ਼ੇ। ਖੋਜ ਬਹੁਤ ਤੇਜ਼ ਹੋ ਜਾਂਦੀ ਹੈ (4GB ਤੋਂ ਵੱਧ ਮੈਮੋਰੀ "
 "ਵਾਲੇ ਸਿਸਟਮਾਂ ਲਈ ਹੀ।)"
 
 #: part/dlgperformance.cpp:87
@@ -2974,13 +3081,13 @@ msgstr "ਆਖਰੀ ਸਫ਼ੇ ਉਪਰੰਤ ਲੂਪ"
 #, kde-format
 msgctxt "@item:inlistbox Config dialog, presentation page, tap navigation"
 msgid "Tap left/right side to go back/forward"
-msgstr ""
+msgstr "ਪਿੱਛੇ/ਅੱਗੇ ਜਾਣ ਲਈ ਖੱਬਿਓ/ਸੱਜਿਓ ਛੂਹੋ"
 
 #: part/dlgpresentation.cpp:60
 #, kde-format
 msgctxt "@item:inlistbox Config dialog, presentation page, tap navigation"
 msgid "Tap anywhere to go forward"
-msgstr ""
+msgstr "ਅੱਗੇ ਜਾਣ ਲਈ ਕਿਤੇ ਵੀ ਛੂਹੋ"
 
 #: part/dlgpresentation.cpp:61
 #, kde-format
@@ -3034,13 +3141,13 @@ msgstr "ਤਰੱਕੀ ਇੰਡੀਕੇਟਰ ਵੇਖੋ"
 #, kde-format
 msgctxt "@option:check Config dialog, presentation page"
 msgid "Show summary page"
-msgstr "ਸੰਖੇਪ ਸਫ਼ੇ ਵੇਖਾਓ"
+msgstr "ਸੰਖੇਪ ਸਫ਼ੇ ਨੂੰ ਵੇਖਾਓ"
 
 #: part/dlgpresentation.cpp:100
 #, kde-format
 msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
 msgid "Instant (Never use animations)"
-msgstr ""
+msgstr "ਫ਼ੌਰਨ (ਕਦੇ ਵੀ ਵਿਆਖਿਆ ਨਾ ਵਰਤੋਂ)"
 
 #: part/dlgpresentation.cpp:101
 #, kde-format
@@ -3094,80 +3201,70 @@ msgstr "ਫਿੱਕਾ"
 #, kde-format
 msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
 msgid "Glitter down"
-msgstr ""
+msgstr "ਜਗਮਗ ਹੇਠਾਂ ਵੱਲ"
 
 #: part/dlgpresentation.cpp:110
-#, fuzzy, kde-format
-#| msgid "Rotate &Right"
+#, kde-format
 msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
 msgid "Glitter right"
-msgstr "ਸੱਜੇ ਘੁੰਮਾਓ(&R)"
+msgstr "ਜਗਮਗ ਸੱਜੇ"
 
 #: part/dlgpresentation.cpp:111
 #, kde-format
 msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
 msgid "Glitter right-down"
-msgstr ""
+msgstr "ਜਗਮਗ ਸੱਜੇ-ਹੇਠਾਂ"
 
 #: part/dlgpresentation.cpp:112
-#, fuzzy, kde-format
-#| msgid "Split Horizontal In"
+#, kde-format
 msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
 msgid "Split horizontal in"
 msgstr "ਹਰੀਜ਼ਟਲ ਅੰਦਰ ਵੰਡੋ"
 
 #: part/dlgpresentation.cpp:113
-#, fuzzy, kde-format
-#| msgid "Split Horizontal Out"
+#, kde-format
 msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
 msgid "Split horizontal out"
 msgstr "ਹਰੀਜ਼ਟਲ ਬਾਹਰ ਵੰਡੋ"
 
 #: part/dlgpresentation.cpp:114
-#, fuzzy, kde-format
-#| msgid "Split Vertical In"
+#, kde-format
 msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
 msgid "Split vertical in"
 msgstr "ਵਰਟੀਕਲ ਅੰਦਰ ਵੰਡੋ"
 
 #: part/dlgpresentation.cpp:115
-#, fuzzy, kde-format
-#| msgid "Split Vertical Out"
+#, kde-format
 msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
 msgid "Split vertical out"
 msgstr "ਵਰਟੀਕਲ ਬਾਹਰ ਵੰਡੋ"
 
 #: part/dlgpresentation.cpp:116
-#, fuzzy, kde-format
-#| msgid "Wipe Down"
+#, kde-format
 msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
 msgid "Wipe down"
-msgstr "ਹੇਠਾਂ ਹੂੰਝਾ"
+msgstr "ਹੇਠੋਂ ਹੂੰਝਾ"
 
 #: part/dlgpresentation.cpp:117
-#, fuzzy, kde-format
-#| msgid "Wipe Right"
+#, kde-format
 msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
 msgid "Wipe right"
-msgstr "ਸੱਜੇ ਹੂੰਝਾ"
+msgstr "ਸੱਜਿਓ ਹੂੰਝਾ"
 
 #: part/dlgpresentation.cpp:118
-#, fuzzy, kde-format
-#| msgid "Wipe Left"
+#, kde-format
 msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
 msgid "Wipe left"
-msgstr "ਖੱਬੇ ਹੂੰਝਾ"
+msgstr "ਖੱਬਿਓ ਹੂੰਝਾ"
 
 #: part/dlgpresentation.cpp:119
-#, fuzzy, kde-format
-#| msgid "Wipe Up"
+#, kde-format
 msgctxt "@item:inlistbox Config dialog, presentation page, transitions"
 msgid "Wipe up"
-msgstr "ਉੱਤੇ ਹੂੰਝਾ"
+msgstr "ਉੱਤੋਂ ਹੂੰਝਾ"
 
 #: part/dlgpresentation.cpp:121
-#, fuzzy, kde-format
-#| msgid "Default transition:"
+#, kde-format
 msgctxt "@label:listbox Config dialog, presentation page, transitions"
 msgid "Default transition:"
 msgstr "ਡਿਫਾਲਟ ਟਰਾਂਸਿਟਸ਼ਨ:"
@@ -3243,7 +3340,7 @@ msgstr "ਦਿੱਖ"
 #: part/editannottooldialog.cpp:93
 #, kde-format
 msgid "Text markup"
-msgstr "ਟੈਕਸਟ ਨਿਸ਼ਾਨ"
+msgstr "ਲਿਖਤ ਨਿਸ਼ਾਨ"
 
 #: part/editannottooldialog.cpp:94
 #, kde-format
@@ -3268,7 +3365,7 @@ msgstr "ਰੰਗ:"
 #: part/editdrawingtooldialog.cpp:57
 #, kde-format
 msgid "&Pen Width:"
-msgstr "ਪੈਨ ਚੌੜਾਈ(&P):"
+msgstr "ਪੈਨ ਦੀ ਚੌੜਾਈ(&P):"
 
 #: part/editdrawingtooldialog.cpp:63
 #, kde-format
@@ -3292,72 +3389,72 @@ msgstr "ਡਰਾਇੰਗ ਬਣਾਉਣ ਵਾਲਾ ਟੂਲ"
 msgid "Edit drawing tool"
 msgstr "ਡਰਾਇੰਗ ਸੋਧਣ ਵਾਲਾ ਟੂਲ"
 
-#: part/embeddedfilesdialog.cpp:39
+#: part/embeddedfilesdialog.cpp:42
 #, kde-format
 msgctxt "Unknown date"
 msgid "Unknown"
 msgstr "ਅਣਪਛਾਤਾ"
 
-#: part/embeddedfilesdialog.cpp:45
+#: part/embeddedfilesdialog.cpp:48
 #, kde-format
 msgctxt "@title:window"
 msgid "Embedded Files"
-msgstr "ਈਮਬੈੱਡ ਕੀਤੀਆਂ ਫਾਇਲਾਂ"
+msgstr "ਇਮਬੈੱਡ ਕੀਤੀਆਂ ਫਾਇਲਾਂ"
 
-#: part/embeddedfilesdialog.cpp:59
+#: part/embeddedfilesdialog.cpp:62
 #, kde-format
 msgctxt "@action:button"
 msgid "View"
 msgstr "ਵੇਖੋ"
 
-#: part/embeddedfilesdialog.cpp:67
+#: part/embeddedfilesdialog.cpp:70
 #, kde-format
 msgctxt "@title:column"
 msgid "Name"
 msgstr "ਨਾਂ"
 
-#: part/embeddedfilesdialog.cpp:68
+#: part/embeddedfilesdialog.cpp:71
 #, kde-format
 msgctxt "@title:column"
 msgid "Description"
 msgstr "ਵਰਣਨ"
 
-#: part/embeddedfilesdialog.cpp:69
+#: part/embeddedfilesdialog.cpp:72
 #, kde-format
 msgctxt "@title:column"
 msgid "Size"
-msgstr "ਸਾਈਜ਼"
+msgstr "ਆਕਾਰ"
 
-#: part/embeddedfilesdialog.cpp:70
+#: part/embeddedfilesdialog.cpp:73
 #, kde-format
 msgctxt "@title:column"
 msgid "Created"
 msgstr "ਬਣਾਇਆ"
 
-#: part/embeddedfilesdialog.cpp:71
+#: part/embeddedfilesdialog.cpp:74
 #, kde-format
 msgctxt "@title:column"
 msgid "Modified"
-msgstr "ਸੋਧਿਆ"
+msgstr "ਸੋਧ ਕੀਤਾ"
 
-#: part/embeddedfilesdialog.cpp:151
+#: part/embeddedfilesdialog.cpp:154
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Save As..."
 msgstr "...ਇੰਝ ਸੰਭਾਲੋ(&S)"
 
-#: part/embeddedfilesdialog.cpp:152
+#: part/embeddedfilesdialog.cpp:155
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&View..."
 msgstr "...ਵੇਖੋ(&V)"
 
-#: part/fileprinterpreview.cpp:115
+#: part/fileprinterpreview.cpp:113
 #, kde-format
 msgid "Could not load print preview part"
 msgstr "ਪਰਿੰਟ ਝਲਕ ਭਾਗ ਲੋਡ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ"
 
-#: part/fileprinterpreview.cpp:127
+#: part/fileprinterpreview.cpp:125
 #, kde-format
 msgid "Print Preview"
 msgstr "ਪਰਿੰਟ ਝਲਕ"
@@ -3387,7 +3484,7 @@ msgstr "ਅੱਗੇ"
 #: part/findbar.cpp:55
 #, kde-format
 msgid "Jump to next match"
-msgstr "ਅੱਗੇ ਮੇਲ ਉੱਤੇ ਜੰਪ ਕਰੋ"
+msgstr "ਅੱਗੇ ਮੇਲ ਉੱਤੇ ਜਾਓ"
 
 #: part/findbar.cpp:58
 #, kde-format
@@ -3398,7 +3495,7 @@ msgstr "ਪਿੱਛੇ"
 #: part/findbar.cpp:59
 #, kde-format
 msgid "Jump to previous match"
-msgstr "ਅੱਗੇ ਮੇਲ ਉੱਤੇ ਜੰਪ ਕਰੋ"
+msgstr "ਅੱਗੇ ਮੇਲ ਉੱਤੇ ਜਾਓ"
 
 #: part/findbar.cpp:64
 #, kde-format
@@ -3408,7 +3505,7 @@ msgstr "ਖੋਜ ਰਵੱਈਆ ਸੋਧ"
 #: part/findbar.cpp:66
 #, kde-format
 msgid "Case sensitive"
-msgstr "ਸਾਈਜ਼ ਪ੍ਰਤੀ ਸੰਵੇਦਨਸ਼ੀਲ"
+msgstr "ਅੱਖਰ ਆਕਾਰ ਪ੍ਰਤੀ ਸੰਵੇਦਨਸ਼ੀਲ"
 
 #: part/findbar.cpp:68
 #, kde-format
@@ -3420,23 +3517,22 @@ msgstr "ਮੌਜੂਦਾ ਸਫ਼ੇ ਤੋਂ"
 msgid "Find as you type"
 msgstr "ਜਿਵੇਂ ਤੁਸੀਂ ਲਿਖੋ ਤਿਵੇਂ ਖੋਜੋ"
 
-#: part/formwidgets.cpp:751
+#: part/formwidgets.cpp:870
 #, kde-format
-msgid "*|All Files"
-msgstr "*|ਸਭ ਫਾਇਲਾਂ"
+msgid "All Files (*)"
+msgstr "ਸਭ ਫਾਇਲਾਂ (*)"
 
-#: part/formwidgets.cpp:1065
+#: part/formwidgets.cpp:1280
 #, kde-format
 msgid "Unsigned Signature Field (Click to Sign)"
 msgstr ""
 
-#: part/formwidgets.cpp:1131 part/signaturepanel.cpp:97
-#, fuzzy, kde-format
-#| msgid "Sign"
+#: part/formwidgets.cpp:1346 part/signaturepanel.cpp:97
+#, kde-format
 msgid "&Sign..."
-msgstr "ਦਸਤਖਤ"
+msgstr "ਦਸਤਖ਼ਤ(&S)..."
 
-#: part/formwidgets.cpp:1135 part/signaturepropertiesdialog.cpp:40
+#: part/formwidgets.cpp:1350 part/signaturepropertiesdialog.cpp:41
 #, kde-format
 msgid "Signature Properties"
 msgstr "ਦਸਤਖ਼ਤ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ"
@@ -3458,12 +3554,7 @@ msgctxt "Enable regular expression search in the side navigation panels"
 msgid "Regular Expression"
 msgstr "ਨਿਯਮਤ ਸਮੀਕਰਨ"
 
-#: part/ktreeviewsearchline.cpp:386
-#, kde-format
-msgid "S&earch:"
-msgstr "ਖੋਜ(&e):"
-
-#: part/layers.cpp:35 part/part.cpp:2315
+#: part/layers.cpp:35 part/part.cpp:2309
 #, kde-format
 msgid "Layers"
 msgstr "ਪਰਤਾਂ"
@@ -3474,297 +3565,301 @@ msgctxt "Layouted like: '5 [pages] of 10'"
 msgid "of"
 msgstr "ਵਿੱਚੋਂ"
 
-#: part/pageview.cpp:535
+#: part/pageview.cpp:500
 #, kde-format
 msgid "Zoom"
 msgstr "ਜ਼ੂਮ"
 
-#: part/pageview.cpp:547
+#: part/pageview.cpp:512
 #, kde-format
 msgid "Zoom to 100%"
 msgstr "100% ਜ਼ੂਮ ਕਰੋ"
 
-#: part/pageview.cpp:558
+#: part/pageview.cpp:523
 #, kde-format
 msgid "Rotate &Right"
 msgstr "ਸੱਜੇ ਘੁੰਮਾਓ(&R)"
 
-#: part/pageview.cpp:559
+#: part/pageview.cpp:524
 #, kde-format
 msgctxt "Rotate right"
 msgid "Right"
 msgstr "ਸੱਜੇ"
 
-#: part/pageview.cpp:563
+#: part/pageview.cpp:528
 #, kde-format
 msgid "Rotate &Left"
 msgstr "ਖੱਬੇ ਘੁੰਮਾਓ(&L)"
 
-#: part/pageview.cpp:564
+#: part/pageview.cpp:529
 #, kde-format
 msgctxt "Rotate left"
 msgid "Left"
 msgstr "ਖੱਬੇ"
 
-#: part/pageview.cpp:568
+#: part/pageview.cpp:533
 #, kde-format
 msgid "Original Orientation"
 msgstr "ਅਸਲੀ ਸਥਿਤੀ"
 
-#: part/pageview.cpp:574
+#: part/pageview.cpp:539
 #, kde-format
 msgid "&Trim View"
-msgstr "ਛਾਂਗਣ ਝਲਕ(&T)"
+msgstr "ਵੇਖਣ ਲਈ ਟਰਿਮ(&T)"
 
-#: part/pageview.cpp:578
+#: part/pageview.cpp:543
 #, kde-format
 msgid "&Trim Margins"
-msgstr "ਹਾਸ਼ੀਏ ਛਾਂਗੋ(&T)"
+msgstr "ਹਾਸ਼ੀਏ ਨੂੰ ਛਾਂਗੋ(&T)"
 
-#: part/pageview.cpp:585
+#: part/pageview.cpp:550
 #, kde-format
 msgid "Trim To &Selection"
 msgstr "ਚੋਣ ਲਈ ਛਾਂਗੋ(&S)"
 
-#: part/pageview.cpp:591
+#: part/pageview.cpp:556
 #, kde-format
 msgid "Fit &Width"
 msgstr "ਚੌੜਾਈ ਫਿੱਟ ਕਰੋ(&W)"
 
-#: part/pageview.cpp:595
+#: part/pageview.cpp:560
 #, kde-format
 msgid "Fit &Page"
-msgstr "ਪੇਜ਼ ਫਿੱਟ ਕਰੋ(&P)"
+msgstr "ਸਫ਼ੇ ਨੂੰ ਫਿੱਟ ਕਰੋ(&P)"
 
-#: part/pageview.cpp:599
+#: part/pageview.cpp:564
 #, kde-format
 msgid "&Auto Fit"
 msgstr "ਆਟੋ ਫਿੱਟ(&A)"
 
-#: part/pageview.cpp:603
+#: part/pageview.cpp:568
 #, kde-format
 msgid "Fit Wi&ndow to Page"
 msgstr "ਵਿੰਡੋ ਨੂੰ ਸਫ਼ੇ ਲਈ ਫਿੱਟ ਕਰੋ(&n)"
 
-#: part/pageview.cpp:610
+#: part/pageview.cpp:575
 #, kde-format
 msgid "&View Mode"
 msgstr "ਵੇਖਣ ਢੰਗ(&V)"
 
-#: part/pageview.cpp:622
+#: part/pageview.cpp:587
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "&Single Page"
-msgstr "ਇੱਕਲਾ ਪੇਜ਼(&S)"
+msgstr "ਇੱਕਲਾ ਸਫ਼ਾ(&S)"
 
-#: part/pageview.cpp:623
+#: part/pageview.cpp:588
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "&Facing Pages"
-msgstr "ਫੇਸਿੰਗ ਪੇਜ਼(&F)"
+msgstr "ਫੇਸਿੰਗ ਸਫ਼ੇ(&F)"
 
-#: part/pageview.cpp:624
+#: part/pageview.cpp:589
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "Facing Pages (&Center First Page)"
-msgstr "ਪੇਜ਼ ਫੇਸਿੰਗ (ਪਹਿਲਾਂ ਪੇਜ਼ ਸੈਂਟਰ)(&C)"
+msgstr "ਸਫ਼ੇ ਫੇਸਿੰਗ (ਪਹਿਲਾਂ ਸਫ਼ਾ ਸੈਂਟਰ)(&C)"
 
-#: part/pageview.cpp:627
+#: part/pageview.cpp:592
 #, kde-format
 msgctxt "@item:inmenu"
 msgid "&Overview"
 msgstr "ਸੰਖੇਪ(&O)"
 
-#: part/pageview.cpp:639
+#: part/pageview.cpp:604
 #, kde-format
 msgid "&Continuous"
 msgstr "ਇਕਸਾਰਤਾ(&C)"
 
-#: part/pageview.cpp:646
+#: part/pageview.cpp:611
 #, kde-format
 msgctxt "@action page layout"
 msgid "Use Right to Left Reading Direction"
-msgstr ""
+msgstr "ਸੱਜੇ ਤੋਂ ਖੱਬੇ ਪੜ੍ਹਨ ਦੀ ਦਿਸ਼ਾ ਨੂੰ ਵਰਤੋਂ"
 
-#: part/pageview.cpp:655
+#: part/pageview.cpp:620
 #, kde-format
 msgid "&Browse"
 msgstr "ਝਲਕ(&B)"
 
-#: part/pageview.cpp:663
+#: part/pageview.cpp:628
 #, kde-format
 msgid "&Zoom"
 msgstr "ਜ਼ੂਮ(&Z)"
 
-#: part/pageview.cpp:683
+#: part/pageview.cpp:648
 #, kde-format
 msgid "Area &Selection"
 msgstr "ਖੇਤਰ ਚੋਣ(&S)"
 
-#: part/pageview.cpp:690
+#: part/pageview.cpp:655
 #, kde-format
 msgid "&Text Selection"
 msgstr "ਲਿਖਤ ਚੋਣ(&T)"
 
-#: part/pageview.cpp:697
+#: part/pageview.cpp:662
 #, kde-format
 msgid "T&able Selection"
 msgstr "ਸਾਰਣੀ ਚੋਣ(&a)"
 
-#: part/pageview.cpp:704
+#: part/pageview.cpp:669
 #, kde-format
 msgid "&Magnifier"
 msgstr "ਵੱਡਦਰਸ਼ੀ(&M)"
 
-#: part/pageview.cpp:713
+#: part/pageview.cpp:678
 #, kde-format
 msgctxt "@action"
 msgid "Selection Tools"
-msgstr "ਚੋਣ ਟੂਲ"
+msgstr "ਚੋਣ ਕਰਨ ਵਾਲੇ ਟੂਲ"
 
-#: part/pageview.cpp:739
+#: part/pageview.cpp:704
 #, kde-format
 msgid "Digitally &Sign..."
 msgstr "ਡਿਜ਼ਿਟਲ ਦਸਤਖਤ(&S)..."
 
-#: part/pageview.cpp:745
+#: part/pageview.cpp:710
 #, kde-format
 msgid "Speak Whole Document"
-msgstr "ਪੂਰਾ ਡੌਕੂਮੈਂਟ ਬੋਲੋ"
+msgstr "ਪੂਰਾ ਦਸਤਾਵੇਜ਼ ਬੋਲੋ"
 
-#: part/pageview.cpp:750
+#: part/pageview.cpp:715
+#, fuzzy, kde-format
+#| msgid "Speak Current Page"
+msgid "Speak From Current Page"
+msgstr "ਮੌਜੂਦਾ ਸਫ਼ਾ ਬੋਲੋ"
+
+#: part/pageview.cpp:720
 #, kde-format
 msgid "Speak Current Page"
 msgstr "ਮੌਜੂਦਾ ਸਫ਼ਾ ਬੋਲੋ"
 
-#: part/pageview.cpp:755
+#: part/pageview.cpp:725
 #, kde-format
 msgid "Stop Speaking"
 msgstr "ਬੋਲਣਾ ਚੁੱਪ ਕਰੋ"
 
-#: part/pageview.cpp:760
+#: part/pageview.cpp:730
 #, kde-format
 msgid "Pause/Resume Speaking"
 msgstr "ਬੋਲਣਾ ਰੋਕੋ/ਮੁੜ-ਸੁਣਾਓ"
 
-#: part/pageview.cpp:772
+#: part/pageview.cpp:742
 #, kde-format
 msgid "Scroll Up"
 msgstr "ਉੱਤੇ ਸਰਕਾਓ"
 
-#: part/pageview.cpp:778
+#: part/pageview.cpp:748
 #, kde-format
 msgid "Scroll Down"
 msgstr "ਹੇਠਾਂ ਸਰਕਾਓ"
 
-#: part/pageview.cpp:784
+#: part/pageview.cpp:754
 #, kde-format
 msgid "Scroll Page Up"
-msgstr "ਉੱਤੇ ਸਰਕਾਓ"
+msgstr "ਸਫ਼ੇ ਨੂੰ ਉੱਤੇ ਸਰਕਾਓ"
 
-#: part/pageview.cpp:790
+#: part/pageview.cpp:760
 #, kde-format
 msgid "Scroll Page Down"
-msgstr "ਸਫ਼ਾ ਹੇਠਾਂ ਨੂੰ ਸਰਕਾਓ"
+msgstr "ਸਫ਼ੇ ਨੂੰ ਹੇਠਾਂ ਨੂੰ ਸਰਕਾਓ"
 
-#: part/pageview.cpp:796
+#: part/pageview.cpp:766
 #, kde-format
 msgid "Show Forms"
 msgstr "ਫਾਰਮ ਵੇਖੋ"
 
-#: part/pageview.cpp:1300
+#: part/pageview.cpp:1270
 #, kde-format
 msgid " Loaded a one-page document."
 msgid_plural " Loaded a %1-page document."
-msgstr[0] " ਇੱਕ-ਸਫ਼ਾ ਡੌਕੂਮੈਂਟ ਲੋਡ ਕੀਤਾ ਗਿਆ।"
-msgstr[1] " %1-ਸਫ਼ਾ ਡੌਕੂਮੈਂਟ ਲੋਡ ਕੀਤਾ ਗਿਆ।"
+msgstr[0] " ਇਕਹੇਰਾ-ਸਫ਼ਾ ਦਸਤਾਵੇਜ਼ ਲੋਡ ਕੀਤਾ ਗਿਆ।"
+msgstr[1] " %1-ਸਫ਼ਾ ਦਸਤਾਵੇਜ਼ ਲੋਡ ਕੀਤਾ ਗਿਆ।"
 
-#: part/pageview.cpp:2540
+#: part/pageview.cpp:2516
 #, kde-format
 msgid "Copy Table Contents to Clipboard"
 msgstr "ਸਾਰਣੀ ਸਮੱਗਰੀ ਨੂੰ ਕਲਿੱਪਬੋਰਡ ਵਿੱਚ ਕਾਪੀ ਕੀਤਾ"
 
-#: part/pageview.cpp:2859
+#: part/pageview.cpp:2835
 #, kde-format
 msgid "Text (1 character)"
 msgid_plural "Text (%1 characters)"
 msgstr[0] "ਲਿਖਤ (1 ਅੱਖਰ)"
 msgstr[1] "ਲਿਖਤ (%1 ਅੱਖਰ)"
 
-#: part/pageview.cpp:2860 part/pageview.cpp:2878
+#: part/pageview.cpp:2836 part/pageview.cpp:2854
 #, kde-format
 msgid "Copy to Clipboard"
 msgstr "ਕਲਿੱਪਬੋਰਡ ਵਿੱਚ ਕਾਪੀ ਕਰੋ"
 
-#: part/pageview.cpp:2869 part/pageview.cpp:3061
+#: part/pageview.cpp:2845 part/pageview.cpp:3037
 #, kde-format
 msgid "Speak Text"
 msgstr "ਲਿਖਤ ਨੂੰ ਬੋਲੋ"
 
-#: part/pageview.cpp:2877
+#: part/pageview.cpp:2853
 #, kde-format
-msgid "Image (%1 by %2 pixels)"
-msgstr "ਚਿੱਤਰ (%1 x %2 ਪਿਕਸਲ)"
+msgid "Image (%1 × %2 pixels)"
+msgstr "ਚਿੱਤਰ (%1 × %2 ਪਿਕਸਲ)"
 
-#: part/pageview.cpp:2879
+#: part/pageview.cpp:2855
 #, kde-format
-msgid "Save to File..."
-msgstr "...ਫਾਇਲ 'ਚ ਸੰਭਾਲੋ"
+msgid "Save to File…"
+msgstr "…ਫਾਇਲ 'ਚ ਸੰਭਾਲੋ"
 
-#: part/pageview.cpp:2899
+#: part/pageview.cpp:2875
 #, kde-format
-msgid "Image [%1x%2] copied to clipboard."
-msgstr "ਚਿੱਤਰ [%1x%2] ਕਲਿੱਪਬੋਰਡ ਵਿੱਚ ਨਕਲ ਕੀਤਾ ਗਿਆ ਹੈ।"
+msgid "Image [%1 × %2] copied to clipboard."
+msgstr "ਚਿੱਤਰ [%1 x %2] ਨੂੰ ਕਲਿੱਪਬੋਰਡ ਵਿੱਚ ਕਾਪੀ ਕੀਤਾ ਗਿਆ ਹੈ।"
 
-#: part/pageview.cpp:2902
+#: part/pageview.cpp:2878
 #, kde-format
 msgid "Save file"
-msgstr "ਫਾਇਲ ਸੰਭਾਲੋ"
+msgstr "ਫਾਇਲ ਨੂੰ ਸੰਭਾਲੋ"
 
-#: part/pageview.cpp:2902
+#: part/pageview.cpp:2878
 #, kde-format
 msgid "Images (*.png *.jpeg)"
 msgstr "ਚਿੱਤਰ (*.png *.jpeg)"
 
-#: part/pageview.cpp:2904
+#: part/pageview.cpp:2880
 #, kde-format
 msgid "File not saved."
 msgstr "ਫਾਇਲ ਸੰਭਾਲੀ ਨਹੀਂ ਗਈ ਹੈ।"
 
-#: part/pageview.cpp:2915
+#: part/pageview.cpp:2891
 #, kde-format
-msgid "Image [%1x%2] saved to %3 file."
-msgstr "ਚਿੱਤਰ [%1x%2] ਫਾਇਲ %3 ਵਿੱਚ ਸੰਭਾਲਿਆ ਗਿਆ ਹੈ।"
+msgid "Image [%1 × %2] saved to %3 file."
+msgstr "ਚਿੱਤਰ [%1 x %2] ਨੂੰ ਫਾਇਲ %3 ਵਿੱਚ ਸੰਭਾਲਿਆ ਗਿਆ ਹੈ।"
 
-#: part/pageview.cpp:3057
+#: part/pageview.cpp:3033
 #, kde-format
 msgid "Copy Text"
-msgstr "ਲਿਖਤ ਕਾਪੀ ਕਰੋ"
+msgstr "ਲਿਖਤ ਨੂੰ ਕਾਪੀ ਕਰੋ"
 
-#: part/pageview.cpp:3077
+#: part/pageview.cpp:3053
 #, kde-format
 msgid "Go to '%1'"
 msgstr "'%1' ਉੱਤੇ ਜਾਓ"
 
-#: part/pageview.cpp:4056 part/part.cpp:3177
+#: part/pageview.cpp:4064 part/part.cpp:3171
 #, kde-format
 msgid "Fit Width"
 msgstr "ਚੌੜਾਈ ਫਿੱਟ"
 
-#: part/pageview.cpp:4056
+#: part/pageview.cpp:4064
 #, kde-format
 msgid "Fit Page"
-msgstr "ਪੇਜ਼ ਫਿੱਟ"
+msgstr "ਸਫ਼ਾ ਫਿੱਟ"
 
-#: part/pageview.cpp:4056
+#: part/pageview.cpp:4064
 #, kde-format
 msgid "Auto Fit"
 msgstr "ਆਟੋ ਫਿੱਟ"
 
-#: part/pageview.cpp:4079
-#, fuzzy, kde-format
-#| msgctxt "@item:inlistbox"
-#| msgid "%1%"
+#: part/pageview.cpp:4087
+#, kde-format
 msgctxt ""
 "Zoom percentage value %1 will be replaced by the actual zoom factor value, "
 "so make sure you include it in your translation in order to not to break "
@@ -3772,81 +3867,81 @@ msgctxt ""
 msgid "%1%"
 msgstr "%1%"
 
-#: part/pageview.cpp:4362
+#: part/pageview.cpp:4370
 #, kde-format
 msgid "Search for '%1' with"
 msgstr "'%1' ਨਾਲ ਭਾਲ ਜਾਰੀ ਹੈ"
 
-#: part/pageview.cpp:4376
+#: part/pageview.cpp:4384
 #, kde-format
 msgid "Configure Web Shortcuts..."
 msgstr "...ਵੈੱਬ ਸ਼ਾਰਟਕੱਟ ਸੰਰਚਨਾ"
 
-#: part/pageview.cpp:4402
+#: part/pageview.cpp:4410
 #, kde-format
 msgid "Follow This Link"
 msgstr "ਇਹ ਲਿੰਕ ਵੇਖੋ"
 
-#: part/pageview.cpp:4405
+#: part/pageview.cpp:4413
 #, kde-format
 msgid "Play this Sound"
 msgstr "ਇਹ ਸਾਊਂਡ ਚਲਾਓ"
 
-#: part/pageview.cpp:4407
+#: part/pageview.cpp:4415
 #, kde-format
 msgid "Stop Sound"
 msgstr "ਸਾਊਂਡ ਰੋਕੋ"
 
-#: part/pageview.cpp:4413
+#: part/pageview.cpp:4421
 #, kde-format
 msgid "Copy Link Address"
 msgstr "ਲਿੰਕ ਐਡਰੈੱਸ ਕਾਪੀ ਕਰੋ"
 
-#: part/pageview.cpp:4434
+#: part/pageview.cpp:4442
 #, kde-format
 msgid "Search for '%1' in this document"
 msgstr "ਇਸ ਦਸਤਾਵੇਜ਼ ਵਿੱਚ '%1' ਲੱਭੋ"
 
-#: part/pageview.cpp:4882
+#: part/pageview.cpp:4974
 #, kde-format
 msgid "Welcome"
 msgstr "ਜੀ ਆਇਆਂ ਨੂੰ"
 
-#: part/pageview.cpp:5002
+#: part/pageview.cpp:5096
 #, kde-format
 msgid "Select zooming area. Right-click to zoom out."
 msgstr "ਜ਼ੂਮ ਕਰਨ ਖੇਤਰ ਚੁਣੋ। ਜ਼ੂਮ ਕਰਨ ਸੱਜਾ ਬਟਨ ਦਬਾਉ।"
 
-#: part/pageview.cpp:5013
+#: part/pageview.cpp:5109
 #, kde-format
 msgid "Click to see the magnified view."
-msgstr ""
+msgstr "ਵੱਡਦਰਸ਼ੀ ਝਲਕ ਵੇਖਣ ਲਈ ਕਲਿੱਕ ਕਰੋ।"
 
-#: part/pageview.cpp:5026
+#: part/pageview.cpp:5124
 #, kde-format
 msgid "Draw a rectangle around the text/graphics to copy."
-msgstr "ਟੈਕਸਟ/ਗਰਾਫਿਕਸ ਦੀ ਕਾਪੀ ਕਰਨ ਲਈ ਆਇਤ ਬਣਾਓ।"
+msgstr "ਲਿਖਤ/ਗਰਾਫਿਕਸ ਦੀ ਕਾਪੀ ਕਰਨ ਲਈ ਆਇਤ ਬਣਾਓ।"
 
-#: part/pageview.cpp:5038
+#: part/pageview.cpp:5138
 #, kde-format
 msgid "Select text"
 msgstr "ਲਿਖਤ ਚੁਣੋ"
 
-#: part/pageview.cpp:5050
+#: part/pageview.cpp:5152
 #, kde-format
 msgid ""
 "Draw a rectangle around the table, then click near edges to divide up; press "
 "Esc to clear."
-msgstr "ਟੇਬਲ ਦੁਆਲੇ ਚਤੁਰਭੁਜ ਬਣਾਓ, ਵੰਡਣ ਲਈ ਕੋਨੇ ਦੇ ਨੇੜੇ ਕਲਿੱਕ ਕਰੋ; ਸਾਫ਼ ਕਰਨ ਲਈ Esc ਦੱਬੋ।"
+msgstr "ਟੇਬਲ ਦੁਆਲੇ ਆਇਤ ਬਣਾਓ, ਵੰਡਣ ਲਈ ਕੋਨੇ ਦੇ ਨੇੜੇ ਕਲਿੱਕ ਕਰੋ; ਸਾਫ਼ ਕਰਨ ਲਈ Esc ਦੱਬੋ।"
 
-#: part/pageview.cpp:5060
+#: part/pageview.cpp:5164
 #, kde-format
 msgid ""
 "All your signing certificates are either not valid yet or are past their "
 "validity date."
 msgstr ""
 
-#: part/pageview.cpp:5063
+#: part/pageview.cpp:5167
 #, kde-format
 msgid ""
 "There are no available signing certificates.<br/>For more information, "
@@ -3854,22 +3949,21 @@ msgid ""
 "the manual."
 msgstr ""
 
-#: part/pageview.cpp:5079
+#: part/pageview.cpp:5191
 #, kde-format
 msgid "You have unsaved changes. Please save the document before signing it."
 msgstr ""
 "ਤੁਹਾਡੇ ਕੋਲ ਕੁਝ ਨਾ-ਸੰਭਾਲੀਆਂ ਤਬਦੀਲੀਆਂ ਹਨ। ਇਸ ਉੱਤੇ ਦਸਤਖਤ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਦਸਤਾਵੇਜ਼ ਨੂੰ ਸੰਭਾਲੋ।"
 
-#: part/pageview.cpp:5095
+#: part/pageview.cpp:5214
 #, kde-format
 msgid "Draw a rectangle to insert the signature field"
-msgstr "ਦਸਤਖਤ ਖੇਤਰ ਜੋੜਨ ਲਈ ਚੌਰਸ ਖਾਨਾ ਵਾਹੋ"
+msgstr "ਦਸਤਖ਼ਤ ਖੇਤਰ ਜੋੜਨ ਲਈ ਚੌਰਸ ਖਾਨਾ ਵਾਹੋ"
 
-#: part/pageview.cpp:5239
-#, fuzzy, kde-format
-#| msgid "Draw a rectangle around the text/graphics to copy."
+#: part/pageview.cpp:5358
+#, kde-format
 msgid "Draw a rectangle around the page area you wish to keep visible"
-msgstr "ਟੈਕਸਟ/ਗਰਾਫਿਕਸ ਦੀ ਕਾਪੀ ਕਰਨ ਲਈ ਆਇਤ ਬਣਾਓ।"
+msgstr "ਸਫ਼ੇ ਦੇ ਖੇਤਰ, ਜਿਸ ਨੂੰ ਤੁਸੀਂ ਦਿਖਾਈ ਦਿੰਦਾ ਰੱਖਣਾ ਚਾਹੁੰਦੇ ਹੋ, ਦੁਆਲੇ ਆਇਤ ਵਾਹੋ"
 
 #: part/pageviewannotator.cpp:218
 #, kde-format
@@ -3881,7 +3975,18 @@ msgstr "ਨਵਾਂ ਲਿਖਤ ਨੋਟ"
 msgid "Text of the new note:"
 msgstr "ਨਵੇਂ ਨੋਟ ਲਈ ਲਿਖਤ:"
 
-#: part/pageviewannotator.cpp:362
+#: part/pageviewannotator.cpp:363
+#, kde-format
+msgid ""
+"Signed by: %1\n"
+"\n"
+"Date: %2"
+msgstr ""
+"ਦਸਤਖ਼ਤ ਕੀਤੇ: %1\n"
+"\n"
+"ਤਾਰੀਖ: %2"
+
+#: part/pageviewannotator.cpp:448
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
@@ -3890,135 +3995,127 @@ msgid ""
 "interface> and draw a bigger rectangle."
 msgstr ""
 
-#: part/pageviewannotator.cpp:364
-#, fuzzy, kde-format
-#| msgid "Start over"
+#: part/pageviewannotator.cpp:450
+#, kde-format
 msgctxt "@action:button"
 msgid "Start Over"
 msgstr "ਫੇਰ ਸ਼ੁਰੂ ਕਰੋ"
 
-#: part/pageviewannotator.cpp:365
-#, fuzzy, kde-format
-#| msgid "Sign"
+#: part/pageviewannotator.cpp:451
+#, kde-format
 msgctxt "@action:button"
 msgid "Sign"
-msgstr "ਦਸਤਖਤ"
+msgstr "ਦਸਤਖ਼ਤ"
 
-#: part/pageviewannotator.cpp:1048 part/signaturepartutils.cpp:411
+#: part/pageviewannotator.cpp:1137 part/signaturepartutils.cpp:288
 #, kde-format
 msgctxt "%1 is a file path"
 msgid "Could not sign. Invalid certificate password or could not write to '%1'"
 msgstr ""
+"ਦਸਤਖ਼ਤ ਨਹੀਂ ਕੀਤੇ ਜਾ ਸਕੇ। ਗ਼ੈਰ-ਵਾਜਬ ਸਰਟੀਫਿਕੇਟ ਪਾਸਵਰਡ ਜਾਂ '%1' ਉੱਤੇ ਲਿਖਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ"
 
-#: part/pageviewannotator.cpp:1177
+#: part/pageviewannotator.cpp:1271
 #, kde-format
 msgid "Author name"
 msgstr "ਲੇਖਕ ਦਾ ਨਾਂ"
 
-#: part/pageviewannotator.cpp:1177
+#: part/pageviewannotator.cpp:1271
 #, kde-format
 msgid "Author name for the annotation:"
-msgstr "ਟਿੱਪਣੀ ਲਈ ਲੇਖਕ ਦਾ ਨਾਂ:"
+msgstr "ਵਿਆਖਿਆ ਲਈ ਲੇਖਕ ਦਾ ਨਾਂ:"
 
-#: part/pageviewannotator.cpp:1238
+#: part/pageviewannotator.cpp:1332
 #, kde-format
 msgctxt "Annotation tool"
 msgid "Draw an ellipse (drag to select a zone)"
-msgstr "ਅੰਡਾਕਾਰ ਵਾਹੋ (ਖੇਤਰ ਚੁਣਨ ਲਈ ਖਿੱਚੋ)"
+msgstr "ਅੰਡਾਕਾਰ ਸ਼ਕਲ ਵਾਹੋ (ਖੇਤਰ ਚੁਣਨ ਲਈ ਖਿੱਚੋ)"
 
-#: part/pageviewannotator.cpp:1240
+#: part/pageviewannotator.cpp:1334
 #, kde-format
 msgctxt "Annotation tool"
 msgid "Highlight text"
-msgstr "ਹਾਈਲਾਈਟ ਟੈਕਸਟ"
+msgstr "ਲਿਖਤ ਨੂੰ ਉਘਾੜੋ"
 
-#: part/pageviewannotator.cpp:1242
+#: part/pageviewannotator.cpp:1336
 #, kde-format
 msgctxt "Annotation tool"
 msgid "Draw a freehand line"
 msgstr "ਹੱਥ-ਨਾਲ ਲਾਈਨ ਵਾਹੋ"
 
-#: part/pageviewannotator.cpp:1244
+#: part/pageviewannotator.cpp:1338
 #, kde-format
 msgctxt "Annotation tool"
 msgid "Inline Text Annotation (drag to select a zone)"
-msgstr "ਇਨ-ਲਾਈਨ ਟੈਕਸਟ ਟਿੱਪਣੀ (ਇੱਕ ਜ਼ੋਨ ਚੁਣਨ ਵਾਸਤੇ ਡਰੈਗ ਕਰੋ)"
+msgstr "ਇਨ-ਲਾਈਨ ਲਿਖਤੀ ਵਿਆਖਿਆ (ਇੱਕ ਜ਼ੋਨ ਚੁਣਨ ਵਾਸਤੇ ਡਰੈਗ ਕਰੋ)"
 
-#: part/pageviewannotator.cpp:1246
+#: part/pageviewannotator.cpp:1340
 #, kde-format
 msgctxt "Annotation tool"
 msgid "Put a pop-up note"
 msgstr "ਪੋਪ-ਅੱਪ ਨੋਟ ਲਾਓ"
 
-#: part/pageviewannotator.cpp:1248
+#: part/pageviewannotator.cpp:1342
 #, kde-format
 msgctxt "Annotation tool"
 msgid "Draw a polygon (click on the first point to close it)"
 msgstr "ਇੱਕ ਬਹੁ-ਭੁਜ ਵਾਹੋ (ਬੰਦ ਕਰਨ ਲਈ ਪਹਿਲੇਂ ਬਿੰਦੂ ਉੱਤੇ ਕਲਿੱਕ ਕਰੋ)"
 
-#: part/pageviewannotator.cpp:1250
+#: part/pageviewannotator.cpp:1344
 #, kde-format
 msgctxt "Annotation tool"
 msgid "Draw a rectangle"
-msgstr "ਚਤੁਰਭੁਜ ਬਣਾਓ"
+msgstr "ਆਇਤ ਵਾਹੋ"
 
-#: part/pageviewannotator.cpp:1252
-#, fuzzy, kde-format
-#| msgid "Select text"
+#: part/pageviewannotator.cpp:1346
+#, kde-format
 msgctxt "Annotation tool"
 msgid "Squiggle text"
-msgstr "ਚੁਣਿਆ ਟੈਕਸਟ"
+msgstr "ਲੈਹਰੀਆ ਲਿਖਤ"
 
-#: part/pageviewannotator.cpp:1254
+#: part/pageviewannotator.cpp:1348
 #, kde-format
 msgctxt "Annotation tool"
 msgid "Put a stamp symbol"
 msgstr "ਇੱਕ ਸਟੈਂਪ ਨਿਸ਼ਾਨ ਲਾਓ"
 
-#: part/pageviewannotator.cpp:1256
+#: part/pageviewannotator.cpp:1350
 #, kde-format
 msgctxt "Annotation tool"
 msgid "Draw a straight line"
 msgstr "ਸਿੱਧੀ ਲਾਈਨ ਖਿੱਚੋ"
 
-#: part/pageviewannotator.cpp:1258
+#: part/pageviewannotator.cpp:1352
 #, kde-format
 msgctxt "Annotation tool"
 msgid "Strike out text"
-msgstr "ਟੈਕਸਟ ਵਿੰਨ੍ਹੋ"
+msgstr "ਲਿਖਤ ਨੂੰ ਵਿੰਨ੍ਹੋ"
 
-#: part/pageviewannotator.cpp:1260
+#: part/pageviewannotator.cpp:1354
 #, kde-format
 msgctxt "Annotation tool"
 msgid "Underline text"
-msgstr "ਟੈਕਸਟ ਹੇਠ ਲਾਈਨ"
+msgstr "ਲਿਖਤ ਹੇਠ ਲਾਈਨ"
 
-#: part/pageviewannotator.cpp:1262
-#, fuzzy, kde-format
-#| msgctxt "Annotation tool"
-#| msgid "Inline Text Annotation (drag to select a zone)"
+#: part/pageviewannotator.cpp:1356
+#, kde-format
 msgctxt "Annotation tool"
 msgid "Typewriter Annotation (drag to select a zone)"
-msgstr "ਇਨ-ਲਾਈਨ ਟੈਕਸਟ ਟਿੱਪਣੀ (ਇੱਕ ਜ਼ੋਨ ਚੁਣਨ ਵਾਸਤੇ ਡਰੈਗ ਕਰੋ)"
+msgstr "ਟਾਈਪ-ਰਾਈਟਰ ਵਿਆਖਿਆ (ਇੱਕ ਜ਼ੋਨ ਚੁਣਨ ਵਾਸਤੇ ਡਰੈਗ ਕਰੋ)"
 
-#: part/pageviewannotator.cpp:1321
+#: part/pageviewannotator.cpp:1415
 #, kde-format
 msgid "Highlighter"
-msgstr "ਹਾਈਲਾਈਰ"
+msgstr "ਹਾਈਲਾਈਟਰ"
 
-#: part/pageviewannotator.cpp:1618
-#, fuzzy, kde-format
-#| msgctxt "Add an annotation to the page"
-#| msgid "add annotation"
+#: part/pageviewannotator.cpp:1712
+#, kde-format
 msgid "Add favorite annotation"
-msgstr "ਟਿੱਪਣੀ ਸ਼ਾਮਲ ਕਰੋ"
+msgstr "ਪਸੰਦੀਦਾ ਵਿਆਖਿਆ ਜੋੜੋ"
 
-#: part/pageviewannotator.cpp:1618
-#, fuzzy, kde-format
-#| msgctxt "Change an annotation's size"
-#| msgid "adjust annotation"
+#: part/pageviewannotator.cpp:1712
+#, kde-format
 msgid "Custom annotation name:"
-msgstr "ਟਿੱਪਣੀ ਅਡਜੱਸਟ ਕਰੋ"
+msgstr "ਪਸੰਦੀਦਾ ਵਿਆਖਿਆ ਨਾਂ:"
 
 #. i18n: ectx: Menu (file)
 #: part/part-viewermode.rc:6 part/part.rc:5
@@ -4027,13 +4124,13 @@ msgid "&File"
 msgstr "ਫਾਇਲ(&F)"
 
 #. i18n: ectx: Menu (settings)
-#: part/part-viewermode.rc:10 part/part.rc:90
+#: part/part-viewermode.rc:10 part/part.rc:91
 #, kde-format
 msgid "&Settings"
-msgstr "ਸੈਟਿੰਗ(&S)"
+msgstr "ਸੈਟਿੰਗਾਂ(&S)"
 
 #. i18n: ectx: Menu (help)
-#: part/part-viewermode.rc:15 part/part.rc:97
+#: part/part-viewermode.rc:15 part/part.rc:98
 #, kde-format
 msgid "&Help"
 msgstr "ਮਦਦ(&H)"
@@ -4057,17 +4154,17 @@ msgstr "ਬੁੱਕਮਾਰਕ(&B)"
 msgid "Viewer Toolbar"
 msgstr "ਦਰਸ਼ਕ ਟੂਲਬਾਰ"
 
-#: part/part.cpp:405 part/thumbnaillist.cpp:48
+#: part/part.cpp:403 part/thumbnaillist.cpp:48
 #, kde-format
 msgid "Thumbnails"
 msgstr "ਥੰਮਨੇਲ"
 
-#: part/part.cpp:411 part/preferencesdialog.cpp:50 part/side_reviews.cpp:98
+#: part/part.cpp:409 part/preferencesdialog.cpp:50 part/side_reviews.cpp:99
 #, kde-format
 msgid "Annotations"
-msgstr "ਟਿੱਪਣੀਆਂ"
+msgstr "ਵਿਆਖਿਆਵਾਂ"
 
-#: part/part.cpp:453
+#: part/part.cpp:452
 #, kde-format
 msgid ""
 "This document contains annotations or form data that were saved internally "
@@ -4082,249 +4179,261 @@ msgid ""
 "This document has embedded files. <a href=\"okular:/embeddedfiles\">Click "
 "here to see them</a> or go to File -> Embedded Files."
 msgstr ""
-"ਇਹ ਡੌਕੂਮੈਂਟ ਵਿੱਚ ਈਮਬੈੱਡ ਫਾਇਲਾਂ ਹਨ। <a href=\"okular:/embeddedfiles\">ਵੇਖਣ ਲਈ ਇੱਥੇ ਕਲਿੱਕ "
-"ਕਰੋ</a> ਜਾਂ ਫਾਇਲ -> ਈਮ-ਬੈੱਡ ਕੀਤੀਆਂ ਫਾਇਲਾਂ ਉੱਤੇ ਜਾਓ।"
+"ਇਹ ਦਸਤਾਵੇਜ਼ ਵਿੱਚ ਇਮਬੈੱਡ ਫਾਇਲਾਂ ਹਨ। <a href=\"okular:/embeddedfiles\">ਵੇਖਣ ਲਈ ਇੱਥੇ "
+"ਕਲਿੱਕ ਕਰੋ</a> ਜਾਂ ਫਾਇਲ -> ਇਮਬੈੱਡ ਕੀਤੀਆਂ ਫਾਇਲਾਂ ਉੱਤੇ ਜਾਓ।"
 
-#: part/part.cpp:682
+#: part/part.cpp:489
+#, kde-format
+msgid ""
+"Signing in progress. You can adjust the position and size of the signature"
+msgstr ""
+
+#: part/part.cpp:491
+#, kde-format
+msgctxt "@action:button finish the signing process"
+msgid "Finish Signing"
+msgstr ""
+
+#: part/part.cpp:661
 #, kde-format
 msgctxt "Previous page"
 msgid "Previous"
 msgstr "ਪਿੱਛੇ"
 
-#: part/part.cpp:683
+#: part/part.cpp:662
 #, kde-format
 msgid "Go back to the Previous Page"
-msgstr "ਪਿਛਲੇ ਪੇਜ਼ ਉੱਤੇ ਜਾਓ"
+msgstr "ਪਿਛਲੇ ਸਫ਼ੇ ਤੋਂ ਪਿੱਛੇ"
 
-#: part/part.cpp:684
+#: part/part.cpp:663
 #, kde-format
 msgid "Moves to the previous page of the document"
-msgstr "ਡੌਕੂਮੈਂਟ ਦੇ ਪਿਛਲੇ ਪੇਜ਼ ਉੱਤੇ ਜਾਓ"
+msgstr "ਦਸਤਾਵੇਜ਼ ਦੇ ਪਿਛਲੇ ਸਫ਼ੇ ਉੱਤੇ ਭੇਜਦਾ ਹੈ"
 
-#: part/part.cpp:694
+#: part/part.cpp:673
 #, kde-format
 msgctxt "Next page"
 msgid "Next"
 msgstr "ਅੱਗੇ"
 
-#: part/part.cpp:695
+#: part/part.cpp:674
 #, kde-format
 msgid "Advance to the Next Page"
-msgstr "ਅੱਗੇ ਪੇਜ਼ ਉੱਤੇ ਜਾਓ"
+msgstr "ਅਗਲੇ ਸਫ਼ੇ ਤੋਂ ਅੱਗੇ"
 
-#: part/part.cpp:696
+#: part/part.cpp:675
 #, kde-format
 msgid "Moves to the next page of the document"
-msgstr "ਡੌਕੂਮੈਂਟ ਦੇ ਅਗਲੇ ਪੇਜ਼ ਉੱਤੇ ਜਾਓ"
+msgstr "ਦਸਤਾਵੇਜ਼ ਦੇ ਅਗਲੇ ਸਫ਼ੇ ਉੱਤੇ ਭੇਜੋ"
 
-#: part/part.cpp:707
+#: part/part.cpp:686
 #, kde-format
 msgid "Beginning of the document"
-msgstr "ਡੌਕੂਮੈਂਟ ਸ਼ੁਰੂ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ"
+msgstr "ਦਸਤਾਵੇਜ਼ ਦੇ ਸ਼ੁਰੂ ਵਿੱਚ"
 
-#: part/part.cpp:708
+#: part/part.cpp:687
 #, kde-format
 msgid "Moves to the beginning of the document"
-msgstr "ਡੌਕੂਮੈਂਟ ਦੇ ਸ਼ੁਰੂ ਵਿੱਚ ਜਾਉ["
+msgstr "ਦਸਤਾਵੇਜ਼ ਦੇ ਸ਼ੁਰੂ ਵਿੱਚ ਭੇਜਦਾ ਹੈ"
 
-#: part/part.cpp:712
+#: part/part.cpp:691
 #, kde-format
 msgid "End of the document"
-msgstr "ਡੌਕੂਮੈਂਟ ਦਾ ਅੰਤ"
+msgstr "ਦਸਤਾਵੇਜ਼ ਦਾ ਅੰਤ"
 
-#: part/part.cpp:713
+#: part/part.cpp:692
 #, kde-format
 msgid "Moves to the end of the document"
-msgstr "ਡੌਕੂਮੈਂਟ ਦੇ ਅੰਤ ਉੱਤੇ ਜਾਓ"
+msgstr "ਦਸਤਾਵੇਜ਼ ਦੇ ਅੰਤ ਉੱਤੇ ਭੇਜਦਾ ਹੈ"
 
-#: part/part.cpp:727
+#: part/part.cpp:706
 #, kde-format
 msgid "Rename the current bookmark"
 msgstr "ਮੌਜੂਦਾ ਬੁੱਕਮਾਰਕ ਦਾ ਨਾਂ ਬਦਲੋ"
 
-#: part/part.cpp:731
+#: part/part.cpp:710
 #, kde-format
 msgid "Previous Bookmark"
 msgstr "ਪਿੱਛੇ ਬੁੱਕਮਾਰਕ"
 
-#: part/part.cpp:733
+#: part/part.cpp:712
 #, kde-format
 msgid "Go to the previous bookmark"
 msgstr "ਪਿਛਲੇ ਬੁੱਕਮਾਰਕ ਉੱਤੇ ਜਾਓ"
 
-#: part/part.cpp:737
+#: part/part.cpp:716
 #, kde-format
 msgid "Next Bookmark"
 msgstr "ਅੱਗੇ ਬੁੱਕਮਾਰਕ"
 
-#: part/part.cpp:739
+#: part/part.cpp:718
 #, kde-format
 msgid "Go to the next bookmark"
 msgstr "ਅੱਗੇ ਬੁੱਕਮਾਰਕ ਉੱਤੇ ਜਾਓ"
 
-#: part/part.cpp:768
+#: part/part.cpp:747
 #, kde-format
 msgid "Configure Okular..."
 msgstr "ਓਕੁਲਾਰ ਸੰਰਚਨਾ..."
 
-#: part/part.cpp:771
+#: part/part.cpp:750
 #, kde-format
 msgid "Configure Viewer..."
 msgstr "ਦਰਸ਼ਕ ਸੰਰਚਨਾ..."
 
-#: part/part.cpp:777
+#: part/part.cpp:756
 #, kde-format
 msgid "Configure Viewer Backends..."
 msgstr "ਦਰਸ਼ਕ ਬੈਕ-ਐਂਡ ਸੰਰਚਨਾ..."
 
-#: part/part.cpp:779
+#: part/part.cpp:758
 #, kde-format
 msgid "Configure Backends..."
 msgstr "ਬੈਕ-ਐਂਡ ਸੰਰਚਨਾ..."
 
-#: part/part.cpp:815
+#: part/part.cpp:794
 #, kde-format
 msgid "About Backend"
 msgstr "ਬੈਕ-ਐਂਡ ਬਾਰੇ"
 
-#: part/part.cpp:820
+#: part/part.cpp:799
 #, kde-format
 msgid "Reloa&d"
 msgstr "ਮੁੜ-ਲੋਡ ਕਰੋ(&d)"
 
-#: part/part.cpp:822
+#: part/part.cpp:801
 #, kde-format
 msgid "Reload the current document from disk."
-msgstr "ਮੌਜੂਦਾ ਡੌਕੂਮੈਂਟ ਨੂੰ ਡਿਸਕ ਤੋਂ ਮੁੜ ਲੋਡ ਕਰੋ।"
+msgstr "ਮੌਜੂਦਾ ਦਸਤਾਵੇਜ਼ ਨੂੰ ਡਿਸਕ ਤੋਂ ਮੁੜ ਲੋਡ ਕਰੋ।"
 
-#: part/part.cpp:828
+#: part/part.cpp:807
 #, kde-format
 msgid "Close &Find Bar"
 msgstr "ਖੋਜ ਪੱਟੀ ਬੰਦ ਕਰੋ(&F)"
 
-#: part/part.cpp:833
+#: part/part.cpp:812
 #, kde-format
 msgid "Page Number"
-msgstr "ਪੇਜ਼ ਨੰਬਰ"
+msgstr "ਸਫ਼ਾ ਨੰਬਰ"
 
-#: part/part.cpp:837
-#, fuzzy, kde-format
-#| msgid "Configure Okular..."
+#: part/part.cpp:816
+#, kde-format
 msgctxt "@action"
 msgid "Configure Color Modes..."
-msgstr "ਓਕੁਲਾਰ ਸੰਰਚਨਾ..."
+msgstr "ਰੰਗ ਢੰਗ ਸੰਰਚਨਾ..."
 
-#: part/part.cpp:878
+#: part/part.cpp:857
 #, kde-format
 msgid "Select All Text on Current Page"
 msgstr "ਮੌਜੂਦਾ ਸਫ਼ੇ ਤੋਂ ਸਾਰੀ ਲਿਖਤ ਨੂੰ ਚੁਣੋ"
 
-#: part/part.cpp:891
+#: part/part.cpp:871
 #, kde-format
 msgid "Show S&idebar"
 msgstr "ਬਾਹੀ ਵੇਖਾਓ(&i)"
 
-#: part/part.cpp:900
+#: part/part.cpp:880
 #, kde-format
 msgid "Show &Page Bar"
 msgstr "ਸਫ਼ਾ ਪੱਟੀ ਵੱਖੋ(&P)"
 
-#: part/part.cpp:906
-#, fuzzy, kde-format
-#| msgid "Show &Navigation Panel"
+#: part/part.cpp:886
+#, kde-format
 msgid "Show &Signatures Panel"
-msgstr "ਨੇਵੀਗੇਸ਼ਨ ਪੈਨਲ ਵੇਖੋ(&N)"
+msgstr "ਦਸਤਖ਼ਤ ਪੈਨਲ ਵੇਖੋ(&S)"
 
-#: part/part.cpp:916
+#: part/part.cpp:897
 #, kde-format
 msgid "&Embedded Files"
-msgstr "ਈਮਬੈੱਡ ਕੀਤੀਆਂ ਫਾਇਲ(&E)"
+msgstr "ਇਮਬੈੱਡ ਕੀਤੀਆਂ ਫਾਇਲ(&E)"
 
-#: part/part.cpp:922
+#: part/part.cpp:903
 #, kde-format
 msgid "E&xport As"
 msgstr "ਇੰਝ ਐਕਸਪੋਰਟ ਕਰੋ(&x)"
 
-#: part/part.cpp:934
+#: part/part.cpp:915
 #, kde-format
 msgid "S&hare"
 msgstr "ਸਾਂਝਾ ਕਰੋ(&h)"
 
-#: part/part.cpp:943
+#: part/part.cpp:924
 #, kde-format
 msgid "P&resentation"
 msgstr "ਪਰਿਜ਼ੈੱਨਟੇਸ਼ਨ(&r)"
 
-#: part/part.cpp:950
+#: part/part.cpp:931
 #, kde-format
 msgid "Open Con&taining Folder"
 msgstr "ਰੱਖਣ ਵਾਲਾ ਫੋਲਡਰ ਖੋਲ੍ਹੋ(&t)"
 
-#: part/part.cpp:964
+#: part/part.cpp:945
 #, kde-format
 msgid "&Import PostScript as PDF..."
 msgstr "ਪੋਸਟ-ਸਕ੍ਰਿਪਟ (ps) PDF ਵਾਂਗ ਇੰਪੋਰਟ ਕਰੋ(&I)..."
 
-#: part/part.cpp:968
+#: part/part.cpp:949
 #, kde-format
 msgid "Switch Blackscreen Mode"
-msgstr "ਬਲੈਂਕ-ਸਕਰੀਨ ਮੋਡ ਸਵਿੱਚ"
+msgstr "ਕਾਲੀ-ਸਕਰੀਨ ਮੋਡ ਸਵਿੱਚ"
 
-#: part/part.cpp:976
+#: part/part.cpp:957
 #, kde-format
 msgid "Erase Drawing"
 msgstr "ਡਰਾਇੰਗ ਮਿਟਾਓ"
 
-#: part/part.cpp:981
+#: part/part.cpp:962
 #, kde-format
 msgid "Configure Annotations..."
 msgstr "...ਟਿੱਪਣੀ ਸੰਰਚਨਾ"
 
-#: part/part.cpp:986
+#: part/part.cpp:967
 #, kde-format
 msgid "Play/Pause Presentation"
 msgstr "ਪਰਿਜ਼ੈੱਨਟੇਸ਼ਨ ਚਲਾਓ/ਰੋਕੋ"
 
-#: part/part.cpp:1139
+#: part/part.cpp:1122
 #, kde-format
 msgid ""
 "You have just modified the open document, but this kind of document can not "
 "be saved.\n"
 "Any modification will be lost once Okular is closed."
 msgstr ""
+"ਤੁਸੀਂ ਖੋਲ੍ਹੇ ਦਸਤਾਵੇਜ਼ ਵਿੱਚ ਹੁਣੇ ਹੀ ਸੁਧਾਰ ਕੀਤਾ ਹੈ, ਪਰ ਇਸ ਕਿਸਮ ਦੇ ਦਸਤਾਵੇਜ਼ ਨੂੰ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ "
+"ਸਕਦਾ ਹੈ।\n"
+"ਜਦੋਂ ਵੀ ਓਕੁਲਾਰ ਬੰਦ ਹੋਵੇ ਤਾਂ ਕੋਈ ਵੀ ਕੀਤੀ ਗਈ ਸੁਧਾਈ ਖਤਮ ਹੋ ਜਾਵੇਗੀ।"
 
-#: part/part.cpp:1140
-#, fuzzy, kde-format
-#| msgid "Document Password"
+#: part/part.cpp:1123
+#, kde-format
 msgid "Document can't be saved"
-msgstr "ਡੌਕੂਮੈਂਟ ਪਾਸਵਰਡ"
+msgstr "ਦਸਤਾਵੇਜ਼ ਨੂੰ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ ਹੈ"
 
-#: part/part.cpp:1169
+#: part/part.cpp:1152
 #, kde-format
 msgid "Could not open '%1' (%2) "
 msgstr "'%1' (%2) ਨੂੰ ਖੋਲ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ"
 
-#: part/part.cpp:1223
+#: part/part.cpp:1206
 #, kde-format
 msgid "The loading of %1 has been canceled."
 msgstr "%1 ਦੇ ਲੋਡ ਕਰਨ ਨੂੰ ਰੱਦ ਕੀਤਾ ਗਿਆ ਹੈ।"
 
-#: part/part.cpp:1239
+#: part/part.cpp:1222
 #, kde-format
 msgid "Could not open %1. Reason: %2"
 msgstr "%1 ਖੋਲ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਕਾਰਨ: %2"
 
-#: part/part.cpp:1267
+#: part/part.cpp:1250
 #, kde-format
 msgid "Configure Viewer Backends"
 msgstr "ਦਰਸ਼ਕ ਬੈਕ-ਐਂਡ ਸੰਰਚਨਾ"
 
-#: part/part.cpp:1269
+#: part/part.cpp:1252
 #, kde-format
 msgid "Configure Backends"
 msgstr "ਬੈਕ-ਐਂਡ ਸੰਰਚਨਾ"
 
-#: part/part.cpp:1354
+#: part/part.cpp:1337
 #, kde-format
 msgid ""
 "The program \"ps2pdf\" was not found, so Okular can not import PS files "
@@ -4333,84 +4442,86 @@ msgstr ""
 "ਪ੍ਰੋਗਰਾਮ \"ps2pdf\" ਨਹੀਂ ਲੱਭਿਆ ਹੈ, ਇਸਕਰਕੇ ਓਕੁਲਾਰ ਇਹ ਵਰਤ ਕੇ PS ਫਾਇਲਾਂ ਇੰਪੋਰਟ ਨਹੀਂ  ਕਰ "
 "ਸਕਦਾ ਹੈ।"
 
-#: part/part.cpp:1354
+#: part/part.cpp:1337
 #, kde-format
 msgid "ps2pdf not found"
 msgstr "ps2pdf ਨਹੀਂ ਮਿਲਿਆ"
 
-#: part/part.cpp:1359
+#: part/part.cpp:1342
 #, kde-format
 msgid "PostScript files (%1)"
 msgstr "ਪੋਸਟ-ਸਕ੍ਰਿਪਟ ਫਾਇਲਾਂ (%1)"
 
-#: part/part.cpp:1375
+#: part/part.cpp:1358
 #, kde-format
 msgid "Importing PS file as PDF (this may take a while)..."
 msgstr "PS ਫਾਇਲ PDF ਵਾਂਗ ਲਈ ਜਾ ਰਹੀ ਹੈ (ਇਸ ਨੂੰ ਕੁਝ ਸਮਾਂ ਲੱਗ ਸਕਦਾ ਹੈ)..."
 
-#: part/part.cpp:1504
+#: part/part.cpp:1490
 #, kde-format
 msgid "Please enter the password to read the document:"
-msgstr "ਡੌਕੂਮੈਂਟ ਪੜ੍ਹਨ ਲਈ ਪਾਸਵਰਡ ਦਿਉ ਜੀ:"
+msgstr "ਦਸਤਾਵੇਜ਼ ਪੜ੍ਹਨ ਲਈ ਪਾਸਵਰਡ ਦਿਉ ਜੀ:"
 
-#: part/part.cpp:1506
+#: part/part.cpp:1492
 #, kde-format
 msgid "Incorrect password. Try again:"
 msgstr "ਗਲਤ ਪਾਸਵਰਡ। ਫੇਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ:"
 
-#: part/part.cpp:1512
+#: part/part.cpp:1503
 #, kde-format
 msgid "Document Password"
-msgstr "ਡੌਕੂਮੈਂਟ ਪਾਸਵਰਡ"
+msgstr "ਦਸਤਾਵੇਜ਼ ਦਾ ਪਾਸਵਰਡ"
 
-#: part/part.cpp:1632
+#: part/part.cpp:1626
 #, kde-format
 msgid "This document has XFA forms, which are currently <b>unsupported</b>."
-msgstr ""
+msgstr "ਇਹ ਦਸਤਾਵੇਜ਼ ਵਿੱਚ XFA ਫਾਰਮ ਹੈ, ਜੋ ਕਿ ਇਸ ਵੇਲੇ <b>ਸਹਾਇਕ ਨਹੀਂ</b> ਹਨ।"
 
-#: part/part.cpp:1639
+#: part/part.cpp:1633
 #, kde-format
 msgid ""
 "This document has forms. Click on the button to interact with them, or use "
 "View -> Show Forms."
 msgstr ""
-"ਇਹ ਡੌਕੂਮੈਂਟ ਵਿੱਚ ਫਾਰਮ ਹੈ। ਇਨ੍ਹਾਂ ਦੀ ਵਰਤੋਂ ਕਰਨ ਲਈ ਬਟਨ ਉੱਤੇ ਕਲਿੱਕ ਕਰੋ ਜਾਂ ਵੇਖੋ -> ਫਾਰਮ ਵੇਖੋ ਵਰਤੋਂ।"
+"ਇਹ ਦਸਤਾਵੇਜ਼ ਵਿੱਚ ਫਾਰਮ ਹੈ। ਇਨ੍ਹਾਂ ਦੀ ਵਰਤੋਂ ਕਰਨ ਲਈ ਬਟਨ ਉੱਤੇ ਕਲਿੱਕ ਕਰੋ ਜਾਂ ਵੇਖੋ -> ਫਾਰਮ ਵੇਖੋ ਵਰਤੋਂ।"
 
-#: part/part.cpp:1655
+#: part/part.cpp:1649
 #, kde-format
 msgid ""
 "All editing and interactive features for this document are disabled. Please "
 "save a copy and reopen to edit this document."
 msgstr ""
+"ਇਸ ਦਸਤਾਵੇਜ਼ ਲਈ ਸਾਰੇ ਸੰਪਾਦਨ ਅਤੇ ਪਰਸਪਰ ਪ੍ਰਭਾਵੀਸ਼ਲ ਫੀਚਰ ਅਸਮਰੱਥ ਹਨ। ਇਸ ਦਸਤਾਵੇਜ਼ ਨੂੰ ਸੰਪਾਦਨ "
+"ਕਰਨ ਲਈ ਪਹਿਲਾਂ ਕਾਪੀ ਸੰਭਾਲੋ ਅਤੇ ਫੇਰ ਖੋਲ੍ਹੋ।"
 
-#: part/part.cpp:1743
+#: part/part.cpp:1737
 #, kde-format
 msgid ""
 "This document wants to be shown full screen.\n"
 "Leave normal mode and enter presentation mode?"
 msgstr ""
 
-#: part/part.cpp:1745
+#: part/part.cpp:1739
 #, kde-format
 msgid "Request to Change Viewing Mode"
 msgstr "ਵੇਖਣ ਦੇ ਢੰਗ ਨੂੰ ਬਦਲਣ ਦੀ ਮੰਗ"
 
-#: part/part.cpp:1746
+#: part/part.cpp:1740
 #, kde-format
 msgid "Enter Presentation Mode"
 msgstr "ਪਰਿਜ਼ੈੱਨਟੇਸ਼ਨ ਮੋਡ 'ਚ ਜਾਓ"
 
-#: part/part.cpp:1747
+#: part/part.cpp:1741
 #, kde-format
 msgid "Deny Request"
 msgstr "ਮੰਗ ਤੋਂ ਨਾਂਹ ਕਰੋ"
 
-#: part/part.cpp:1837
+#: part/part.cpp:1831
 #, kde-format
 msgid "Could not open %1. %2"
 msgstr "%1 ਨੂੰ ਖੋਲ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। %2"
 
-#: part/part.cpp:1867
+#: part/part.cpp:1861
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
@@ -4420,22 +4531,22 @@ msgid ""
 "reloading the file?"
 msgstr ""
 
-#: part/part.cpp:1871 part/part.cpp:1881
+#: part/part.cpp:1865 part/part.cpp:1875
 #, kde-format
 msgid "File Changed"
 msgstr "ਫ਼ਾਇਲ ਬਦਲੀ ਗਈ ਹੈ"
 
-#: part/part.cpp:1872
+#: part/part.cpp:1866
 #, kde-format
 msgid "Continue Reloading"
 msgstr "ਮੁੜ-ਲੋਡ ਕਰਨਾ ਜਾਰੀ ਰੱਖੋ"
 
-#: part/part.cpp:1873
+#: part/part.cpp:1867
 #, kde-format
 msgid "Abort Reloading"
 msgstr "ਮੁੜ-ਲੋਡ ਕਰਨਾ ਅਧੂਰਾ ਛੱਡੋ"
 
-#: part/part.cpp:1877
+#: part/part.cpp:1871
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
@@ -4445,115 +4556,115 @@ msgid ""
 "the file?"
 msgstr ""
 
-#: part/part.cpp:1882
+#: part/part.cpp:1876
 #, kde-format
 msgid "Continue Closing"
 msgstr "ਬੰਦ ਕਰਨਾ ਜਾਰੀ ਰੱਖੋ"
 
-#: part/part.cpp:1883
+#: part/part.cpp:1877
 #, kde-format
 msgid "Abort Closing"
 msgstr "ਬੰਦ ਕਰਨਾ ਛੱਡੋ"
 
-#: part/part.cpp:1890
+#: part/part.cpp:1884
 #, kde-format
 msgid "Do you want to save your changes to \"%1\" or discard them?"
 msgstr "ਕੀ ਤੁਸੀਂ \"%1\" ਲਈ ਆਪਣੀਆਂ ਤਬਦੀਲੀਆਂ ਸੰਭਾਲਣੀਆਂ ਚਾਹੁੰਦੇ ਹੋ ਜਾਂ ਅਣਡਿ਼ੱਠੀਆਂ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?"
 
-#: part/part.cpp:1890
+#: part/part.cpp:1884
 #, kde-format
 msgid "Close Document"
-msgstr "ਡੌਕੂਮੈਂਟ ਬੰਦ ਕਰੋ"
+msgstr "ਦਸਤਾਵੇਜ਼ ਨੂੰ ਬੰਦ ਕਰੋ"
 
-#: part/part.cpp:2022
+#: part/part.cpp:2016
 #, kde-format
 msgid ""
 "This link points to a close document action that does not work when using "
 "the embedded viewer."
 msgstr ""
-"ਇਹ ਲਿੰਕ ਇੱਕ ਬੰਦ ਡੌਕੂਮੈਂਟ ਐਕਸ਼ਨ ਲਈ ਪੁਆਇੰਟ ਕਰਦਾ ਹੈ, ਜੋ ਕਿ ਇੰਬੈੱਡ ਦਰਸ਼ਕ ਦੀ ਵਰਤੋਂ ਦੌਰਾਨ ਸਹਾਇਕ ਨਹੀਂ ਹੈ।"
+"ਇਹ ਲਿੰਕ ਇੱਕ ਬੰਦ ਦਸਤਾਵੇਜ਼ ਐਕਸ਼ਨ ਲਈ ਪੁਆਇੰਟ ਕਰਦਾ ਹੈ, ਜੋ ਕਿ ਇਮਬੈੱਡ ਦਰਸ਼ਕ ਦੀ ਵਰਤੋਂ ਦੌਰਾਨ ਸਹਾਇਕ "
+"ਨਹੀਂ ਹੈ।"
 
-#: part/part.cpp:2028
+#: part/part.cpp:2022
 #, kde-format
 msgid ""
 "This link points to a quit application action that does not work when using "
 "the embedded viewer."
 msgstr ""
-"ਇਹ ਲਿੰਕ ਇੱਕ ਐਪਲੀਕੇਸ਼ਨ ਬੰਦ ਕਰਨ ਐਕਸ਼ਨ ਲਈ ਪੁਆਇੰਟ ਕਰਦਾ ਹੈ, ਜੋ ਕਿ ਇੰਬੈੱਡ ਦਰਸ਼ਕ ਦੀ ਵਰਤੋਂ ਦੌਰਾਨ "
+"ਇਹ ਲਿੰਕ ਇੱਕ ਐਪਲੀਕੇਸ਼ਨ ਬੰਦ ਕਰਨ ਐਕਸ਼ਨ ਲਈ ਪੁਆਇੰਟ ਕਰਦਾ ਹੈ, ਜੋ ਕਿ ਇਮਬੈੱਡ ਦਰਸ਼ਕ ਦੀ ਵਰਤੋਂ ਦੌਰਾਨ "
 "ਸਹਾਇਕ ਨਹੀਂ ਹੈ।"
 
-#: part/part.cpp:2120 part/part.cpp:2138
+#: part/part.cpp:2114 part/part.cpp:2132
 #, kde-format
 msgid "Reloading the document..."
-msgstr "ਡੌਕੂਮੈਂਟ ਮੁੜ-ਲੋਡ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ..."
+msgstr "ਦਸਤਾਵੇਜ਼ ਨੂੰ ਮੁੜ-ਲੋਡ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ..."
 
-#: part/part.cpp:2295 part/toc.cpp:38
+#: part/part.cpp:2289 part/toc.cpp:38
 #, kde-format
 msgid "Contents"
 msgstr "ਸਮੱਗਰੀ"
 
-#: part/part.cpp:2324 part/signaturepanel.cpp:47
+#: part/part.cpp:2318 part/signaturepanel.cpp:47
 #, kde-format
 msgid "Signatures"
 msgstr "ਦਸਤਖ਼ਤ"
 
-#: part/part.cpp:2351
+#: part/part.cpp:2345
 #, kde-format
 msgid "Go to Page"
-msgstr "ਪੇਜ਼ ਉੱਤੇ ਜਾਓ"
+msgstr "ਸਫ਼ੇ ਉੱਤੇ ਜਾਓ"
 
-#: part/part.cpp:2374
+#: part/part.cpp:2368
 #, kde-format
 msgid "&Page:"
-msgstr "ਪੇਜ਼(&P):"
+msgstr "ਸਫ਼ਾ(&P):"
 
-#: part/part.cpp:2467
+#: part/part.cpp:2461
 #, kde-format
 msgid "Enter the new name of the bookmark:"
 msgstr "ਬੁੱਕਮਾਰਕ ਦਾ ਨਵਾਂ ਨਾਂ ਦਿਉ।"
 
-#: part/part.cpp:2513
+#: part/part.cpp:2507
 #, kde-format
 msgid "Rename this Bookmark"
 msgstr "ਇਹ ਬੁੱਕਮਾਰਕ ਨਾਂ ਬਦਲੋ"
 
-#: part/part.cpp:2516
+#: part/part.cpp:2510
 #, kde-format
 msgid "Remove this Bookmark"
 msgstr "ਇਹ ਬੁੱਕਮਾਰਕ ਹਟਾਓ"
 
-#: part/part.cpp:2602 part/part.cpp:2603 part/part.cpp:3483
-#: part/signaturepartutils.cpp:379
+#: part/part.cpp:2596 part/part.cpp:2597 part/part.cpp:3477
+#: part/signaturepartutils.cpp:256
 #, kde-format
 msgctxt "File type name and pattern"
 msgid "%1 (%2)"
 msgstr "%1 (%2)"
 
-#: part/part.cpp:2610 part/revisionviewer.cpp:44
+#: part/part.cpp:2604 part/revisionviewer.cpp:44
 #, kde-format
 msgid "Save As"
 msgstr "ਇੰਝ ਸੰਭਾਲੋ"
 
-#: part/part.cpp:2627
+#: part/part.cpp:2621
 #, kde-format
 msgid ""
 "You have chosen to save an Okular Archive without the file name ending with "
 "the '%1' extension. That is not allowed, do you want to choose a new name?"
 msgstr ""
 
-#: part/part.cpp:2628
-#, fuzzy, kde-format
-#| msgid "Line Extensions"
+#: part/part.cpp:2622
+#, kde-format
 msgid "Unsupported extension"
-msgstr "ਲਾਈਨ ਐਕਸ਼ਟੇਸ਼ਨਾਂ"
+msgstr "ਗ਼ੈਰ-ਸਹਾਇਕ ਇਕਸਟੈਨਸ਼ਨਾਂ"
 
-#: part/part.cpp:2629
+#: part/part.cpp:2623
 #, kde-format
 msgctxt "@action:button"
 msgid "Choose New Name"
-msgstr ""
+msgstr "ਨਵਾਂ ਨਾਂ ਚੁਣੋ"
 
-#: part/part.cpp:2671
+#: part/part.cpp:2665
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
@@ -4561,18 +4672,20 @@ msgid ""
 "you save now, any changes made in the other program will be lost. Are you "
 "sure you want to continue?"
 msgstr ""
+"ਫਾਇਲ <filename>%1</filename> ਵਿੱਚ ਹੋਰ ਪਰੋਗਰਾਮ ਵਲੋਂ ਸੁਧਾਰ ਕੀਤਾ ਗਿਆ ਹੈ ਜੇ ਤੁਸੀਂ ਹੁਣੇ "
+"ਸੰਭਾਲਿਆ ਤਾਂ ਹੋਰ ਪਰੋਗਰਾਮ ਵਲੋਂ ਕੀਤੀਆਂ ਤਬਦੀਲੀਆਂ ਖਤਮ ਹੋ ਜਾਣਗੀਆਂ। ਕੀ ਤੁਸੀਂ ਜਾਰੀ ਰੱਖਣਾ ਚਾਹੁੰਦੇ ਹੋ?"
 
-#: part/part.cpp:2674 part/part.cpp:2692 part/part.cpp:2744
+#: part/part.cpp:2668 part/part.cpp:2686 part/part.cpp:2738
 #, kde-format
 msgid "Save - Warning"
-msgstr "ਸੰਭਾਲੋ - ਚੇਤਾਵਨੀ"
+msgstr "ਸੰਭਾਲੋ - ਸਾਵਧਾਨ"
 
-#: part/part.cpp:2676
+#: part/part.cpp:2670
 #, kde-format
 msgid "Save a Copy Elsewhere"
-msgstr ""
+msgstr "ਕਾਪੀ ਨੂੰ ਕਿਤੇ ਹੋਰ ਸੰਭਾਲੋ"
 
-#: part/part.cpp:2691
+#: part/part.cpp:2685
 #, kde-format
 msgid ""
 "The current document is protected with a password.<br />In order to save, "
@@ -4580,45 +4693,44 @@ msgid ""
 "your undo/redo history will be lost.<br />Do you want to continue?"
 msgstr ""
 
-#: part/part.cpp:2718
+#: part/part.cpp:2712
 #, kde-format
 msgid "Could not open the temporary file for saving."
 msgstr "ਆਰਜ਼ੀ ਫਾਇਲ ਸੰਭਾਲਣ ਲਈ ਖੋਲ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ।"
 
-#: part/part.cpp:2731
-#, fuzzy, kde-kuit-format
-#| msgid "File could not be saved in '%1'. Try to save it to another location."
+#: part/part.cpp:2725
+#, kde-kuit-format
 msgctxt "@info"
 msgid ""
 "Could not overwrite <filename>%1</filename> because that file is read-only. "
 "Try saving to another location or changing that file's permissions."
-msgstr "ਫਾਇਲ਼ ਨੂੰ '%1' ਵਿੱਚ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ ਹੈ। ਹੋਰ ਥਾਂ ਤੇ ਸੰਭਾਲਣ ਦੀ ਕੋਸ਼ਿਸ ਕਰੋ ਜੀ।"
+msgstr ""
+"<filename>%1</filename> ਫਾਇਲ ਸਿਰਫ਼ ਪੜ੍ਹਨ ਲਈ ਹੋਣ ਕਰਕੇ ਉਸ ਉੱਤੇ ਲਿਖਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ ਹੈ। "
+"ਹੋਰ ਟਿਕਾਣੇ ਉੱਤੇ ਸੰਭਾਲਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ ਜਾਂ ਫਾਇਲ ਲਈ ਇਜਾਜ਼ਤਾਂ ਨੂੰ ਬਦਲ ਕੇ ਵੇਖੋ।"
 
-#: part/part.cpp:2743
+#: part/part.cpp:2737
 #, kde-format
 msgid ""
 "After saving, the current document format requires the file to be reloaded. "
 "Your undo/redo history will be lost.<br />Do you want to continue?"
 msgstr ""
 
-#: part/part.cpp:2758 part/part.cpp:2827 part/part.cpp:2848 part/part.cpp:3498
+#: part/part.cpp:2752 part/part.cpp:2821 part/part.cpp:2842 part/part.cpp:3492
 #, kde-format
 msgid "File could not be saved in '%1'. Try to save it to another location."
-msgstr "ਫਾਇਲ਼ ਨੂੰ '%1' ਵਿੱਚ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ ਹੈ। ਹੋਰ ਥਾਂ ਤੇ ਸੰਭਾਲਣ ਦੀ ਕੋਸ਼ਿਸ ਕਰੋ ਜੀ।"
+msgstr "ਫਾਇਲ ਨੂੰ '%1' ਵਿੱਚ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ ਹੈ। ਹੋਰ ਥਾਂ ਤੇ ਸੰਭਾਲਣ ਦੀ ਕੋਸ਼ਿਸ ਕਰੋ ਜੀ।"
 
-#: part/part.cpp:2771
-#, fuzzy, kde-format
-#| msgctxt "Edit an form's text contents"
-#| msgid "edit form contents"
+#: part/part.cpp:2765
+#, kde-format
 msgid "Filled form contents"
-msgstr "ਫਾਰਮ ਟਿੱਪਣੀਆਂ ਸੋਧ"
+msgstr "ਭਰੀ ਹੋਈ ਫਾਰਮ ਸਮੱਗਰੀ"
 
-#: part/part.cpp:2774
+#: part/part.cpp:2768
 #, kde-format
 msgid "User annotations"
 msgstr "ਵਰਤੋਂਕਾਰ ਟਿੱਪਣੀਆਂ"
 
-#: part/part.cpp:2779
+#: part/part.cpp:2773
 #, kde-format
 msgid ""
 "You are about to save changes, but the current file format does not support "
@@ -4626,17 +4738,17 @@ msgid ""
 "format to preserve them."
 msgstr ""
 
-#: part/part.cpp:2783 part/part.cpp:2805
+#: part/part.cpp:2777 part/part.cpp:2799
 #, kde-format
 msgid "Warning"
 msgstr "ਸਾਵਧਾਨ"
 
-#: part/part.cpp:2784 part/part.cpp:2806
+#: part/part.cpp:2778 part/part.cpp:2800
 #, kde-format
 msgid "Save as Okular document archive..."
-msgstr "...ਓਕੁਲਾਰ ਡੌਕੂਮੈਂਟ ਅਕਾਇਵ ਵਜੋਂ ਸੰਭਾਲੋ"
+msgstr "...ਓਕੁਲਾਰ ਦਸਤਾਵੇਜ਼ ਅਕਾਇਵ ਵਜੋਂ ਸੰਭਾਲੋ"
 
-#: part/part.cpp:2796
+#: part/part.cpp:2790
 #, kde-format
 msgid ""
 "You are about to save changes, but the current file format does not support "
@@ -4645,7 +4757,7 @@ msgid ""
 "discard these elements."
 msgstr ""
 
-#: part/part.cpp:2799
+#: part/part.cpp:2793
 #, kde-format
 msgid ""
 "You are about to save changes, but the current file format does not support "
@@ -4654,22 +4766,22 @@ msgid ""
 "these elements as well as the undo/redo history."
 msgstr ""
 
-#: part/part.cpp:2801
+#: part/part.cpp:2795
 #, kde-format
 msgid "Continue"
 msgstr "ਜਾਰੀ ਰੱਖੋ"
 
-#: part/part.cpp:2801
+#: part/part.cpp:2795
 #, kde-format
 msgid "Continue losing changes"
 msgstr "ਤਬਦੀਲੀਆਂ ਗੁਆਉਣਾ ਜਾਰੀ ਰੱਖੋ"
 
-#: part/part.cpp:2829
+#: part/part.cpp:2823
 #, kde-format
 msgid "File could not be saved in '%1'. %2"
 msgstr "ਫਾਇਲ '%1' ਵਿੱਚ ਸੰਭਾਲੀ ਨਹੀਂ ਜਾ ਸਕੀ: %2"
 
-#: part/part.cpp:2868
+#: part/part.cpp:2862
 #, kde-format
 msgid ""
 "Okular cannot copy %1 to the specified location.\n"
@@ -4678,9 +4790,9 @@ msgid ""
 msgstr ""
 "ਓਕੁਲਾਰ %1 ਨੂੰ ਦਿੱਤੇ ਟਿਕਾਣੇ ਉੱਤੇ ਕਾਪੀ ਨਹੀਂ ਕਰ ਸਕਦਾ ਹੈ।\n"
 "\n"
-"ਡੌਕੂਮੈਂਟ ਮੌਜੂਦ ਨਹੀਂ ਹੈ।"
+"ਦਸਤਾਵੇਜ਼ ਮੌਜੂਦ ਨਹੀਂ ਹੈ।"
 
-#: part/part.cpp:2904
+#: part/part.cpp:2898
 #, kde-format
 msgid ""
 "File could not be saved in '%1'. Error: '%2'. Try to save it to another "
@@ -4689,86 +4801,85 @@ msgstr ""
 "ਫਾਇਲ ਨੂੰ '%1' ਵਿੱਚ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ ਹੈ। ਗਲਤੀ: '%2'। ਹੋਰ ਥਾਂ ਤੇ ਸੰਭਾਲਣ ਦੀ ਕੋਸ਼ਿਸ ਕਰੋ "
 "ਜੀ।"
 
-#: part/part.cpp:3155
-#, fuzzy, kde-format
-#| msgid "End Presentation"
+#: part/part.cpp:3149
+#, kde-format
 msgid "Expand whole section"
-msgstr "ਪਰਿਜ਼ੈੱਨਟੇਸ਼ਨ ਖਤਮ ਕਰੋ"
+msgstr "ਪੂਰੇ ਭਾਗ ਨੂੰ ਫੈਲਾਓ"
 
-#: part/part.cpp:3156
+#: part/part.cpp:3150
 #, kde-format
 msgid "Collapse whole section"
 msgstr "ਪੂਰਾ ਭਾਗ ਸਮੇਟੋ"
 
-#: part/part.cpp:3157
+#: part/part.cpp:3151
 #, kde-format
 msgid "Expand all"
 msgstr "ਸਭ ਨੂੰ ਫੈਲਾਓ"
 
-#: part/part.cpp:3158
+#: part/part.cpp:3152
 #, kde-format
 msgid "Collapse all"
 msgstr "ਸਭ ਸਮੇਟੋ"
 
-#: part/part.cpp:3169
-#, fuzzy, kde-format
-#| msgid "Link the &thumbnails with the page"
+#: part/part.cpp:3163
+#, kde-format
 msgid "Sync Thumbnail with Page"
-msgstr "ਥੰਮਨੇਲ ਪੇਜ਼ ਨਾਲ ਲਿੰਕ ਕਰੋ(&t)"
+msgstr "ਸਫ਼ੇ ਨਾਲ ਥੰਮਨੇਲ ਲਿੰਕ ਕਰੋ"
 
-#: part/part.cpp:3174
+#: part/part.cpp:3168
 #, kde-format
 msgid "Add Bookmark"
 msgstr "ਬੁੱਕਮਾਰਕ ਜੋੜੋ"
 
-#: part/part.cpp:3196
+#: part/part.cpp:3190
 #, kde-format
 msgid "Tools"
 msgstr "ਟੂਲ"
 
-#: part/part.cpp:3379
+#: part/part.cpp:3372
 #, kde-format
 msgctxt "@action:inmenu menu that contains actions to control text to speach"
 msgid "Speak"
 msgstr "ਬੋਲੋ"
 
-#: part/part.cpp:3536
+#: part/part.cpp:3530
 #, kde-format
 msgctxt "@title:window"
 msgid "Print"
 msgstr "ਛਾਪੋ"
 
-#: part/part.cpp:3599
+#: part/part.cpp:3593
 #, kde-format
 msgid "Printing this document is not allowed."
-msgstr "ਇਸ ਡੌਕੂਮੈਂਟ ਨੂੰ ਪਰਿੰਟ ਉੱਤੇ ਪਾਬੰਦੀ ਹੈ।"
+msgstr "ਇਸ ਦਸਤਾਵੇਜ਼ ਨੂੰ ਪਰਿੰਟ ਉੱਤੇ ਪਾਬੰਦੀ ਹੈ।"
 
-#: part/part.cpp:3607
+#: part/part.cpp:3606
 #, kde-format
 msgid ""
 "Could not print the document. Unknown error. Please report to bugs.kde.org"
-msgstr "ਡੌਕੂਮੈਂਟ ਪਰਿੰਟ ਨਹੀਂ ਜਾ ਸਕਦਾ ਹੈ। ਅਣਪਛਾਤੀ ਗਲਤੀ। bugs.kde.org ਤੇ ਜਾਣਕਾਰੀ ਦਿਓ ਜੀ।"
+msgstr ""
+"ਦਸਤਾਵੇਜ਼ ਪਰਿੰਟ ਨਹੀਂ ਜਾ ਸਕਦਾ ਹੈ। ਅਣਪਛਾਤੀ ਗਲਤੀ। bugs.kde.org ਤੇ ਜਾਣਕਾਰੀ ਦਿਓ ਜੀ।"
 
-#: part/part.cpp:3609
+#: part/part.cpp:3608
 #, kde-format
 msgid ""
 "Could not print the document. Detailed error is \"%1\". Please report to "
 "bugs.kde.org"
 msgstr ""
-"ਡੌਕੂਮੈਂਟ ਪਰਿੰਟ ਨਹੀਂ ਜਾ ਸਕਦਾ ਹੈ। ਵੇਰਵੇ ਸਮੇਤ ਗਲਤੀ \"%1\" ਹੈ। bugs.kde.org ਤੇ ਜਾਣਕਾਰੀ ਦਿਓ "
+"ਦਸਤਾਵੇਜ਼ ਪਰਿੰਟ ਨਹੀਂ ਜਾ ਸਕਦਾ ਹੈ। ਵੇਰਵੇ ਸਮੇਤ ਗਲਤੀ \"%1\" ਹੈ। bugs.kde.org ਤੇ ਜਾਣਕਾਰੀ ਦਿਓ "
 "ਜੀ।"
 
-#: part/part.cpp:3689
+#: part/part.cpp:3697
 #, kde-format
 msgid "Go to the place you were before"
 msgstr "ਆਪਣੀ ਪਿਛਲੀ ਥਾਂ ਉੱਤੇ ਜਾਓ"
 
-#: part/part.cpp:3693
+#: part/part.cpp:3701
 #, kde-format
 msgid "Go to the place you were after"
 msgstr "ਆਪਣੀ ਅਗਲੀ ਥਾਂ ਉੱਤੇ ਜਾਓ"
 
-#: part/part.cpp:3718
+#: part/part.cpp:3726
 #, kde-format
 msgid ""
 "<qt><strong>File Error!</strong> Could not create temporary file "
@@ -4777,7 +4888,7 @@ msgstr ""
 "<qt><strong>ਫਾਇਲ ਗਲਤੀ</strong> ਆਰਜ਼ੀ ਫਾਇਲ <nobr><strong>%1</strong></nobr> "
 "ਬਣਾਈ ਨਹੀਂ ਜਾ ਸਕੀ ਹੈ।</qt>"
 
-#: part/part.cpp:3730
+#: part/part.cpp:3738
 #, kde-format
 msgid ""
 "<qt><strong>File Error!</strong> Could not open the file <nobr><strong>%1</"
@@ -4786,24 +4897,20 @@ msgstr ""
 "<qt><strong>ਫਾਇਲ ਗਲਤੀ!</strong> ਅਣ-ਕੰਪਰੈੱਸ ਕਰਨ ਲਈ <nobr><strong>%1</strong></"
 "nobr> ਫਾਇਲ ਖੋਲ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ ਹੈ। ਇਹ ਫਾਇਲ ਲੋਡ ਨਹੀਂ ਹੋਵੇਗੀ।</qt>"
 
-#: part/part.cpp:3734
-#, fuzzy, kde-format
-#| msgid ""
-#| "<qt>This error typically occurs if you do not have enough permissions to "
-#| "read the file. You can check ownership and permissions if you right-click "
-#| "on the file in the Dolphin file manager and then choose the 'Properties' "
-#| "tab.</qt>"
+#: part/part.cpp:3742
+#, kde-format
 msgid ""
 "<qt>This error typically occurs if you do not have enough permissions to "
 "read the file. You can check ownership and permissions if you right-click on "
 "the file in the Dolphin file manager, then choose the 'Properties' option, "
 "and select 'Permissions' tab in the opened window.</qt>"
 msgstr ""
-"<qt>ਇਹ ਕਿਸਮ ਦੀ ਗਲਤੀ ਅਕਸਰ ਆਉਂਦੀ ਹੈ, ਜਦੋਂ ਤੁਹਾਡੇ ਕੋਲ ਫਾਇਲ ਪੜ੍ਹਨ ਲਈ ਲੋੜੀਦੇ ਅਧਿਕਾਰ ਨਹੀਂ ਹੁੰਦੇ "
-"ਹਨ। ਤੁਸੀਂ ਮਲਕੀਅਤ ਅਤੇ ਅਧਿਕਾਰਾਂ ਨੂੰ ਚੈੱਕ ਕਰ ਸਕਦੇ ਹੋ, ਜੇ ਤੁਹਾਡੇ ਕੋਲ ਡਾਲਫਿਨ ਫਾਇਲ ਮੈਨੇਜਰ ਹੈ ਤਾਂ ਇਸ "
-"ਉੱਤੇ ਸੱਜੇ ਕਲਿੱਕ ਕਰੋ ਅਤੇ ਵਿਸ਼ੇਸ਼ਤਾ ਟੈਬ ਚੁਣੋ।</qt>"
+"<qt>ਇਹ ਕਿਸਮ ਦੀ ਗਲਤੀ ਅਕਸਰ ਆਉਂਦੀ ਹੈ, ਜਦੋਂ ਤੁਹਾਡੇ ਕੋਲ ਫਾਇਲ ਪੜ੍ਹਨ ਲਈ ਲੋੜੀਦੀਆਂ ਇਜਾਜ਼ਤਾਂ ਨਹੀਂ "
+"ਹੁੰਦੀਆਂ ਹਨ। ਤੁਸੀਂ ਮਲਕੀਅਤ ਅਤੇ ਅਧਿਕਾਰਾਂ ਨੂੰ ਚੈੱਕ ਕਰ ਸਕਦੇ ਹੋ, ਜੇ ਤੁਹਾਡੇ ਕੋਲ ਡਾਲਫਿਨ ਫਾਇਲ ਮੈਨੇਜਰ ਹੈ "
+"ਤਾਂ ਇਸ ਉੱਤੇ ਸੱਜੇ ਕਲਿੱਕ ਕਰੋ ਅਤੇ 'ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ' ਚੋਣ ਕਰੋ ਅਤੇ ਖੁੱਲ੍ਹੀ ਹੋਈ ਵਿੰਡੋ ਵਿੱਚ 'ਇਜਾਜ਼ਤਾਂ' ਟੈਬ ਨੂੰ ਚੁਣੋ</"
+"qt>"
 
-#: part/part.cpp:3756
+#: part/part.cpp:3764
 #, kde-format
 msgid ""
 "<qt><strong>File Error!</strong> Could not uncompress the file <nobr><strong>"
@@ -4812,7 +4919,7 @@ msgstr ""
 "<qt><strong>ਫਾਇਲ ਗਲਤੀ!</strong> ਫਾਇਲ <nobr><strong>%1</strong></nobr> ਅਣ-"
 "ਕੰਪਰੈੱਸ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕੀ। ਇਹ ਫਾਇਲ ਲੋਡ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕੇਗੀ।</qt>"
 
-#: part/part.cpp:3760
+#: part/part.cpp:3768
 #, kde-format
 msgid ""
 "<qt>This error typically occurs if the file is corrupt. If you want to be "
@@ -4821,30 +4928,30 @@ msgstr ""
 "<qt>ਇਹ ਗਲਤੀ ਅਕਸਰ ਤਾਂ ਆਉਂਦੀ ਹੈ, ਜੇ ਫਾਇਲ ਖਰਾਬ ਹੋਵੇ। ਜੇ ਤੁਸੀਂ ਪੱਕਾ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ ਤਾਂ ਫਾਇਲ ਨੂੰ "
 "ਕਮਾਂਡ-ਲਾਈਨ ਟੂਲ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਡੀਕੰਪਰੈੱਸ ਕਰਨ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</qt>"
 
-#: part/part.cpp:3786
+#: part/part.cpp:3794
 #, kde-format
 msgid "No Bookmarks"
 msgstr "ਕੋਈ ਬੁੱਕਮਾਰਕ ਨਹੀਂ"
 
-#: part/part.cpp:3857
+#: part/part.cpp:3865
 #, kde-format
 msgid "There was a problem sharing the document: %1"
-msgstr "ਡੌਕੂਮੈਂਟ ਸਾਂਝਾ ਕਰਨ ਦੌਰਾਨ ਸਮੱਸਿਆ ਆਈ ਹੈ: %1"
+msgstr "ਦਸਤਾਵੇਜ਼ ਸਾਂਝਾ ਕਰਨ ਦੌਰਾਨ ਸਮੱਸਿਆ ਆਈ ਹੈ: %1"
 
-#: part/part.cpp:3857 part/part.cpp:3863
+#: part/part.cpp:3865 part/part.cpp:3871
 #, kde-format
 msgid "Share"
 msgstr "ਸਾਂਝਾ ਕਰੋ"
 
-#: part/part.cpp:3861
+#: part/part.cpp:3869
 #, kde-format
 msgid "Document shared successfully"
-msgstr "ਡੌਕੂਮੈਂਟ ਕਾਮਯਾਬੀ ਨਾਲ ਸਾਂਝਾ ਕੀਤਾ"
+msgstr "ਦਸਤਾਵੇਜ਼ ਕਾਮਯਾਬੀ ਨਾਲ ਸਾਂਝਾ ਕੀਤਾ"
 
-#: part/part.cpp:3863
+#: part/part.cpp:3871
 #, kde-format
 msgid "You can find the shared document at: <a href=\"%1\">%1</a>"
-msgstr ""
+msgstr "ਸਾਂਝਾ ਕੀਤਾ ਦਸਤਾਵੇਜ਼ ਤੁਸੀਂ ਇੱਥੇ ਲੱਭ ਸਕਦੇ ਹੋ: <a href=\"%1\">%1</a>"
 
 #. i18n: ectx: Menu (edit)
 #: part/part.rc:19
@@ -4871,22 +4978,22 @@ msgid "&Tools"
 msgstr "ਟੂਲ(&T)"
 
 #. i18n: ectx: ToolBar (mainToolBar)
-#: part/part.rc:101 shell/shell.rc:24
+#: part/part.rc:102 shell/shell.rc:24
 #, kde-format
 msgid "Main Toolbar"
 msgstr "ਮੁੱਖ ਟੂਲਬਾਰ"
 
 #. i18n: ectx: ToolBar (annotationToolBar)
-#: part/part.rc:122
+#: part/part.rc:123
 #, kde-format
 msgid "Annotation Toolbar"
-msgstr "ਟਿੱਪਣੀ ਟੂਲਬਾਰ"
+msgstr "ਵਿਆਖਿਆ ਟੂਲਬਾਰ"
 
 #. i18n: ectx: ToolBar (quickAnnotationToolBar)
-#: part/part.rc:146
+#: part/part.rc:147
 #, kde-format
 msgid "Quick Annotation Toolbar"
-msgstr "ਫ਼ੌਰੀ ਟਿੱਪਣੀ ਟੂਲਬਾਰ"
+msgstr "ਫ਼ੌਰੀ ਵਿਆਖਿਆ ਟੂਲਬਾਰ"
 
 #: part/preferencesdialog.cpp:41
 #, kde-format
@@ -4931,7 +5038,7 @@ msgstr "ਪਰਿਜ਼ੈੱਨਟੇਸ਼ਨ ਮੋਡ ਲਈ ਚੋਣਾਂ
 #: part/preferencesdialog.cpp:50
 #, kde-format
 msgid "Annotation Options"
-msgstr "ਟਿੱਪਣੀ ਚੋਣਾਂ"
+msgstr "ਵਿਆਖਿਆ ਚੋਣਾਂ"
 
 #: part/preferencesdialog.cpp:53 part/preferencesdialog.cpp:59
 #, kde-format
@@ -4959,56 +5066,56 @@ msgstr ""
 msgid "Find Next"
 msgstr "ਅੱਗੇ ਖੋਜ"
 
-#: part/presentationwidget.cpp:167
+#: part/presentationwidget.cpp:174
 #, kde-format
 msgctxt "[document title/filename] – Presentation"
 msgid "%1 – Presentation"
-msgstr "%1 - ਪਰਿਜ਼ੈੱਨਟੇਸ਼ਨ"
+msgstr "%1 – ਪਰਿਜ਼ੈੱਨਟੇਸ਼ਨ"
 
-#: part/presentationwidget.cpp:221
+#: part/presentationwidget.cpp:228
 #, kde-format
 msgid "Switch Screen"
 msgstr "ਸਕਰੀਨ ਸਵਿੱਚ"
 
-#: part/presentationwidget.cpp:226
+#: part/presentationwidget.cpp:233
 #, kde-format
 msgctxt "%1 is the screen number (0, 1, ...)"
 msgid "Screen %1"
 msgstr "%1 ਸਕਰੀਨ"
 
-#: part/presentationwidget.cpp:233
+#: part/presentationwidget.cpp:240
 #, kde-format
 msgid "Exit Presentation Mode"
 msgstr "ਪਰਿਜ਼ੈੱਨਟੇਸ਼ਨ ਮੋਡ ਬੰਦ ਕਰੋ"
 
-#: part/presentationwidget.cpp:367
+#: part/presentationwidget.cpp:373
 #, kde-format
 msgid "Title: %1"
 msgstr "ਟਾਈਟਲ: %1"
 
-#: part/presentationwidget.cpp:372
+#: part/presentationwidget.cpp:378
 #, kde-format
 msgid "Pages: %1"
-msgstr "ਪੇਜ਼: %1"
+msgstr "ਸਫ਼ੇ: %1"
 
-#: part/presentationwidget.cpp:373
+#: part/presentationwidget.cpp:379
 #, kde-format
 msgid "Click to begin"
 msgstr "ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਦੱਬੋ"
 
-#: part/presentationwidget.cpp:515
+#: part/presentationwidget.cpp:521
 #, kde-format
 msgctxt "For Presentation"
 msgid "Pause"
 msgstr "ਵਿਰਾਮ"
 
-#: part/presentationwidget.cpp:518
+#: part/presentationwidget.cpp:524
 #, kde-format
 msgctxt "For Presentation"
 msgid "Play"
 msgstr "ਚਲਾਓ"
 
-#: part/presentationwidget.cpp:1619
+#: part/presentationwidget.cpp:1622
 #, kde-format
 msgid ""
 "There are two ways of exiting presentation mode, you can press either ESC "
@@ -5019,13 +5126,13 @@ msgstr ""
 "ਬਟਨ ਨੂੰ ਕਲਿੱਕ ਕਰ ਸਕਦੇ ਹੋ, ਜੋ ਕਿ ਵਿਖਾਈ ਦਿੰਦਾ ਹੈ, ਜਦੋਂ ਤੁਸੀਂ ਉੱਤੇ ਸੱਜੇ ਕੋਨੇ ਵਿੱਚ ਮਾਊਂਸ ਲੈ ਕੇ ਜਾਂਦੇ ਹੋ। "
 "ਬੇਸ਼ੱਕ ਤੁਸੀਂ ਵਿੰਡੋਜ਼ ਦੇ ਵਿੱਚ ਵੀ ਜਾ ਸਕਦੇ ਹੋ (ਡਿਫਾਲਟ Alt+TAB)"
 
-#: part/presentationwidget.cpp:1701
+#: part/presentationwidget.cpp:1718
 #, kde-format
 msgctxt ""
 "Reason for inhibiting the screensaver activation, when the presentation mode "
 "is active"
 msgid "Giving a presentation"
-msgstr "ਇੱਕ ਪਰਿਜ਼ੈੱਨਟੇਸ਼ਨ ਦਿਓ"
+msgstr "ਪਰਿਜ਼ੈੱਨਟੇਸ਼ਨ ਦਿੱਤੀ ਜਾ ਰਹੀ ਹੈ"
 
 #: part/propertiesdialog.cpp:49
 #, kde-format
@@ -5061,7 +5168,7 @@ msgstr "ਫੋਂਟ ਜਾਣਕਾਰੀ ਪੜ੍ਹੀ ਜਾ ਰਹੀ ਹ�
 #: part/propertiesdialog.cpp:158
 #, kde-format
 msgid "&Page Sizes"
-msgstr "ਪੇਜ਼ ਸਾਈਜ਼(&P)"
+msgstr "ਸਫ਼ਾ ਆਕਾਰ(&P)"
 
 #: part/propertiesdialog.cpp:225
 #, kde-format
@@ -5083,7 +5190,7 @@ msgstr "ਟਾਇਪ 1C"
 #, kde-format
 msgctxt "OT means OpenType"
 msgid "Type 1C (OT)"
-msgstr "Type 1C (OT)"
+msgstr "ਟਾਇਪ 1C (OT)"
 
 #: part/propertiesdialog.cpp:282
 #, kde-format
@@ -5099,7 +5206,7 @@ msgstr "ਟਰੂ-ਟਾਇਪ"
 #, kde-format
 msgctxt "OT means OpenType"
 msgid "TrueType (OT)"
-msgstr "TrueType (OT)"
+msgstr "ਟਰੂ-ਟਾਇਪ (OT)"
 
 #: part/propertiesdialog.cpp:291
 #, kde-format
@@ -5109,7 +5216,7 @@ msgstr "CID ਟਾਇਪ 0"
 #: part/propertiesdialog.cpp:294
 #, kde-format
 msgid "CID Type 0C"
-msgstr "CID Type 0C"
+msgstr "CID ਟਾਇਪ 0C"
 
 #: part/propertiesdialog.cpp:297
 #, kde-format
@@ -5120,13 +5227,13 @@ msgstr "CID ਟਾਇਪ 0C (OT)"
 #: part/propertiesdialog.cpp:300
 #, kde-format
 msgid "CID TrueType"
-msgstr "CID TrueType"
+msgstr "CID ਟਰੂ-ਟਾਇਪ"
 
 #: part/propertiesdialog.cpp:303
 #, kde-format
 msgctxt "OT means OpenType"
 msgid "CID TrueType (OT)"
-msgstr "CID TrueType (OT)"
+msgstr "CID ਟਰੂ-ਟਾਇਪ (OT)"
 
 #: part/propertiesdialog.cpp:306
 #, kde-format
@@ -5157,7 +5264,7 @@ msgstr "ਅਣਜਾਣ"
 #: part/propertiesdialog.cpp:331
 #, kde-format
 msgid "Embedded (subset)"
-msgstr "ਇੰਬੈੱਡ ਕੀਤਾ (ਸਬ-ਸੈੱਟ)"
+msgstr "ਇਮਬੈੱਡ ਕੀਤਾ (ਸਬ-ਸੈੱਟ)"
 
 #: part/propertiesdialog.cpp:334
 #, kde-format
@@ -5191,40 +5298,40 @@ msgctxt "font name not available (empty)"
 msgid "[n/a]"
 msgstr "[n/a]"
 
-#: part/propertiesdialog.cpp:386
+#: part/propertiesdialog.cpp:385
 #, kde-format
 msgid "Unknown font"
 msgstr "ਅਣਜਾਣ ਫੋਂਟ"
 
-#: part/propertiesdialog.cpp:392
+#: part/propertiesdialog.cpp:391
 #, kde-format
 msgid "Embedded: %1"
-msgstr "ਈਮਬੈੱਡ: %1"
+msgstr "ਇਮਬੈੱਡ: %1"
 
-#: part/propertiesdialog.cpp:426
+#: part/propertiesdialog.cpp:424
 #, kde-format
 msgid "Name"
 msgstr "ਨਾਂ"
 
-#: part/propertiesdialog.cpp:429
+#: part/propertiesdialog.cpp:427
 #, kde-format
 msgid "Type"
 msgstr "ਟਾਇਪ"
 
-#: part/propertiesdialog.cpp:432
+#: part/propertiesdialog.cpp:430
 #, kde-format
 msgid "File"
 msgstr "ਫਾਇਲ"
 
-#: part/propertiesdialog.cpp:500
+#: part/propertiesdialog.cpp:498
 #, kde-format
 msgid "Page"
-msgstr "ਪੇਜ਼"
+msgstr "ਸਫ਼ਾ"
 
-#: part/propertiesdialog.cpp:503
+#: part/propertiesdialog.cpp:501
 #, kde-format
 msgid "Size"
-msgstr "ਸਾਈਜ਼"
+msgstr "ਆਕਾਰ"
 
 #: part/revisionviewer.cpp:41
 #, kde-format
@@ -5232,10 +5339,9 @@ msgid "Revision Preview"
 msgstr "ਰੀਵਿਜ਼ਨ ਝਲਕ"
 
 #: part/revisionviewer.cpp:53
-#, fuzzy, kde-format
-#| msgid "Where do you want to save %1?"
+#, kde-format
 msgid "Where do you want to save this revision?"
-msgstr "ਤੁਸੀਂ %1 ਨੂੰ ਕਿੱਥੇ ਸੰਭਾਲਣਾ ਚਾਹੁੰਦੇ ਹੋ?"
+msgstr "ਤੁਸੀਂ ਇਸ ਰੀਵਿਜ਼ ਨੂੰ ਕਿੱਥੇ ਸੰਭਾਲਣਾ ਚਾਹੁੰਦੇ ਹੋ?"
 
 #: part/revisionviewer.cpp:56
 #, kde-format
@@ -5243,57 +5349,75 @@ msgid "Could not save file %1."
 msgstr "%1 ਫਾਇਲ ਸੰਭਾਲੀ ਨਹੀਂ ਜਾ ਸਕੀ।"
 
 #: part/revisionviewer.cpp:75
-#, fuzzy, kde-format
-#| msgid "Could not open %1. Reason: %2"
+#, kde-format
 msgid "Could not view revision."
-msgstr "%1 ਖੋਲ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਕਾਰਨ: %2"
+msgstr "ਰੀਵਿਜ਼ ਨੂੰ ਵੇਖਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।"
 
-#: part/searchwidget.cpp:38
+#: part/searchwidget.cpp:39
 #, kde-format
 msgid "Enter at least 3 letters to filter pages"
-msgstr "ਫਿਲਟਰ ਪੇਜ਼ ਲਈ ਘੱਟੋ-ਘੱਟ 3 ਅੱਖਰ ਦਿਓ"
+msgstr "ਫਿਲਟਰ ਸਫ਼ੇ ਲਈ ਘੱਟੋ-ਘੱਟ 3 ਅੱਖਰ ਦਿਓ"
 
-#: part/searchwidget.cpp:48
+#: part/searchwidget.cpp:49
 #, kde-format
 msgid "Case Sensitive"
 msgstr "ਅੱਖਰ ਸੰਵੇਦਨਸ਼ੀਲ"
 
-#: part/searchwidget.cpp:50
+#: part/searchwidget.cpp:51
 #, kde-format
 msgid "Match Phrase"
 msgstr "ਪ੍ਹੈਰਾ ਮਿਲਾਓ"
 
-#: part/searchwidget.cpp:51
+#: part/searchwidget.cpp:52
 #, kde-format
 msgid "Match All Words"
 msgstr "ਸਭ ਸ਼ਬਦ ਮਿਲਾਓ"
 
-#: part/searchwidget.cpp:52
+#: part/searchwidget.cpp:53
 #, kde-format
 msgid "Match Any Word"
 msgstr "ਕੋਈ ਸ਼ਬਦ ਮਿਲਾਓ"
 
-#: part/searchwidget.cpp:71
+#: part/searchwidget.cpp:72
 #, kde-format
 msgid "Filter Options"
 msgstr "ਫਿਲਟਰ ਚੋਣ"
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, SelectCertificateDialog)
 #: part/selectcertificatedialog.ui:14
-#, fuzzy, kde-format
-#| msgid "Certificates:"
+#, kde-format
 msgid "Certificates"
-msgstr "ਸਰਟੀਫਿਕੇਟ:"
+msgstr "ਸਰਟੀਫਿਕੇਟ"
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: part/selectcertificatedialog.ui:20
-#, fuzzy, kde-format
-#| msgid "Select certificate to sign with"
+#, kde-format
 msgid "Select certificate to sign with:"
-msgstr "ਇਸ ਨਾਲ ਦਸਤਖਤ ਕਰਨ ਲਈ ਸਰਟੀਫਿਕੇਟ ਚੁਣੋ"
+msgstr "ਦਸਤਖਤ ਕਰਨ ਲਈ ਸਰਟੀਫਿਕੇਟ ਚੁਣੋ:"
+
+#. i18n: ectx: property (text), widget (QRadioButton, allCertificateOption)
+#: part/selectcertificatedialog.ui:29
+#, fuzzy, kde-format
+#| msgid "Allow"
+msgid "All"
+msgstr "ਮਨਜ਼ੂਰ"
+
+#. i18n: ectx: property (text), widget (QRadioButton, qesCertificates)
+#: part/selectcertificatedialog.ui:39
+#, fuzzy, kde-format
+#| msgid "Certificates"
+msgid "Only QES certificates"
+msgstr "ਸਰਟੀਫਿਕੇਟ"
+
+#. i18n: ectx: property (text), widget (QRadioButton, pgpOption)
+#: part/selectcertificatedialog.ui:46
+#, kde-format
+msgctxt "@option:radio"
+msgid "Only PGP keys"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, reasonLabel)
-#: part/selectcertificatedialog.ui:42 part/signaturepropertiesdialog.cpp:66
+#: part/selectcertificatedialog.ui:70 part/signaturepropertiesdialog.cpp:76
 #, kde-format
 msgid "Reason:"
 msgstr "ਕਾਰਨ:"
@@ -5301,74 +5425,66 @@ msgstr "ਕਾਰਨ:"
 #. i18n: ectx: property (placeholderText), widget (QLineEdit, reasonInput)
 #. i18n: ectx: property (placeholderText), widget (QLineEdit, locationInput)
 #. i18n: ectx: property (placeholderText), widget (QLineEdit, backgroundInput)
-#: part/selectcertificatedialog.ui:49 part/selectcertificatedialog.ui:66
-#: part/selectcertificatedialog.ui:85
-#, fuzzy, kde-format
-#| msgid "Options"
+#: part/selectcertificatedialog.ui:77 part/selectcertificatedialog.ui:94
+#: part/selectcertificatedialog.ui:113
+#, kde-format
 msgid "optional"
-msgstr "ਚੋਣ"
+msgstr "ਚੋਣਵਾਂ"
 
 #. i18n: ectx: property (text), widget (QLabel, locationLabel)
-#: part/selectcertificatedialog.ui:59 part/signaturepropertiesdialog.cpp:68
+#: part/selectcertificatedialog.ui:87 part/signaturepropertiesdialog.cpp:78
 #, kde-format
 msgid "Location:"
 msgstr "ਟਿਕਾਣਾ:"
 
 #. i18n: ectx: property (text), widget (QLabel, backgroundLabel)
-#: part/selectcertificatedialog.ui:76
-#, fuzzy, kde-format
-#| msgctxt "@label:chooser Config dialog, presentation page"
-#| msgid "Background color:"
+#: part/selectcertificatedialog.ui:104
+#, kde-format
 msgid "Background:"
-msgstr "ਬੈਕਗਰਾਊਂਡ ਰੰਗ:"
+msgstr "ਬੈਕਗਰਾਊਂਡ:"
 
 #. i18n: ectx: property (text), widget (QPushButton, backgroundButton)
-#: part/selectcertificatedialog.ui:95
+#: part/selectcertificatedialog.ui:123
 #, kde-format
 msgid "Choose..."
-msgstr ""
+msgstr "...ਚੁਣੋ"
 
 #. i18n: ectx: property (text), widget (QLabel, recentLabel)
-#: part/selectcertificatedialog.ui:107
-#, fuzzy, kde-format
-#| msgid "Background color:"
+#: part/selectcertificatedialog.ui:135
+#, kde-format
 msgid "Recent backgrounds:"
-msgstr "ਬੈਕਗਰਾਊਂਡ ਰੰਗ:"
+msgstr "ਸੱਜਰੇ ਬੈਕਗਰਾਊਂਡ:"
 
-#: part/side_reviews.cpp:65
-#, fuzzy, kde-format
-#| msgid ""
-#| "<div align=center><h3>No annotations</h3>To create new annotations press "
-#| "F6 or select <i>Tools -&gt; Review</i> from the menu.</div>"
+#: part/side_reviews.cpp:66
+#, kde-format
 msgid ""
 "<div align=center><h3>No annotations</h3>To create new annotations press F6 "
 "or select <i>Tools -&gt; Annotations</i> from the menu.</div>"
 msgstr ""
 "<div align=center><h3>ਕੋਈ ਵਿਆਖਿਆ ਨਹੀਂ</h3>ਨਵੀਂ ਵਿਆਖਿਆ ਬਣਾਉਣ ਲਈ, F6 ਦੱਬੋ ਜਾਂ ਮੇਨੂ ਤੋਂ "
-"<i>ਟੂਲ -&gt;ਪੜਤਾਲ</i> ਚੁਣੋ।</div>"
-
-#: part/side_reviews.cpp:137
-#, kde-format
-msgid "Group by Page"
-msgstr "ਪੇਜ਼ ਰਾਹੀਂ ਗਰੁੱਪ"
+"<i>ਟੂਲ -&gt;ਵਿਆਖਿਆ</i> ਚੁਣੋ।</div>"
 
 #: part/side_reviews.cpp:142
+#, kde-format
+msgid "Group by Page"
+msgstr "ਸਫੇ ਰਾਹੀਂ ਗਰੁੱਪ"
+
+#: part/side_reviews.cpp:147
 #, kde-format
 msgid "Group by Author"
 msgstr "ਲੇਖਕ ਰਾਹੀਂ ਗਰੁੱਪ"
 
-#: part/side_reviews.cpp:150
-#, fuzzy, kde-format
-#| msgid "Show reviews for current page only"
+#: part/side_reviews.cpp:155
+#, kde-format
 msgid "Show annotations for current page only"
-msgstr "ਸਿਰਫ਼ ਮੌਜੂਦਾ ਪੇਜ਼ ਲਈ ਹੀ ਰੀਵਿਊ ਵੇਖੋ"
+msgstr "ਸਿਰਫ਼ ਮੌਜੂਦਾ ਸਫ਼ੇ ਲਈ ਹੀ ਵਿਆਖਿਆ ਵੇਖੋ"
 
-#: part/side_reviews.cpp:160
+#: part/side_reviews.cpp:165
 #, kde-format
 msgid "Expand all elements"
 msgstr "ਸਭ ਭਾਗਾਂ ਨੂੰ ਫੈਲਾਓ"
 
-#: part/side_reviews.cpp:162
+#: part/side_reviews.cpp:167
 #, kde-format
 msgid "Collapse all elements"
 msgstr "ਸਾਰੇ ਭਾਗ ਸਮੇਟੋ"
@@ -5378,121 +5494,132 @@ msgstr "ਸਾਰੇ ਭਾਗ ਸਮੇਟੋ"
 msgid "Properties"
 msgstr "ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ"
 
-#: part/signaturepartutils.cpp:302
-#, fuzzy, kde-format
-#| msgid "Pages: %1"
+#: part/signaturepartutils.cpp:175
+#, kde-format
 msgctxt "file types in a file open dialog"
 msgid "Images (%1)"
-msgstr "ਪੇਜ਼: %1"
+msgstr "ਚਿੱਤਰ (%1)"
 
-#: part/signaturepartutils.cpp:303
-#, fuzzy, kde-format
-#| msgid "Enable &background generation"
+#: part/signaturepartutils.cpp:176
+#, kde-format
 msgid "Select background image"
-msgstr "ਬੈਕਗਰਾਊਂਡ ਨਿਰਮਾਣ ਯੋਗ(&b)"
+msgstr "ਬੈਕਗਰਾਊਂਡ ਚਿੱਤਰ ਚੁਣੋ"
 
-#: part/signaturepartutils.cpp:308
+#: part/signaturepartutils.cpp:181
 #, kde-format
 msgid "Forget image"
-msgstr ""
+msgstr "ਚਿੱਤਰ ਭੁੱਲ ਜਾਓ"
 
-#: part/signaturepartutils.cpp:309
+#: part/signaturepartutils.cpp:182
 #, kde-format
 msgid "Forget all images"
-msgstr ""
+msgstr "ਸਾਰੇ ਚਿੱਤਰ ਭੁੱਲ ਜਾਓ"
 
-#: part/signaturepartutils.cpp:350
+#: part/signaturepartutils.cpp:224
 #, kde-format
 msgid "Enter password (if any) to unlock certificate: %1"
 msgstr "ਸਰਟੀਫਿਕੇਟ ਅਣ-ਲਾਕ ਕਰਨ ਲਈ ਪਾਸਵਰਡ (ਜੇ ਕੋਈ ਹੈ ਤਾਂ) ਦਿਓ: %1"
 
-#: part/signaturepartutils.cpp:352
+#: part/signaturepartutils.cpp:226
 #, kde-format
 msgid "Enter certificate password"
 msgstr "ਸਰਟੀਫਿਕੇਟ ਦਾ ਪਾਸਵਰਡ ਦਿਓ"
 
-#: part/signaturepartutils.cpp:365
-#, fuzzy, kde-format
-#| msgid "Document Password"
+#: part/signaturepartutils.cpp:239
+#, kde-format
 msgid "Enter document password"
-msgstr "ਡੌਕੂਮੈਂਟ ਪਾਸਵਰਡ"
+msgstr "ਦਸਤਾਵੇਜ਼ ਦਾ ਪਾਸਵਰਡ ਦਿਓ"
 
-#: part/signaturepartutils.cpp:385
+#: part/signaturepartutils.cpp:262
 #, kde-format
 msgid "Save Signed File As"
 msgstr "ਦਸਤਖਤ ਕੀਤੀ ਫਾਇਲ ਇੰਝ ਸੰਭਾਲੋ"
 
-#: part/signaturepartutils.h:63
-#, kde-format
+#: part/signaturepartutils.h:62
+#, fuzzy, kde-format
+#| msgctxt ""
+#| "Used when suggesting a new name for a digitally signed file. %1 is the "
+#| "old file name and %2 it's extension"
+#| msgid "%1_signed.%2"
 msgctxt ""
 "Used when suggesting a new name for a digitally signed file. %1 is the old "
-"file name and %2 it's extension"
+"file name and %2 its extension"
 msgid "%1_signed.%2"
 msgstr "%1_ਦਸਤਖਤ.%2"
 
-#: part/signaturepropertiesdialog.cpp:53
+#: part/signaturepropertiesdialog.cpp:61
 #, kde-format
 msgid "Validity Status"
 msgstr "ਵੈਧਤਾ ਸਥਿਤੀ"
 
-#: part/signaturepropertiesdialog.cpp:56
+#: part/signaturepropertiesdialog.cpp:64
 #, kde-format
 msgid "Signature Validity:"
 msgstr "ਦਸਤਖਤ ਵੈਧਤਾ:"
 
-#: part/signaturepropertiesdialog.cpp:57
+#: part/signaturepropertiesdialog.cpp:65
 #, kde-format
 msgid "Document Modifications:"
-msgstr "ਡੌਕੂਮੈਂਟ ਸੋਧਾਂ:"
+msgstr "ਦਸਤਾਵੇਜ਼ ਸੋਧਾਂ:"
 
-#: part/signaturepropertiesdialog.cpp:60
+#: part/signaturepropertiesdialog.cpp:68
 #, kde-format
 msgid "Additional Information"
 msgstr "ਹੋਰ ਜਾਣਕਾਰੀ"
 
-#: part/signaturepropertiesdialog.cpp:63
+#: part/signaturepropertiesdialog.cpp:71
 #, kde-format
 msgid "Signed By:"
 msgstr "ਇਸ ਵਲੋਂ ਦਸਤਖ਼ਤ ਕੀਤੇ:"
 
-#: part/signaturepropertiesdialog.cpp:64
+#: part/signaturepropertiesdialog.cpp:72
 #, kde-format
 msgid "Signing Time:"
 msgstr "ਦਸਤਖ਼ਤ ਦਾ ਵੇਲਾ: "
 
-#: part/signaturepropertiesdialog.cpp:78
+#: part/signaturepropertiesdialog.cpp:88
 #, kde-format
 msgid "Document Version"
-msgstr "ਡੌਕੂਮੈਂਟ ਵਰਜ਼ਨ"
+msgstr "ਦਸਤਾਵੇਜ਼ ਵਰਜ਼ਨ"
 
-#: part/signaturepropertiesdialog.cpp:81
+#: part/signaturepropertiesdialog.cpp:91
 #, kde-format
 msgctxt "Document Revision <current> of <total>"
 msgid "Document Revision %1 of %2"
-msgstr "%2 ਵਿੱਚੋਂ %1 ਡੌਕੂਮੈਂਟ ਰੀਵਿਜ਼ਨ"
+msgstr "%2 ਵਿੱਚੋਂ %1 ਦਸਤਾਵੇਜ਼ ਰੀਵਿਜ਼ਨ"
 
-#: part/signaturepropertiesdialog.cpp:83
+#: part/signaturepropertiesdialog.cpp:93
 #, kde-format
 msgid "View Signed Version..."
 msgstr "ਦਸਤਖਤ ਕੀਤਾ ਵਰਜ਼ਨ ਵੇਖੋ..."
 
-#: part/signaturepropertiesdialog.cpp:90
+#: part/signaturepropertiesdialog.cpp:100
 #, kde-format
 msgid "View Certificate..."
 msgstr "...ਸਰਟੀਫਿਕੇਟ ਵੇਖੋ"
 
-#: part/signaturepropertiesdialog.cpp:92
-#, fuzzy, kde-format
-#| msgid "View Certificate..."
+#: part/signaturepropertiesdialog.cpp:102
+#, kde-format
 msgid "View in Certificate Manager"
-msgstr "...ਸਰਟੀਫਿਕੇਟ ਵੇਖੋ"
+msgstr "ਸਰਟੀਫਿਕੇਟ ਮੈਨੇਜਰ ਵਿੱਚ ਵੇਖੋ"
 
-#: part/signaturepropertiesdialog.cpp:96
+#: part/signaturepropertiesdialog.cpp:106
 #, kde-format
 msgid "KDE Certificate Manager (kleopatra) not found"
+msgstr "KDE ਸਰਟੀਫਿਕੇਟ ਮੈਨੇਜਰ (kleopatra) ਨਹੀਂ ਲੱਭਿਆ"
+
+#: part/signingcertificatelistmodel.cpp:102
+#, kde-format
+msgctxt "Qualified electronic signature, see wikipedia"
+msgid "Qualified"
 msgstr ""
 
-#: part/thumbnaillist.cpp:1028
+#: part/signingcertificatelistmodel.cpp:105
+#, kde-format
+msgid "PGP"
+msgstr ""
+
+#: part/thumbnaillist.cpp:1017
 #, kde-format
 msgid "Show bookmarked pages only"
 msgstr "ਸਿਰਫ਼ ਬੁੱਕਮਾਰਕ ਸਫ਼ੇ ਹੀ ਵੇਖੋ"
@@ -5518,12 +5645,12 @@ msgstr "ਰੋਕੋ"
 #: part/videowidget.cpp:503
 #, kde-format
 msgid "Videos not supported in this okular"
-msgstr ""
+msgstr "ਵੀਡੀਓ ਇਸ ਓਕੁਲਾਰ ਵਿੱਚ ਸਹਾਇਕ ਨਹੀਂ ਹਨ"
 
 #: part/videowidget.cpp:507
 #, kde-format
 msgid "Videos not supported in this Okular"
-msgstr ""
+msgstr "ਵੀਡੀਓ ਇਸ ਓਕੁਲਾਰ ਵਿੱਚ ਸਹਾਇਕ ਨਹੀਂ ਹਨ"
 
 #: part/widgetconfigurationtoolsbase.cpp:28
 #, kde-format
@@ -5565,54 +5692,52 @@ msgstr ""
 msgid "Duplicated Name"
 msgstr "ਡੁਪਲੀਕੇਟ ਨਾਂ"
 
-#: shell/main.cpp:75
+#: shell/main.cpp:89
 #, kde-format
 msgid "Page of the document to be shown"
-msgstr "ਵੇਖਾਉਣ ਲਈ ਡੌਕੂਮੈਂਟ ਦੇ ਪੇਜ਼"
+msgstr "ਵੇਖਾਉਣ ਲਈ ਦਸਤਾਵੇਜ਼ ਦਾ ਸਫ਼ਾ"
 
-#: shell/main.cpp:76
+#: shell/main.cpp:90
 #, kde-format
 msgid "Start the document in presentation mode"
-msgstr "ਡੌਕੂਮੈਂਟ ਪਰਿਜ਼ੈੱਨਟੇਸ਼ਨ ਮੋਡ ਵਿੱਚ ਸਟਾਰਟ ਕਰੋ"
+msgstr "ਦਸਤਾਵੇਜ਼ ਪਰਿਜ਼ੈੱਨਟੇਸ਼ਨ ਮੋਡ ਵਿੱਚ ਸਟਾਰਟ ਕਰੋ"
 
-#: shell/main.cpp:77
+#: shell/main.cpp:91
 #, kde-format
 msgid "Start with print dialog"
 msgstr "ਪਰਿੰਟ ਡਾਈਲਾਗ ਨਾਲ ਸ਼ੁਰੂ"
 
-#: shell/main.cpp:78
-#, fuzzy, kde-format
-#| msgid "Start with print dialog"
+#: shell/main.cpp:92
+#, kde-format
 msgid "Start with print dialog and exit after printing"
-msgstr "ਪਰਿੰਟ ਡਾਈਲਾਗ ਨਾਲ ਸ਼ੁਰੂ"
+msgstr "ਪਰਿੰਟ ਡਾਈਲਾਗ ਨਾਲ ਸ਼ੁਰੂ ਅਤੇ ਪਰਿੰਟ ਕਰਨ ਦੇ ਬਾਅਦ ਬੰਦ ਕਰੋ"
 
-#: shell/main.cpp:79
+#: shell/main.cpp:93
 #, kde-format
 msgid "\"Unique instance\" control"
 msgstr "\"ਵਿੱਲਖਣ ਮੌਕਾ\" ਕੰਟਰੋਲ"
 
-#: shell/main.cpp:80
+#: shell/main.cpp:94
 #, kde-format
 msgid "Not raise window"
-msgstr "ਵਿੰਡੋ ਨਾਲ ਉਭਾਰੋ"
+msgstr "ਵਿੰਡੋ ਨੂੰ ਨਾ ਉਭਾਰੋ"
 
-#: shell/main.cpp:81
+#: shell/main.cpp:95
 #, kde-format
 msgid "Find a string on the text"
 msgstr ""
 
-#: shell/main.cpp:82
+#: shell/main.cpp:96
 #, kde-format
-msgid "sets the external editor command"
+msgid "Sets the external editor command"
 msgstr ""
 
-#: shell/main.cpp:83
-#, fuzzy, kde-format
-#| msgid "Document to open. Specify '-' to read from stdin."
+#: shell/main.cpp:97
+#, kde-format
 msgid "Documents to open. Specify '-' to read from stdin."
-msgstr "ਖੋਲ੍ਹਣ ਲਈ ਡੌਕੂਮੈਂਟ। stdin ਤੋਂ '-' ਨਾਲ ਦਿਉ।"
+msgstr "ਖੋਲ੍ਹਣ ਲਈ ਦਸਤਾਵੇਜ਼। stdin ਤੋਂ '-' ਨਾਲ ਦਿਉ।"
 
-#: shell/okular_main.cpp:60 shell/okular_main.cpp:157
+#: shell/okular_main.cpp:64 shell/okular_main.cpp:167
 #, kde-format
 msgid ""
 "You cannot set the editor command in an already running okular instance. "
@@ -5620,191 +5745,209 @@ msgid ""
 "supported when setting the editor command at the commandline.\n"
 msgstr ""
 
-#: shell/okular_main.cpp:173
+#: shell/okular_main.cpp:186
 #, kde-format
 msgid "Error: Can't open more than one document with the --unique switch"
-msgstr ""
+msgstr "ਗਲਤੀ: --unique ਸਵਿੱਚ ਨਾਲ ਇੱਕ ਤੋਂ ਵੱਧ ਦਸਤਾਵੇਜ਼ ਨੂੰ ਖੋਲ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ ਹੈ।"
 
-#: shell/okular_main.cpp:179
-#, fuzzy, kde-format
-#| msgid "Can't open more than one document in the unique Okular instance."
+#: shell/okular_main.cpp:192
+#, kde-format
 msgid "Error: Can't open more than one document with the --presentation switch"
-msgstr "ਇੱਕੋ ਓਕੁਲਾਰ ਚੱਲਣ ਦੀ ਚੋਣ ਦੇ ਦੌਰਾਨ ਇੱਕ ਤੋਂ ਵੱਧ ਡੌਕੂਮੈਂਟਾਂ ਨੂੰ ਖੋਲ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ ਹੈ।"
+msgstr "ਗਲਤੀ: --presentation ਸਵਿੱਚ ਨਾਲ ਇੱਕ ਤੋਂ ਵੱਧ ਦਸਤਾਵੇਜ਼ ਨੂੰ ਖੋਲ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ ਹੈ।"
 
-#: shell/okular_main.cpp:185
-#, fuzzy, kde-format
-#| msgid "Can't open more than one document in the unique Okular instance."
+#: shell/okular_main.cpp:198
+#, kde-format
 msgid "Error: Can't open more than one document with the --print switch"
-msgstr "ਇੱਕੋ ਓਕੁਲਾਰ ਚੱਲਣ ਦੀ ਚੋਣ ਦੇ ਦੌਰਾਨ ਇੱਕ ਤੋਂ ਵੱਧ ਡੌਕੂਮੈਂਟਾਂ ਨੂੰ ਖੋਲ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ ਹੈ।"
+msgstr "ਗਲਤੀ: --print ਸਵਿੱਚ ਨਾਲ ਇੱਕ ਤੋਂ ਵੱਧ ਦਸਤਾਵੇਜ਼ ਨੂੰ ਖੋਲ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ ਹੈ।"
 
-#: shell/okular_main.cpp:191
-#, fuzzy, kde-format
-#| msgid "Can't open more than one document in the unique Okular instance."
+#: shell/okular_main.cpp:204
+#, kde-format
 msgid "Error: Can't open more than one document with the --page switch"
-msgstr "ਇੱਕੋ ਓਕੁਲਾਰ ਚੱਲਣ ਦੀ ਚੋਣ ਦੇ ਦੌਰਾਨ ਇੱਕ ਤੋਂ ਵੱਧ ਡੌਕੂਮੈਂਟਾਂ ਨੂੰ ਖੋਲ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ ਹੈ।"
+msgstr "ਗਲਤੀ: --page ਸਵਿੱਚ ਨਾਲ ਇੱਕ ਤੋਂ ਵੱਧ ਦਸਤਾਵੇਜ਼ ਨੂੰ ਖੋਲ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ ਹੈ।"
 
-#: shell/okular_main.cpp:197
-#, fuzzy, kde-format
-#| msgid "Can't open more than one document in the unique Okular instance."
+#: shell/okular_main.cpp:210
+#, kde-format
 msgid "Error: Can't open more than one document with the --find switch"
-msgstr "ਇੱਕੋ ਓਕੁਲਾਰ ਚੱਲਣ ਦੀ ਚੋਣ ਦੇ ਦੌਰਾਨ ਇੱਕ ਤੋਂ ਵੱਧ ਡੌਕੂਮੈਂਟਾਂ ਨੂੰ ਖੋਲ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ ਹੈ।"
+msgstr "ਗਲਤੀ: --find ਸਵਿੱਚ ਨਾਲ ਇੱਕ ਤੋਂ ਵੱਧ ਦਸਤਾਵੇਜ਼ ਨੂੰ ਖੋਲ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ ਹੈ।"
 
-#: shell/shell.cpp:175
+#: shell/shell.cpp:210
 #, kde-format
 msgid "Unable to find the Okular component: %1"
 msgstr "ਓਕੁਲਾਰ ਭਾਗ ਲੱਭਣ ਲਈ ਅਸਫ਼ਲ ਹੈ: %1"
 
-#: shell/shell.cpp:216
-#, fuzzy, kde-format
-#| msgid "Show S&idebar"
+#: shell/shell.cpp:253
+#, kde-format
 msgid "Sidebar"
-msgstr "ਬਾਹੀ ਵੇਖਾਓ(&i)"
+msgstr "ਬਾਹੀ"
 
-#: shell/shell.cpp:245
+#: shell/shell.cpp:289
 #, kde-format
 msgid ""
 "There is already a unique Okular instance running. This instance won't be "
 "the unique one."
 msgstr "ਪਹਿਲਾਂ ਹੀ ਇੱਕਲਾ ਓਕੁਲਾਰ ਚੱਲ ਰਿਹਾ ਹੈ। ਇਹ ਚੱਲਣ ਨਾਲ ਇੱਕਲਾ (ਵਿਲੱਖਣ) ਨਹੀਂ ਰਹੇਗਾ।"
 
-#: shell/shell.cpp:268
+#: shell/shell.cpp:318
 #, kde-format
 msgid "Unable to find the Okular component."
 msgstr "ਓਕੁਲਾਰ ਭਾਗ ਲੱਭਣ ਲਈ ਅਸਫ਼ਲ ਹੈ।"
 
-#: shell/shell.cpp:510
+#: shell/shell.cpp:575
 #, kde-format
 msgid ""
 "Click to open a file\n"
 "Click and hold to open a recent file"
 msgstr ""
 "ਇੱਕ ਫਾਇਲ ਖੋਲ੍ਹਣ ਲਈ ਕਲਿੱਕ ਕਰੋ\n"
-"ਤਾਜ਼ਾ ਖੋਲ੍ਹੀ ਫਾਇਲ ਨੂੰ ਖੋਲ੍ਹਣ ਲਈ ਕਲਿੱਕ ਕਰਨ ਉਪਰੰਤ ਫੜੀ ਰੱਖੋ"
+"ਸੱਜਰੀ ਖੋਲ੍ਹੀ ਫਾਇਲ ਨੂੰ ਖੋਲ੍ਹਣ ਲਈ ਕਲਿੱਕ ਕਰਨ ਉਪਰੰਤ ਫੜੀ ਰੱਖੋ"
 
-#: shell/shell.cpp:511
+#: shell/shell.cpp:576
 #, kde-format
 msgid ""
 "<b>Click</b> to open a file or <b>Click and hold</b> to select a recent file"
 msgstr ""
 "ਫਾਇਲ ਖੋਲ੍ਹਣ ਲਈ <b>ਕਲਿੱਕ ਕਰੋ</b> ਜਾਂ ਤਾਜ਼ੀ ਫਾਇਲ ਖੋਲ੍ਹਣ ਲਈ <b>ਕਲਿੱਕ ਕਰਕੇ ਫੜੀ ਰੱਖੋ</b>"
 
-#: shell/shell.cpp:524
+#: shell/shell.cpp:589
 #, kde-format
 msgid "Next Tab"
 msgstr "ਟੈਬ ਅੱਗੇ"
 
-#: shell/shell.cpp:530
+#: shell/shell.cpp:595
 #, kde-format
 msgid "Previous Tab"
 msgstr "ਟੈਬ ਪਿੱਛੇ"
 
-#: shell/shell.cpp:536
+#: shell/shell.cpp:601
 #, kde-format
 msgid "Undo close tab"
 msgstr "ਬੰਦ ਟੈਬ ਵਾਪਿਸ ਲਵੋ"
 
-#: shell/shell.cpp:545
-#, fuzzy, kde-format
-#| msgid "Show S&idebar"
+#: shell/shell.cpp:610
+#, kde-format
 msgid "Lock Sidebar"
-msgstr "ਬਾਹੀ ਵੇਖਾਓ(&i)"
+msgstr "ਬਾਹੀ ਲਾਕ ਕਰੋ"
 
-#: shell/shell.cpp:642
+#: shell/shell.cpp:710
 #, kde-format
 msgid "All files (*)"
 msgstr "ਸਭ ਫਾਇਲਾਂ (*)"
 
-#: shell/shell.cpp:643
+#: shell/shell.cpp:711
 #, kde-format
 msgid "All supported files (%1)"
 msgstr "ਸਾਰੀਆਂ ਸਹਾਇਕ ਫਾਇਲਾਂ (%1)"
 
-#: shell/shell.cpp:647
+#: shell/shell.cpp:715
 #, kde-format
 msgid "Open Document"
-msgstr "ਡੌਕੂਮੈਂਟ ਖੋਲ੍ਹੋ"
+msgstr "ਦਸਤਾਵੇਜ਼ ਨੂੰ ਖੋਲ੍ਹੋ"
 
-#: shell/shell.cpp:757
+#: shell/shell.cpp:829
 #, kde-format
 msgid "Confirm Close"
 msgstr "ਬੰਦ ਕਰਨ ਦੀ ਪੁਸ਼ਟੀ"
 
-#: shell/shell.cpp:761
+#: shell/shell.cpp:833
 #, kde-format
 msgid "Close Tabs"
 msgstr "ਟੈਬਾਂ ਬੰਦ ਕਰੋ"
 
-#: shell/shell.cpp:768
-#, fuzzy, kde-format
-#| msgid ""
-#| "A file named \"%1\" already exists. Are you sure you want to overwrite it?"
+#: shell/shell.cpp:840
+#, kde-format
 msgid "You are about to close %1 tabs. Are you sure you want to continue?"
-msgstr "ਫਾਇਲ ਨਾਂ \"%1\" ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ। ਕੀ ਤੁਸੀਂ ਇਸ ਨੂੰ ਬਦਲਣਾ ਚਾਹੁੰਦੇ ਹੋ?"
+msgstr "ਤੁਸੀਂ %1 ਟੈਬਾਂ ਬੰਦ ਕਰਨ ਵਾਲੇ ਹੋ। ਕੀ ਤੁਸੀਂ ਜਾਰੀ ਰੱਖਣਾ ਚਾਹੁੰਦੇ ਹੋ?"
 
-#: shell/shell.cpp:770
+#: shell/shell.cpp:842
 #, kde-format
 msgid "Warn me when I attempt to close multiple tabs"
 msgstr "ਜਦੋਂ ਮੈਂ ਕਈ ਟੈਬਾਂ ਬੰਦ ਕਰਾਂ ਤਾਂ ਮੈਨੂੰ ਸਾਵਧਾਨ ਕਰੋ"
 
 #: shell/welcomescreen.cpp:64
-#, fuzzy, kde-format
-#| msgid "Copy Text"
+#, kde-format
 msgid "&Copy Path"
-msgstr "ਲਿਖਤ ਕਾਪੀ ਕਰੋ"
+msgstr "ਪਾਥ ਕਾਪੀ ਕਰੋ(&C)"
 
 #: shell/welcomescreen.cpp:77
-#, fuzzy, kde-format
-#| msgid "Open Con&taining Folder"
+#, kde-format
 msgid "&Open Containing Folder"
-msgstr "ਰੱਖਣ ਵਾਲਾ ਫੋਲਡਰ ਖੋਲ੍ਹੋ(&t)"
+msgstr "ਰੱਖਣ ਵਾਲਾ ਫੋਲਡਰ ਖੋਲ੍ਹੋ(&O)"
 
 #: shell/welcomescreen.cpp:89
 #, kde-format
 msgctxt "recent items context menu"
 msgid "&Forget This Item"
-msgstr ""
+msgstr "ਇਹ ਆਈਟਮ ਨੂੰ ਭੁੱਲ ਜਾਓ(&F)"
 
 #: shell/welcomescreen.cpp:137
-#, fuzzy, kde-format
-#| msgid "Current document only"
+#, kde-format
 msgctxt "on welcome screen"
 msgid "No recent documents"
-msgstr "ਸਿਰਫ਼ ਮੌਜੂਦਾ ਡੌਕੂਮੈਂਟ ਹੀ"
+msgstr "ਕੋਈ ਸੱਜਰਾ ਡੌਕੂਮੈੰਟ ਨਹੀਂ ਹੈ"
 
 #. i18n: ectx: property (text), widget (QLabel, label)
 #: shell/welcomescreen.ui:153
 #, kde-format
 msgid "Welcome to Okular"
-msgstr ""
+msgstr "ਓਕੁਲਾਰ ਵਲੋਂ ਜੀ ਆਇਆਂ ਨੂੰ"
 
 #. i18n: ectx: property (text), widget (QPushButton, openButton)
 #: shell/welcomescreen.ui:232
-#, fuzzy, kde-format
-#| msgid "Open Document"
+#, kde-format
 msgctxt "on welcome screen"
 msgid "Open Document..."
-msgstr "ਡੌਕੂਮੈਂਟ ਖੋਲ੍ਹੋ"
+msgstr "...ਦਸਤਾਵੇਜ਼ ਨੂੰ ਖੋਲ੍ਹੋ"
 
 #. i18n: ectx: property (text), widget (QLabel, label_2)
-#: shell/welcomescreen.ui:377
-#, fuzzy, kde-format
-#| msgid "Current document only"
+#: shell/welcomescreen.ui:382
+#, kde-format
 msgctxt "on welcome screen"
 msgid "Recent documents"
-msgstr "ਸਿਰਫ਼ ਮੌਜੂਦਾ ਡੌਕੂਮੈਂਟ ਹੀ"
+msgstr "ਸੱਜਰੇ ਦਸਤਾਵੇਜ਼"
 
 #. i18n: ectx: property (text), widget (QToolButton, forgetAllButton)
-#: shell/welcomescreen.ui:387
+#: shell/welcomescreen.ui:392
 #, kde-format
 msgctxt "on welcome screen (recent document list)"
 msgid "Forget All"
-msgstr ""
+msgstr "ਸਭ ਭੁੱਲ ਜਾਓ"
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, closeButton)
-#: shell/welcomescreen.ui:455
+#: shell/welcomescreen.ui:460
 #, kde-format
 msgid "Hide welcome screen"
-msgstr ""
+msgstr "ਜੀ ਆਇਆਂ ਨੂੰ ਸਕਰੀਨ ਓਹਲੇ ਕਰੋ"
+
+#, fuzzy
+#~| msgctxt "%1 is a file path"
+#~| msgid ""
+#~| "Could not sign. Invalid certificate password or could not write to '%1'"
+#~ msgctxt "%1 is a file path"
+#~ msgid "Could not sign. Could not write to '%1'"
+#~ msgstr ""
+#~ "ਦਸਤਖ਼ਤ ਨਹੀਂ ਕੀਤੇ ਜਾ ਸਕੇ। ਗ਼ੈਰ-ਵਾਜਬ ਸਰਟੀਫਿਕੇਟ ਪਾਸਵਰਡ ਜਾਂ '%1' ਉੱਤੇ ਲਿਖਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ"
+
+#~ msgctxt "Page Up/Down overlap, spinbox suffix"
+#~ msgid "%"
+#~ msgstr "%"
+
+#~ msgctxt "item:inlistbox Config dialog, general page, default zoom"
+#~ msgid "Fit Width"
+#~ msgstr "ਚੌੜਾਈ ਲਈ ਫਿੱਟ"
+
+#~ msgctxt "item:inlistbox Config dialog, general page, default zoom"
+#~ msgid "Fit Page"
+#~ msgstr "ਸਫ਼ਾ ਲਈ ਫਿੱਟ"
+
+#~ msgctxt "item:inlistbox Config dialog, general page, default zoom"
+#~ msgid "Auto Fit"
+#~ msgstr "ਆਟੋ ਫਿੱਟ"
+
+#~ msgid "S&earch:"
+#~ msgstr "ਖੋਜ(&e):"
+
+#~ msgid "*|All Files"
+#~ msgstr "*|ਸਭ ਫਾਇਲਾਂ"
 
 #, fuzzy
 #~| msgid "Show S&idebar"
@@ -6101,9 +6244,6 @@ msgstr ""
 
 #~ msgid "Presentation Mode"
 #~ msgstr "ਪਰਿਜ਼ੈੱਨਟੇਸ਼ਨ ਮੋਡ"
-
-#~ msgid "Allow"
-#~ msgstr "ਮਨਜ਼ੂਰ"
 
 #~ msgid "Allow the presentation mode"
 #~ msgstr "ਪਰਿਜ਼ੈੱਨਟੇਸ਼ਨ ਮੋਡ ਮਨਜ਼ੂਰ"
