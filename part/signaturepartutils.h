@@ -11,7 +11,6 @@
 
 #include <QDialog>
 #include <QFileInfo>
-#include <QStyledItemDelegate>
 #include <memory>
 #include <optional>
 
@@ -60,18 +59,9 @@ inline QString getSuggestedFileNameForSignedFile(const QString &orig, const QStr
         baseName = info.completeBaseName();
     }
 
-    return i18nc("Used when suggesting a new name for a digitally signed file. %1 is the old file name and %2 it's extension", "%1_signed.%2", baseName, suffix);
+    return i18nc("Used when suggesting a new name for a digitally signed file. %1 is the old file name and %2 its extension", "%1_signed.%2", baseName, suffix);
 }
 void signUnsignedSignature(const Okular::FormFieldSignature *form, PageView *pageView, Okular::Document *doc);
-
-class KeyDelegate : public QStyledItemDelegate
-{
-    Q_OBJECT
-public:
-    using QStyledItemDelegate::QStyledItemDelegate;
-    void paint(QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const final;
-    QSize sizeHint(const QStyleOptionViewItem &option, const QModelIndex &index) const final;
-};
 
 class SelectCertificateDialog : public QDialog
 {

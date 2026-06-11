@@ -27,6 +27,8 @@
 #include "page_p.h"
 #include "sound.h"
 
+#include <functional>
+
 using namespace Okular;
 
 /**
@@ -47,12 +49,15 @@ static bool isLeftOfVector(const NormalizedPoint &a, const NormalizedPoint &b, c
 static double distanceSqr(double x, double y, double xScale, double yScale, const QList<NormalizedPoint> &path)
 {
     double distance = DBL_MAX;
-    double thisDistance;
+    if (path.isEmpty()) {
+        return distance;
+    }
+
     QList<NormalizedPoint>::const_iterator i = path.constBegin();
     NormalizedPoint lastPoint = *i;
 
     for (++i; i != path.constEnd(); ++i) {
-        thisDistance = NormalizedPoint::distanceSqr(x, y, xScale, yScale, lastPoint, (*i));
+        double thisDistance = NormalizedPoint::distanceSqr(x, y, xScale, yScale, lastPoint, (*i));
 
         if (thisDistance < distance) {
             distance = thisDistance;
@@ -155,7 +160,7 @@ QDomElement AnnotationUtils::findChildElement(const QDomNode &parentNode, const 
 QRect AnnotationUtils::annotationGeometry(const Annotation *annotation, double scaleX, double scaleY)
 {
     const QRect rect = annotation->transformedBoundingRectangle().geometry((int)scaleX, (int)scaleY);
-    if (annotation->subType() == Annotation::AText && (((TextAnnotation *)annotation)->textType() == TextAnnotation::Linked)) {
+    if (annotation->subType() == Annotation::AText && (static_cast<const TextAnnotation *>(annotation)->textType() == TextAnnotation::Linked)) {
         // To be honest i have no clue of why the 24,24 is here, maybe to make sure it's not too small?
         // But why only for linked text?
         const QRect rect24 = QRect((int)(annotation->transformedBoundingRectangle().left * scaleX), (int)(annotation->transformedBoundingRectangle().top * scaleY), 24, 24);
@@ -560,7 +565,7 @@ AnnotationPrivate::~AnnotationPrivate()
         return;
     }
 
-    for (const Annotation::Revision &revision : qAsConst(m_revisions)) {
+    for (const Annotation::Revision &revision : std::as_const(m_revisions)) {
         delete revision.annotation();
     }
 }
@@ -764,6 +769,18 @@ void Annotation::setDisposeDataFunction(DisposeDataFunction func)
     d->m_disposeFunc = func;
 }
 
+void Annotation::setNativeData(std::shared_ptr<void> data)
+{
+    Q_D(Annotation);
+    d->m_nativeData = std::move(data);
+}
+
+const void *Annotation::nativeData() const
+{
+    Q_D(const Annotation);
+    return d->m_nativeData.get();
+}
+
 bool Annotation::canBeMoved() const
 {
     Q_D(const Annotation);
@@ -875,7 +892,7 @@ void Annotation::store(QDomNode &annNode, QDomDocument &document) const
     }
 
     // add all revisions as children of revisions element
-    for (const Revision &revision : qAsConst(d->m_revisions)) {
+    for (const Revision &revision : std::as_const(d->m_revisions)) {
         // create revision element
         QDomElement r = document.createElement(QStringLiteral("revision"));
         annNode.appendChild(r);
@@ -1608,7 +1625,7 @@ void LineAnnotation::store(QDomNode &node, QDomDocument &document) const
             lineElement.appendChild(pElement);
             pElement.setAttribute(QStringLiteral("x"), QString::number(p.x));
             pElement.setAttribute(QStringLiteral("y"), QString::number(p.y));
-            it++; // to avoid loop
+            ++it; // to avoid loop
         }
     }
 }
@@ -1729,7 +1746,7 @@ double LineAnnotationPrivate::distanceSqr(double x, double y, double xScale, dou
 
     if (m_lineInnerColor.isValid()) {
         QPolygonF polygon;
-        for (const NormalizedPoint &p : qAsConst(transformedLinePoints)) {
+        for (const NormalizedPoint &p : std::as_const(transformedLinePoints)) {
             polygon.append(QPointF(p.x, p.y));
         }
 
@@ -2340,6 +2357,163 @@ AnnotationPrivate *StampAnnotationPrivate::getNewAnnotationPrivate()
 {
     return new StampAnnotationPrivate();
 }
+
+#if HAVE_NEW_SIGNATURE_API
+/** SignatureAnnotation [Annotation] */
+
+class Okular::SignatureAnnotationPrivate : public Okular::AnnotationPrivate
+{
+public:
+    SignatureAnnotationPrivate()
+        : AnnotationPrivate()
+    {
+    }
+
+    void setAnnotationProperties(const QDomNode &node) override;
+    bool canBeResized() const override;
+    AnnotationPrivate *getNewAnnotationPrivate() override;
+
+    QString m_text;
+    QString m_leftText;
+    QString m_imagePath;
+    QString m_fieldPartialName = QUuid::createUuid().toString();
+    double m_fontSize = 10;
+    double m_leftFontSize = 20;
+    int m_page;
+    std::function<SigningResult(const Okular::NewSignatureData &, const QString &)> m_signFunction;
+};
+
+SignatureAnnotation::SignatureAnnotation()
+    : Annotation(*new SignatureAnnotationPrivate())
+{
+}
+
+SignatureAnnotation::~SignatureAnnotation()
+{
+}
+
+Annotation::SubType SignatureAnnotation::subType() const
+{
+    return AWidget;
+}
+
+QString SignatureAnnotation::text() const
+{
+    Q_D(const SignatureAnnotation);
+    return d->m_text;
+}
+
+void SignatureAnnotation::setText(const QString &text)
+{
+    Q_D(SignatureAnnotation);
+    d->m_text = text;
+}
+
+QString SignatureAnnotation::leftText() const
+{
+    Q_D(const SignatureAnnotation);
+    return d->m_leftText;
+}
+
+void SignatureAnnotation::setLeftText(const QString &text)
+{
+    Q_D(SignatureAnnotation);
+    d->m_leftText = text;
+}
+
+QString SignatureAnnotation::imagePath() const
+{
+    Q_D(const SignatureAnnotation);
+    return d->m_imagePath;
+}
+
+void SignatureAnnotation::setImagePath(const QString &imagePath)
+{
+    Q_D(SignatureAnnotation);
+    d->m_imagePath = imagePath;
+}
+
+QString SignatureAnnotation::fieldPartialName() const
+{
+    Q_D(const SignatureAnnotation);
+    return d->m_fieldPartialName;
+}
+void SignatureAnnotation::setFieldPartialName(const QString &fieldPartialName)
+{
+    Q_D(SignatureAnnotation);
+    d->m_fieldPartialName = fieldPartialName;
+}
+
+double SignatureAnnotation::fontSize() const
+{
+    Q_D(const SignatureAnnotation);
+    return d->m_fontSize;
+}
+
+void SignatureAnnotation::setFontSize(double fontSize)
+{
+    Q_D(SignatureAnnotation);
+    d->m_fontSize = fontSize;
+}
+
+double SignatureAnnotation::leftFontSize() const
+{
+    Q_D(const SignatureAnnotation);
+    return d->m_leftFontSize;
+}
+
+void SignatureAnnotation::setLeftFontSize(double fontSize)
+{
+    Q_D(SignatureAnnotation);
+    d->m_leftFontSize = fontSize;
+}
+
+void SignatureAnnotation::setSignFunction(std::function<SigningResult(const Okular::NewSignatureData &, const QString &)> func)
+{
+    Q_D(SignatureAnnotation);
+    d->m_signFunction = std::move(func);
+}
+
+SigningResult SignatureAnnotation::sign(const Okular::NewSignatureData &data, const QString &fileName)
+{
+    Q_D(SignatureAnnotation);
+    return d->m_signFunction(data, fileName);
+}
+
+int SignatureAnnotation::page() const
+{
+    Q_D(const SignatureAnnotation);
+    return d->m_page;
+}
+
+void SignatureAnnotation::setPage(int page)
+{
+    Q_D(SignatureAnnotation);
+    d->m_page = page;
+}
+
+void SignatureAnnotation::store(QDomNode & /*node*/, QDomDocument & /*document*/) const
+{
+    // TODO is this relevant?
+}
+
+void SignatureAnnotationPrivate::setAnnotationProperties(const QDomNode &node)
+{
+    Okular::AnnotationPrivate::setAnnotationProperties(node);
+
+    // TODO is this relevant?
+}
+
+bool SignatureAnnotationPrivate::canBeResized() const
+{
+    return true;
+}
+
+AnnotationPrivate *SignatureAnnotationPrivate::getNewAnnotationPrivate()
+{
+    return new SignatureAnnotationPrivate();
+}
+#endif
 
 /** InkAnnotation [Annotation] */
 

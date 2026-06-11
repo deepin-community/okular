@@ -2,202 +2,202 @@
 # This file is distributed under the same license as the PACKAGE package.
 #
 # Sveinn í Felli <sveinki@nett.is>, 2013.
+# SPDX-FileCopyrightText: 2023, 2024 Guðmundur Erlingsson <gudmundure@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2022-08-03 00:44+0000\n"
-"PO-Revision-Date: 2013-04-24 21:32+0000\n"
-"Last-Translator: Sveinn í Felli <sveinki@nett.is>\n"
-"Language-Team: Icelandic <kde-isl@molar.is>\n"
+"POT-Creation-Date: 2024-12-19 00:39+0000\n"
+"PO-Revision-Date: 2024-01-26 20:36+0000\n"
+"Last-Translator: Guðmundur Erlingsson <gudmundure@gmail.com>\n"
+"Language-Team: Icelandic <kde-i18n-doc@kde.org>\n"
 "Language: is\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 1.2\n"
+"X-Generator: Lokalize 23.08.3\n"
 "Plural-Forms: Plural-Forms: nplurals=2; plural=n != 1;\n"
 
-#: package/contents/ui/Bookmarks.qml:20 package/contents/ui/OkularDrawer.qml:85
+#: ui/Bookmarks.qml:20 ui/OkularDrawer.qml:85
 msgid "Bookmarks"
 msgstr "Bókamerki"
 
-#: package/contents/ui/CertificateViewerDialog.qml:21
+#: ui/CertificateViewerPage.qml:23
 msgid "Certificate Viewer"
-msgstr ""
+msgstr "Vottorðaskoðari"
 
-#: package/contents/ui/CertificateViewerDialog.qml:32
+#: ui/CertificateViewerPage.qml:26
 msgid "Issued By"
-msgstr ""
+msgstr "Útgefandi"
 
-#: package/contents/ui/CertificateViewerDialog.qml:37
-#: package/contents/ui/CertificateViewerDialog.qml:65
+#: ui/CertificateViewerPage.qml:31 ui/CertificateViewerPage.qml:56
 msgid "Common Name:"
-msgstr ""
+msgstr "Almennt heiti:"
 
-#: package/contents/ui/CertificateViewerDialog.qml:43
-#: package/contents/ui/CertificateViewerDialog.qml:71
+#: ui/CertificateViewerPage.qml:38 ui/CertificateViewerPage.qml:63
 msgid "EMail:"
-msgstr ""
+msgstr "Netfang:"
 
-#: package/contents/ui/CertificateViewerDialog.qml:49
-#: package/contents/ui/CertificateViewerDialog.qml:77
+#: ui/CertificateViewerPage.qml:45 ui/CertificateViewerPage.qml:70
 msgid "Organization:"
-msgstr ""
+msgstr "Fyrirtæki/stofnun:"
 
-#: package/contents/ui/CertificateViewerDialog.qml:60
+#: ui/CertificateViewerPage.qml:51
 msgid "Issued To"
-msgstr ""
+msgstr "Handhafi"
 
-#: package/contents/ui/CertificateViewerDialog.qml:88
+#: ui/CertificateViewerPage.qml:76
 msgid "Validity"
-msgstr ""
+msgstr "Gildi"
 
-#: package/contents/ui/CertificateViewerDialog.qml:93
+#: ui/CertificateViewerPage.qml:81
 msgid "Issued On:"
-msgstr ""
+msgstr "Gefið út:"
 
-#: package/contents/ui/CertificateViewerDialog.qml:99
+#: ui/CertificateViewerPage.qml:88
 msgid "Expires On:"
-msgstr ""
+msgstr "Gildir til:"
 
-#: package/contents/ui/CertificateViewerDialog.qml:110
+#: ui/CertificateViewerPage.qml:94
 msgid "Fingerprints"
-msgstr ""
+msgstr "Fingraför"
 
-#: package/contents/ui/CertificateViewerDialog.qml:115
+#: ui/CertificateViewerPage.qml:99
 msgid "SHA-1 Fingerprint:"
-msgstr ""
+msgstr "SHA-1 fingrafar:"
 
-#: package/contents/ui/CertificateViewerDialog.qml:121
+#: ui/CertificateViewerPage.qml:106
 msgid "SHA-256 Fingerprint:"
-msgstr ""
+msgstr "SHA-256 fingrafar:"
 
-#: package/contents/ui/CertificateViewerDialog.qml:135
-msgid "Export..."
-msgstr ""
-
-#: package/contents/ui/CertificateViewerDialog.qml:141
-#: package/contents/ui/SignaturePropertiesDialog.qml:148
-msgid "Close"
-msgstr ""
-
-#: package/contents/ui/CertificateViewerDialog.qml:149
-msgid "Certificate File (*.cer)"
-msgstr ""
-
-#: package/contents/ui/CertificateViewerDialog.qml:164
-#: package/contents/ui/SignaturePropertiesDialog.qml:168
-msgid "Error"
-msgstr ""
-
-#: package/contents/ui/CertificateViewerDialog.qml:166
-msgid "Could not export the certificate."
-msgstr ""
-
-#: package/contents/ui/main.qml:23 package/contents/ui/main.qml:64
-msgid "Okular"
-msgstr ""
-
-#: package/contents/ui/main.qml:40
-msgid "Open..."
-msgstr ""
-
-#: package/contents/ui/main.qml:47
-msgid "About"
-msgstr ""
-
-#: package/contents/ui/main.qml:104
-msgid "Password Needed"
-msgstr ""
-
-#: package/contents/ui/MainView.qml:25
-msgid "Remove bookmark"
-msgstr ""
-
-#: package/contents/ui/MainView.qml:25
+#: ui/CertificateViewerPage.qml:118 ui/CertificateViewerPage.qml:130
 #, fuzzy
-#| msgid "Bookmarks"
+#| msgid "Export..."
+msgid "Export…"
+msgstr "Flytja út..."
+
+#: ui/CertificateViewerPage.qml:137 ui/SignaturePropertiesPage.qml:148
+msgid "Close"
+msgstr "Loka"
+
+#: ui/CertificateViewerPage.qml:146
+msgid "Certificate File (*.cer)"
+msgstr "Vottorðaskrá (*.cer)"
+
+#: ui/CertificateViewerPage.qml:161 ui/SignaturePropertiesPage.qml:169
+msgid "Error"
+msgstr "Villa"
+
+#: ui/CertificateViewerPage.qml:163
+msgid "Could not export the certificate."
+msgstr "Gat ekki flutt út vottorðið."
+
+#: ui/Main.qml:25 ui/Main.qml:66
+msgid "Okular"
+msgstr "Okular"
+
+#: ui/Main.qml:42
+msgid "Open..."
+msgstr "Opna..."
+
+#: ui/Main.qml:49
+msgid "About"
+msgstr "Um hugbúnaðinn"
+
+#: ui/Main.qml:99
+msgid "Password Needed"
+msgstr "Lykilorðs er krafist"
+
+#: ui/MainView.qml:26
+msgid "Remove bookmark"
+msgstr "Fjarlægja bókamerki"
+
+#: ui/MainView.qml:26
 msgid "Bookmark this page"
-msgstr "Bókamerki"
+msgstr "Bókamerkja þessa síðu"
 
-#: package/contents/ui/MainView.qml:82
+#: ui/MainView.qml:82
 msgid "No document open"
-msgstr ""
+msgstr "Ekkert skjal opið"
 
-#: package/contents/ui/OkularDrawer.qml:57
+#: ui/OkularDrawer.qml:57
 msgid "Thumbnails"
 msgstr "Smámyndir"
 
-#: package/contents/ui/OkularDrawer.qml:71
+#: ui/OkularDrawer.qml:71
 msgid "Table of contents"
 msgstr "Efnisyfirlit"
 
-#: package/contents/ui/OkularDrawer.qml:99
+#: ui/OkularDrawer.qml:99
 msgid "Signatures"
-msgstr ""
+msgstr "Undirskriftir"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:30
+#: ui/SignaturePropertiesPage.qml:33
 msgid "Signature Properties"
-msgstr ""
+msgstr "Eiginleikar undirskrifta"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:44
+#: ui/SignaturePropertiesPage.qml:40
 msgid "Validity Status"
-msgstr ""
+msgstr "Gildisstaða"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:50
+#: ui/SignaturePropertiesPage.qml:46
 msgid "Signature Validity:"
-msgstr ""
+msgstr "Lögmæti undirskriftar:"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:56
+#: ui/SignaturePropertiesPage.qml:53
 msgid "Document Modifications:"
-msgstr ""
+msgstr "Breytingar á skjali:"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:63
+#: ui/SignaturePropertiesPage.qml:58
 msgid "Additional Information"
-msgstr ""
+msgstr "Viðbótarupplýsingar"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:72
+#: ui/SignaturePropertiesPage.qml:64
 msgid "Signed By:"
-msgstr ""
+msgstr "Undirritari:"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:78
+#: ui/SignaturePropertiesPage.qml:71
 msgid "Signing Time:"
-msgstr ""
+msgstr "Tími undirritunar:"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:84
+#: ui/SignaturePropertiesPage.qml:80
 msgid "Reason:"
-msgstr ""
+msgstr "Ástæða:"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:91
+#: ui/SignaturePropertiesPage.qml:90
 msgid "Location:"
-msgstr ""
+msgstr "Staðsetning:"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:100
+#: ui/SignaturePropertiesPage.qml:96
 msgid "Document Version"
-msgstr ""
+msgstr "Útgáfa skjals"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:110
+#: ui/SignaturePropertiesPage.qml:104
 msgctxt "Document Revision <current> of <total>"
 msgid "Document Revision %1 of %2"
-msgstr ""
+msgstr "%1. endurskoðuð útgáfa skjals af %2"
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:114
-msgid "Save Signed Version..."
-msgstr ""
+#: ui/SignaturePropertiesPage.qml:108
+#, fuzzy
+#| msgid "Save Signed Version..."
+msgid "Save Signed Version…"
+msgstr "Vista undirritaða útgáfu..."
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:128
-msgid "View Certificate..."
-msgstr ""
+#: ui/SignaturePropertiesPage.qml:122 ui/SignaturePropertiesPage.qml:137
+#, fuzzy
+#| msgid "View Certificate..."
+msgid "View Certificate…"
+msgstr "Skoða vottorð..."
 
-#: package/contents/ui/SignaturePropertiesDialog.qml:170
+#: ui/SignaturePropertiesPage.qml:171
 msgid "Could not save the signature."
-msgstr ""
+msgstr "Gat ekki vistað undirskriftina."
 
-#: package/contents/ui/Signatures.qml:27
+#: ui/Signatures.qml:27
 msgid "Not Available"
-msgstr ""
+msgstr "Ekki tiltækt"
 
-#: package/contents/ui/ThumbnailsBase.qml:43
+#: ui/ThumbnailsBase.qml:42
 msgid "No results found."
 msgstr "Engar niðurstöður fundust."
 

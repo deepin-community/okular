@@ -63,12 +63,24 @@ QJSValue JSEvent::target() const
     case Event::FieldFormat:
     case Event::FieldKeystroke:
     case Event::FieldFocus:
-    case Event::FieldValidate: {
+    case Event::FieldValidate:
+    case Event::FieldMouseUp:
+    case Event::FieldMouseDown:
+    case Event::FieldMouseEnter:
+    case Event::FieldMouseExit: {
         FormField *target = static_cast<FormField *>(m_event->target());
         if (target) {
             return JSField::wrapField(qjsEngine(this), target, m_event->targetPage());
         }
         break;
+    }
+    case Event::DocOpen:
+    case Event::DocWillClose:
+    case Event::DocWillSave:
+    case Event::DocWillPrint:
+    case Event::DocDidSave:
+    case Event::DocDidPrint: {
+        return qjsEngine(this)->globalObject().property(QStringLiteral("Doc"));
     }
     default: {
     }
@@ -110,6 +122,18 @@ bool JSEvent::willCommit() const
 QString JSEvent::change() const
 {
     return m_event->change();
+}
+
+// Event.selStart (getter)
+int JSEvent::selStart() const
+{
+    return m_event->selStart();
+}
+
+// Event.selEnd (getter)
+int JSEvent::selEnd() const
+{
+    return m_event->selEnd();
 }
 
 JSEvent::JSEvent(Event *event, QObject *parent)

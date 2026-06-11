@@ -8,6 +8,7 @@
 
 #include <KAuthorized>
 #include <KColorButton>
+#include <KLocalization>
 #include <KLocalizedString>
 
 #include <QCheckBox>
@@ -19,6 +20,7 @@
 #include <QSpinBox>
 
 #include <config-okular.h>
+#include <qspinbox.h>
 
 #include "settings.h"
 
@@ -162,10 +164,25 @@ DlgGeneral::DlgGeneral(QWidget *parent, Okular::EmbedMode embedMode)
         layout->addRow(programFeaturesLabel(), useRtl);
     }
 
+    QCheckBox *useFileInfoForContinuousMode = new QCheckBox(this);
+    useFileInfoForContinuousMode->setText(i18nc("@option:check Config dialog, general page", "Use file information to determine whether to open in continuous mode by default"));
+    useFileInfoForContinuousMode->setObjectName(QStringLiteral("kcfg_UseFileInfoForViewContinuous"));
+    layout->addRow(programFeaturesLabel(), useFileInfoForContinuousMode);
+
     QCheckBox *openInContinuousModeByDefault = new QCheckBox(this);
-    openInContinuousModeByDefault->setText(i18nc("@option:check Config dialog, general page", "Open in continuous mode by default"));
     openInContinuousModeByDefault->setObjectName(QStringLiteral("kcfg_ViewContinuous"));
     layout->addRow(programFeaturesLabel(), openInContinuousModeByDefault);
+
+    auto setOpenInContinuousModeByDefaultText = [useFileInfoForContinuousMode, openInContinuousModeByDefault]() {
+        if (useFileInfoForContinuousMode->isChecked()) {
+            openInContinuousModeByDefault->setText(i18nc("@option:check Config dialog, general page", "For files without file information, open in continuous mode by default"));
+        } else {
+            openInContinuousModeByDefault->setText(i18nc("@option:check Config dialog, general page", "Open in continuous mode by default"));
+        }
+    };
+
+    setOpenInContinuousModeByDefaultText();
+    connect(useFileInfoForContinuousMode, &QCheckBox::toggled, this, setOpenInContinuousModeByDefaultText);
 
     // Under Wayland the cursor wrap feature is unavailable
     if (QGuiApplication::platformName() != QLatin1String("wayland")) {
@@ -194,19 +211,31 @@ DlgGeneral::DlgGeneral(QWidget *parent, Okular::EmbedMode embedMode)
     pageUpDownOverlap->setMinimum(0);
     pageUpDownOverlap->setMaximum(50);
     pageUpDownOverlap->setSingleStep(5);
-    pageUpDownOverlap->setSuffix(i18nc("Page Up/Down overlap, spinbox suffix", "%"));
+    KLocalization::setupSpinBoxFormatString(pageUpDownOverlap, ki18nc("@item:spinbox Config dialog, general page, page overlap factor", "%v%"));
     pageUpDownOverlap->setToolTip(i18nc("@info:tooltip Config dialog, general page", "Defines how much of the current viewing area will still be visible when pressing the Page Up/Down keys."));
     pageUpDownOverlap->setObjectName(QStringLiteral("kcfg_ScrollOverlap"));
     layout->addRow(i18nc("@label:spinbox Config dialog, general page", "Page Up/Down overlap:"), pageUpDownOverlap);
 
     // Combobox: prefer file name or full path in titlebar
+    QHBoxLayout *zoomLayout = new QHBoxLayout();
+    QSpinBox *customZoom = new QSpinBox(this);
+    KLocalization::setupSpinBoxFormatString(customZoom, ki18nc("@item:inlistbox Config dialog, general page, custom zoom factor", "%v%"));
+    customZoom->setObjectName("kcfg_CustomZoomFactor");
+    customZoom->setVisible(false);
     QComboBox *defaultZoom = new QComboBox(this);
-    defaultZoom->addItem(i18nc("item:inlistbox Config dialog, general page, default zoom", "100%"));
-    defaultZoom->addItem(i18nc("item:inlistbox Config dialog, general page, default zoom", "Fit Width"));
-    defaultZoom->addItem(i18nc("item:inlistbox Config dialog, general page, default zoom", "Fit Page"));
-    defaultZoom->addItem(i18nc("item:inlistbox Config dialog, general page, default zoom", "Auto Fit"));
-    defaultZoom->setToolTip(i18nc("item:inlistbox Config dialog, general page, default zoom", "Defines the default zoom mode for files which were never opened before. For files which were opened before the previous zoom is applied."));
+    defaultZoom->addItem(i18nc("@item:inlistbox Config dialog, general page, default zoom", "100%"));
+    defaultZoom->addItem(i18nc("@item:inlistbox Config dialog, general page, default zoom", "Fit Width"));
+    defaultZoom->addItem(i18nc("@item:inlistbox Config dialog, general page, default zoom", "Fit Page"));
+    defaultZoom->addItem(i18nc("@item:inlistbox Config dialog, general page, default zoom", "Auto Fit"));
+    defaultZoom->addItem(i18nc("@item:inlistbox Config dialog, general page, default zoom", "Custom"));
+    defaultZoom->setToolTip(i18nc("@item:inlistbox Config dialog, general page, default zoom", "Defines the default zoom mode for files which were never opened before. For files which were opened before the previous zoom is applied."));
     defaultZoom->setObjectName(QStringLiteral("kcfg_ZoomMode"));
-    layout->addRow(i18nc("label:listbox Config dialog, general page, default zoom", "Default zoom:"), defaultZoom);
+    zoomLayout->addWidget(defaultZoom);
+    zoomLayout->addWidget(customZoom);
+    layout->addRow(i18nc("label:listbox Config dialog, general page, default zoom", "Default zoom:"), zoomLayout);
+    connect(defaultZoom, &QComboBox::currentIndexChanged, this, [=](int index) {
+        bool enabled = index == 4;
+        customZoom->setVisible(enabled);
+    });
     // END View options section
 }

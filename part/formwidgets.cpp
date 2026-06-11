@@ -9,6 +9,7 @@
 */
 
 #include "formwidgets.h"
+#include "core/page.h"
 #include "pageview.h"
 #include "pageviewutils.h"
 #include "revisionviewer.h"
@@ -24,6 +25,7 @@
 #include <QKeyEvent>
 #include <QMenu>
 #include <QPainter>
+#include <QStylePainter>
 #include <QUrl>
 
 // local includes
@@ -41,7 +43,9 @@ FormWidgetsController::FormWidgetsController(Okular::Document *doc)
     connect(this, &FormWidgetsController::formComboChangedByUndoRedo, this, &FormWidgetsController::changed);
 
     // connect form modification signals to and from document
-    connect(this, &FormWidgetsController::formTextChangedByWidget, doc, &Okular::Document::editFormText);
+    // connect to the newer editFormText method and not the deprecated one
+    using EditFormTextType = void (Okular::Document::*)(int, Okular::FormFieldText *, const QString &, int, int, int, const QString &);
+    connect(this, &FormWidgetsController::formTextChangedByWidget, doc, static_cast<EditFormTextType>(&Okular::Document::editFormText));
     connect(doc, &Okular::Document::formTextChangedByUndoRedo, this, &FormWidgetsController::formTextChangedByUndoRedo);
 
     connect(this, &FormWidgetsController::formListChangedByWidget, doc, &Okular::Document::editFormList);
@@ -73,15 +77,21 @@ void FormWidgetsController::signalAction(Okular::Action *a)
     Q_EMIT action(a);
 }
 
+void FormWidgetsController::signalMouseAction(Okular::Action *action, Okular::FormField *form, Okular::Document::MouseEventType fieldMouseEventType)
+{
+    Q_EMIT mouseAction(action, form, fieldMouseEventType);
+}
+
 void FormWidgetsController::processScriptAction(Okular::Action *a, Okular::FormField *field, Okular::Annotation::AdditionalActionType type)
 {
-    // If it's not a Action Script or if the field is not a FormText, handle it normally
-    if (a->actionType() != Okular::Action::Script || field->type() != Okular::FormField::FormText) {
+    // If it's not a Action Script or if the field is neither a FormText nor a combobox FormChoice, handle it normally
+    if (a->actionType() != Okular::Action::Script ||
+        (field->type() != Okular::FormField::FormText && !(field->type() == Okular::FormField::FormChoice && (dynamic_cast<Okular::FormFieldChoice *>(field)->choiceType() == Okular::FormFieldChoice::ComboBox)))) {
         Q_EMIT action(a);
         return;
     }
     switch (type) {
-    // These cases are to be handled by the FormField text, so we let it happen.
+    // These cases are to be handled by the FormFields themselves, so we let it happen.
     case Okular::Annotation::FocusIn:
     case Okular::Annotation::FocusOut:
         return;
@@ -179,7 +189,7 @@ void FormWidgetsController::slotButtonClicked(QAbstractButton *button)
             button->group()->setExclusive(wasExclusive);
         }
         pageNumber = check->pageItem()->pageNumber();
-    } else if (RadioButtonEdit *radio = qobject_cast<RadioButtonEdit *>(button)) {
+    } else if (const RadioButtonEdit *radio = qobject_cast<RadioButtonEdit *>(button)) {
         pageNumber = radio->pageItem()->pageNumber();
     }
 
@@ -207,12 +217,16 @@ void FormWidgetsController::slotButtonClicked(QAbstractButton *button)
 
 void FormWidgetsController::slotFormButtonsChangedByUndoRedo(int pageNumber, const QList<Okular::FormFieldButton *> &formButtons)
 {
+    QList<int> extraPages;
     for (const Okular::FormFieldButton *formButton : formButtons) {
         int id = formButton->id();
         QAbstractButton *button = m_buttons[id];
-        CheckBoxEdit *check = qobject_cast<CheckBoxEdit *>(button);
-        if (check) {
+        int itemPageNumber = -1;
+        if (const CheckBoxEdit *check = qobject_cast<CheckBoxEdit *>(button)) {
+            itemPageNumber = check->pageItem()->pageNumber();
             Q_EMIT refreshFormWidget(check->formField());
+        } else if (const RadioButtonEdit *radio = qobject_cast<RadioButtonEdit *>(button)) {
+            itemPageNumber = radio->pageItem()->pageNumber();
         }
         // temporarily disable exclusiveness of the button group
         // since it breaks doing/redoing steps into which all the checkboxes
@@ -223,8 +237,14 @@ void FormWidgetsController::slotFormButtonsChangedByUndoRedo(int pageNumber, con
         button->setChecked(checked);
         button->group()->setExclusive(wasExclusive);
         button->setFocus();
+        if (itemPageNumber != -1 && itemPageNumber != pageNumber) {
+            extraPages << itemPageNumber;
+        }
     }
     Q_EMIT changed(pageNumber);
+    for (auto page : std::as_const(extraPages)) {
+        Q_EMIT changed(page);
+    }
 }
 
 Okular::Document *FormWidgetsController::document() const
@@ -303,6 +323,9 @@ FormWidgetIface::FormWidgetIface(QWidget *w, Okular::FormField *ff)
     , m_widget(w)
     , m_pageItem(nullptr)
 {
+    if (!m_ff->uiName().isEmpty()) {
+        m_widget->setToolTip(m_ff->uiName());
+    }
 }
 
 FormWidgetIface::~FormWidgetIface()
@@ -394,8 +417,6 @@ CheckBoxEdit::CheckBoxEdit(Okular::FormFieldButton *button, PageView *pageView)
     : QCheckBox(pageView->viewport())
     , FormWidgetIface(this, button)
 {
-    setText(button->caption());
-
     setVisible(button->isVisible());
     setCursor(Qt::ArrowCursor);
 }
@@ -432,12 +453,34 @@ void CheckBoxEdit::slotRefresh(Okular::FormField *form)
     }
 }
 
+void CheckBoxEdit::paintEvent(QPaintEvent *event)
+{
+    Q_UNUSED(event);
+
+    QStylePainter p(this);
+    QStyleOptionButton opt;
+    initStyleOption(&opt);
+
+    int indicatorSize = qMin(width(), height());
+    QRect indicatorRect = style()->subElementRect(QStyle::SE_CheckBoxIndicator, &opt, this);
+    indicatorRect.setSize(QSize(indicatorSize, indicatorSize));
+    indicatorRect.moveCenter(opt.rect.center());
+
+    opt.rect = indicatorRect;
+
+    // TODO draw different shapes of check boxes depending upon their style.
+    p.drawPrimitive(QStyle::PE_IndicatorCheckBox, opt);
+}
+
+bool CheckBoxEdit::hitButton(const QPoint &pos) const
+{
+    return QWidget::rect().contains(pos);
+}
+
 RadioButtonEdit::RadioButtonEdit(Okular::FormFieldButton *button, PageView *pageView)
     : QRadioButton(pageView->viewport())
     , FormWidgetIface(this, button)
 {
-    setText(button->caption());
-
     setVisible(button->isVisible());
     setCursor(Qt::ArrowCursor);
 }
@@ -448,6 +491,48 @@ void RadioButtonEdit::setFormWidgetsController(FormWidgetsController *controller
     FormWidgetIface::setFormWidgetsController(controller);
     m_controller->registerRadioButton(this, form);
     setChecked(form->state());
+}
+
+void RadioButtonEdit::slotRefresh(Okular::FormField *form)
+{
+    if (form != m_ff) {
+        return;
+    }
+    FormWidgetIface::slotRefresh(form);
+
+    Okular::FormFieldButton *button = static_cast<Okular::FormFieldButton *>(m_ff);
+    bool oldState = isChecked();
+    bool newState = button->state();
+    if (oldState != newState) {
+        setChecked(button->state());
+        if (form->activationAction()) {
+            m_controller->signalAction(form->activationAction());
+        }
+    }
+}
+
+void RadioButtonEdit::paintEvent(QPaintEvent *event)
+{
+    Q_UNUSED(event);
+
+    QStylePainter p(this);
+    QStyleOptionButton opt;
+    initStyleOption(&opt);
+
+    int indicatorSize = qMin(width(), height());
+    QRect indicatorRect = style()->subElementRect(QStyle::SE_RadioButtonIndicator, &opt, this);
+    indicatorRect.setSize(QSize(indicatorSize, indicatorSize));
+    indicatorRect.moveCenter(opt.rect.center());
+
+    opt.rect = indicatorRect;
+
+    // TODO draw different shapes of radio buttons depending upon their style.
+    p.drawPrimitive(QStyle::PE_IndicatorRadioButton, opt);
+}
+
+bool RadioButtonEdit::hitButton(const QPoint &pos) const
+{
+    return QWidget::rect().contains(pos);
 }
 
 FormLineEdit::FormLineEdit(Okular::FormFieldText *text, PageView *pageView)
@@ -484,6 +569,10 @@ bool FormLineEdit::event(QEvent *e)
 {
     if (e->type() == QEvent::KeyPress) {
         QKeyEvent *keyEvent = static_cast<QKeyEvent *>(e);
+        if (keyEvent->key() == Qt::Key_Enter || keyEvent->key() == Qt::Key_Return) {
+            m_controller->document()->processKVCFActions(m_ff);
+            return true;
+        }
         if (keyEvent == QKeySequence::Undo) {
             Q_EMIT m_controller->requestUndo();
             return true;
@@ -514,17 +603,10 @@ bool FormLineEdit::event(QEvent *e)
             return true;
         }
 
-        if (m_ff->additionalAction(Okular::FormField::FieldModified) && !m_ff->isReadOnly()) {
-            Okular::FormFieldText *form = static_cast<Okular::FormFieldText *>(m_ff);
-            m_controller->document()->processKeystrokeCommitAction(m_ff->additionalAction(Okular::FormField::FieldModified), form);
-        }
+        m_controller->document()->processKVCFActions(m_ff);
 
         if (const Okular::Action *action = m_ff->additionalAction(Okular::Annotation::FocusOut)) {
-            bool ok = false;
-            m_controller->document()->processValidateAction(action, static_cast<Okular::FormFieldText *>(m_ff), ok);
-        }
-        if (const Okular::Action *action = m_ff->additionalAction(Okular::FormField::FormatField)) {
-            m_controller->document()->processFormatAction(action, static_cast<Okular::FormFieldText *>(m_ff));
+            m_controller->document()->processFocusAction(action, static_cast<Okular::FormFieldText *>(m_ff));
         }
     }
     return QLineEdit::event(e);
@@ -561,14 +643,23 @@ void FormLineEdit::contextMenuEvent(QContextMenuEvent *event)
 void FormLineEdit::slotChanged()
 {
     Okular::FormFieldText *form = static_cast<Okular::FormFieldText *>(m_ff);
-    int cursorPos = cursorPosition();
+    QString newWidgetValueBeforeKeystroke = text();
+    QString oldContents = form->text();
+    int cursorPos;
 
-    if (text() != form->text()) {
+    if (newWidgetValueBeforeKeystroke != oldContents) {
         if (form->additionalAction(Okular::FormField::FieldModified) && m_editing && !form->isReadOnly()) {
-            m_controller->document()->processKeystrokeAction(form->additionalAction(Okular::FormField::FieldModified), form, text());
+            m_controller->document()->processKeystrokeAction(form->additionalAction(Okular::FormField::FieldModified), form, text(), m_prevCursorPos, m_prevAnchorPos);
         }
-
-        Q_EMIT m_controller->formTextChangedByWidget(pageItem()->pageNumber(), form, text(), cursorPos, m_prevCursorPos, m_prevAnchorPos);
+        // calculate cursor position after keystroke action since it is possible that the change was not accepted and widget was refreshed.
+        cursorPos = cursorPosition();
+        if (newWidgetValueBeforeKeystroke == text()) {
+            // if widget was not refreshed then emit this signal.
+            Q_EMIT m_controller->formTextChangedByWidget(pageItem()->pageNumber(), form, text(), cursorPos, m_prevCursorPos, m_prevAnchorPos, oldContents);
+        }
+    } else {
+        // we still evaluate the cursor position if no change occurs in widget contents.
+        cursorPos = cursorPosition();
     }
 
     m_prevCursorPos = cursorPos;
@@ -595,7 +686,11 @@ void FormLineEdit::slotHandleTextChangedByUndoRedo(int pageNumber, Okular::FormF
     connect(this, &QLineEdit::cursorPositionChanged, this, &FormLineEdit::slotChanged);
     m_prevCursorPos = cursorPos;
     m_prevAnchorPos = anchorPos;
-    setFocus();
+
+    // If the contents of the box have already lost focus, we need to run all the keystroke, validation, formatting scripts again.
+    if (!hasFocus()) { // if lineEdit already had focus, undoing/redoing will still retain the focus and these scripts would execute when focus is lost or enter key is pressed.
+        m_controller->document()->processKVCFActions(textForm);
+    }
 }
 
 void FormLineEdit::slotRefresh(Okular::FormField *form)
@@ -653,15 +748,26 @@ bool TextAreaEdit::event(QEvent *e)
             setText(fft->text());
         }
         m_editing = true;
+
+        QFocusEvent *focusEvent = static_cast<QFocusEvent *>(e);
+        if (focusEvent->reason() != Qt::ActiveWindowFocusReason) {
+            if (const Okular::Action *action = m_ff->additionalAction(Okular::Annotation::FocusIn)) {
+                m_controller->document()->processFocusAction(action, fft);
+            }
+        }
+        setFocus();
     } else if (e->type() == QEvent::FocusOut) {
         m_editing = false;
 
-        if (m_ff->additionalAction(Okular::FormField::FieldModified) && !m_ff->isReadOnly()) {
-            m_controller->document()->processKeystrokeCommitAction(m_ff->additionalAction(Okular::FormField::FieldModified), static_cast<Okular::FormFieldText *>(m_ff));
+        QFocusEvent *focusEvent = static_cast<QFocusEvent *>(e);
+        if (focusEvent->reason() == Qt::OtherFocusReason || focusEvent->reason() == Qt::ActiveWindowFocusReason) {
+            return true;
         }
 
-        if (const Okular::Action *action = m_ff->additionalAction(Okular::FormField::FormatField)) {
-            m_controller->document()->processFormatAction(action, static_cast<Okular::FormFieldText *>(m_ff));
+        m_controller->document()->processKVCFActions(m_ff);
+
+        if (const Okular::Action *action = m_ff->additionalAction(Okular::Annotation::FocusOut)) {
+            m_controller->document()->processFocusAction(action, static_cast<Okular::FormFieldText *>(m_ff));
         }
     }
     return KTextEdit::event(e);
@@ -713,20 +819,33 @@ void TextAreaEdit::slotHandleTextChangedByUndoRedo(int pageNumber, Okular::FormF
     m_prevCursorPos = cursorPos;
     m_prevAnchorPos = anchorPos;
     setTextCursor(c);
-    setFocus();
+
+    // If the contents of the box have already lost focus, we need to run all the keystroke, validation, formatting scripts again.
+    if (!hasFocus()) { // if lineEdit already had focus, undoing/redoing will still retain the focus and these scripts would execute when focus is lost or enter key is pressed.
+        m_controller->document()->processKVCFActions(textForm);
+    }
 }
 
 void TextAreaEdit::slotChanged()
 {
     Okular::FormFieldText *form = static_cast<Okular::FormFieldText *>(m_ff);
-    int cursorPos = textCursor().position();
+    QString newWidgetValueBeforeKeystroke = toPlainText();
+    QString oldContents = form->text();
+    int cursorPos;
 
-    if (toPlainText() != form->text()) {
+    if (newWidgetValueBeforeKeystroke != oldContents) {
         if (form->additionalAction(Okular::FormField::FieldModified) && m_editing && !form->isReadOnly()) {
-            m_controller->document()->processKeystrokeAction(form->additionalAction(Okular::FormField::FieldModified), form, toPlainText());
+            m_controller->document()->processKeystrokeAction(form->additionalAction(Okular::FormField::FieldModified), form, toPlainText(), m_prevCursorPos, m_prevAnchorPos);
         }
-
-        Q_EMIT m_controller->formTextChangedByWidget(pageItem()->pageNumber(), form, toPlainText(), cursorPos, m_prevCursorPos, m_prevAnchorPos);
+        // calculate cursor position after keystroke action since it is possible that the change was not accepted and widget was refreshed.
+        cursorPos = textCursor().position();
+        if (newWidgetValueBeforeKeystroke == toPlainText()) {
+            // if widget was not refreshed then emit this signal.
+            Q_EMIT m_controller->formTextChangedByWidget(pageItem()->pageNumber(), form, toPlainText(), cursorPos, m_prevCursorPos, m_prevAnchorPos, oldContents);
+        }
+    } else {
+        // we still evaluate the cursor position if no change occurs in widget contents.
+        cursorPos = textCursor().position();
     }
     m_prevCursorPos = cursorPos;
     m_prevAnchorPos = textCursor().anchor();
@@ -748,7 +867,7 @@ FileEdit::FileEdit(Okular::FormFieldText *text, PageView *pageView)
     , FormWidgetIface(this, text)
 {
     setMode(KFile::File | KFile::ExistingOnly | KFile::LocalOnly);
-    setFilter(i18n("*|All Files"));
+    setNameFilter(i18n("All Files (*)"));
     setUrl(QUrl::fromUserInput(text->text()));
     lineEdit()->setAlignment(text->textAlignment());
 
@@ -821,9 +940,10 @@ void FileEdit::slotChanged()
     Okular::FormFieldText *form = static_cast<Okular::FormFieldText *>(m_ff);
 
     QString contents = text();
+    QString oldContents = form->text();
     int cursorPos = lineEdit()->cursorPosition();
-    if (contents != form->text()) {
-        Q_EMIT m_controller->formTextChangedByWidget(pageItem()->pageNumber(), form, contents, cursorPos, m_prevCursorPos, m_prevAnchorPos);
+    if (contents != oldContents) {
+        Q_EMIT m_controller->formTextChangedByWidget(pageItem()->pageNumber(), form, contents, cursorPos, m_prevCursorPos, m_prevAnchorPos, oldContents);
     }
 
     m_prevCursorPos = cursorPos;
@@ -916,6 +1036,32 @@ void ListEdit::slotHandleFormListChangedByUndoRedo(int pageNumber, Okular::FormF
     setFocus();
 }
 
+void ListEdit::slotRefresh(Okular::FormField *form)
+{
+    if (m_ff != form) {
+        return;
+    }
+    FormWidgetIface::slotRefresh(form);
+
+    Okular::FormFieldChoice *ffc = static_cast<Okular::FormFieldChoice *>(m_ff);
+    const QList<int> selectedItems = ffc->currentChoices();
+    disconnect(this, &QListWidget::itemSelectionChanged, this, &ListEdit::slotSelectionChanged);
+    if (ffc->multiSelect()) {
+        clearSelection();
+        for (const int index : selectedItems) {
+            if (index >= 0 && index < count()) {
+                item(index)->setSelected(true);
+            }
+        }
+    } else {
+        if (selectedItems.count() == 1 && selectedItems.at(0) >= 0 && selectedItems.at(0) < count()) {
+            setCurrentRow(selectedItems.at(0));
+            scrollToItem(item(selectedItems.at(0)));
+        }
+    }
+    connect(this, &QListWidget::itemSelectionChanged, this, &ListEdit::slotSelectionChanged);
+}
+
 ComboEdit::ComboEdit(Okular::FormFieldChoice *choice, PageView *pageView)
     : QComboBox(pageView->viewport())
     , FormWidgetIface(this, choice)
@@ -937,6 +1083,7 @@ ComboEdit::ComboEdit(Okular::FormFieldChoice *choice, PageView *pageView)
     connect(this, &QComboBox::editTextChanged, this, &ComboEdit::slotValueChanged);
     connect(lineEdit(), &QLineEdit::cursorPositionChanged, this, &ComboEdit::slotValueChanged);
 
+    m_editing = false;
     setVisible(choice->isVisible());
     setCursor(Qt::ArrowCursor);
     m_prevCursorPos = lineEdit()->cursorPosition();
@@ -962,11 +1109,19 @@ void ComboEdit::slotValueChanged()
         prevText = form->choices().at(form->currentChoices().constFirst());
     }
 
-    int cursorPos = lineEdit()->cursorPosition();
+    int cursorPos;
     if (text != prevText) {
-        Q_EMIT m_controller->formComboChangedByWidget(pageItem()->pageNumber(), form, currentText(), cursorPos, m_prevCursorPos, m_prevAnchorPos);
+        if (form->additionalAction(Okular::FormField::FieldModified) && m_editing && !form->isReadOnly()) {
+            m_controller->document()->processKeystrokeAction(form->additionalAction(Okular::FormField::FieldModified), form, lineEdit()->text(), m_prevCursorPos, m_prevAnchorPos);
+        }
+        cursorPos = lineEdit()->cursorPosition();
+        if (text == lineEdit()->text()) {
+            Q_EMIT m_controller->formComboChangedByWidget(pageItem()->pageNumber(), form, currentText(), cursorPos, m_prevCursorPos, m_prevAnchorPos);
+        }
+    } else {
+        cursorPos = lineEdit()->cursorPosition();
     }
-    prevText = text;
+
     m_prevCursorPos = cursorPos;
     m_prevAnchorPos = cursorPos;
     if (lineEdit()->hasSelectedText()) {
@@ -1042,6 +1197,10 @@ bool ComboEdit::event(QEvent *e)
 {
     if (e->type() == QEvent::KeyPress) {
         QKeyEvent *keyEvent = static_cast<QKeyEvent *>(e);
+        if (keyEvent->key() == Qt::Key_Enter || keyEvent->key() == Qt::Key_Return) {
+            m_controller->document()->processKVCFActions(m_ff);
+            return true;
+        }
         if (keyEvent == QKeySequence::Undo) {
             Q_EMIT m_controller->requestUndo();
             return true;
@@ -1049,8 +1208,64 @@ bool ComboEdit::event(QEvent *e)
             Q_EMIT m_controller->requestRedo();
             return true;
         }
+    } else if (e->type() == QEvent::FocusIn) {
+        const auto ffc = static_cast<Okular::FormFieldChoice *>(m_ff);
+
+        QString prevText;
+        if (ffc->currentChoices().isEmpty()) {
+            prevText = ffc->editChoice();
+        } else {
+            prevText = ffc->choices().at(ffc->currentChoices().constFirst());
+        }
+        if (lineEdit()->text() != prevText) {
+            lineEdit()->setText(prevText);
+        }
+        QFocusEvent *focusEvent = static_cast<QFocusEvent *>(e);
+        if (focusEvent->reason() != Qt::ActiveWindowFocusReason) {
+            if (const Okular::Action *action = m_ff->additionalAction(Okular::Annotation::FocusIn)) {
+                m_controller->document()->processFocusAction(action, m_ff);
+            }
+        }
+        setFocus();
+        m_editing = true;
+    } else if (e->type() == QEvent::FocusOut) {
+        m_editing = false;
+
+        // Don't worry about focus events from other sources than the user FocusEvent to edit the field
+        QFocusEvent *focusEvent = static_cast<QFocusEvent *>(e);
+        if (focusEvent->reason() == Qt::OtherFocusReason || focusEvent->reason() == Qt::ActiveWindowFocusReason) {
+            return true;
+        }
+
+        m_controller->document()->processKVCFActions(m_ff);
+
+        if (const Okular::Action *action = m_ff->additionalAction(Okular::Annotation::FocusOut)) {
+            m_controller->document()->processFocusAction(action, m_ff);
+        }
     }
     return QComboBox::event(e);
+}
+
+void ComboEdit::slotRefresh(Okular::FormField *form)
+{
+    if (form != m_ff) {
+        return;
+    }
+    FormWidgetIface::slotRefresh(form);
+
+    disconnect(this, QOverload<int>::of(&QComboBox::currentIndexChanged), this, &ComboEdit::slotValueChanged);
+    disconnect(this, &QComboBox::editTextChanged, this, &ComboEdit::slotValueChanged);
+    Okular::FormFieldChoice *ffc = static_cast<Okular::FormFieldChoice *>(m_ff);
+    const QList<int> selectedItems = ffc->currentChoices();
+    if (selectedItems.count() == 1 && selectedItems.at(0) >= 0 && selectedItems.at(0) < count()) {
+        setCurrentIndex(selectedItems.at(0));
+    }
+
+    if (ffc->isEditable() && !ffc->editChoice().isEmpty()) {
+        lineEdit()->setText(ffc->editChoice());
+    }
+    connect(this, QOverload<int>::of(&QComboBox::currentIndexChanged), this, &ComboEdit::slotValueChanged);
+    connect(this, &QComboBox::editTextChanged, this, &ComboEdit::slotValueChanged);
 }
 
 SignatureEdit::SignatureEdit(Okular::FormFieldSignature *signature, PageView *pageView)
@@ -1177,7 +1392,7 @@ void SignatureEdit::signUnsignedSignature()
         return;
     }
 
-    Okular::FormFieldSignature *formSignature = static_cast<Okular::FormFieldSignature *>(formField());
+    const Okular::FormFieldSignature *formSignature = static_cast<Okular::FormFieldSignature *>(formField());
     PageView *pageView = static_cast<PageView *>(parent()->parent());
     SignaturePartUtils::signUnsignedSignature(formSignature, pageView, pageView->document());
 }
@@ -1199,21 +1414,21 @@ void SignatureEdit::signUnsignedSignature()
     {                                                                                                                                                                                                                                          \
         Okular::Action *act = m_ff->additionalAction(Okular::Annotation::MousePressed);                                                                                                                                                        \
         if (act) {                                                                                                                                                                                                                             \
-            m_controller->signalAction(act);                                                                                                                                                                                                   \
+            m_controller->signalMouseAction(act, m_ff, Okular::Document::FieldMouseDown);                                                                                                                                                      \
         }                                                                                                                                                                                                                                      \
         BaseClass::mousePressEvent(event);                                                                                                                                                                                                     \
     }                                                                                                                                                                                                                                          \
     void FormClass::mouseReleaseEvent(QMouseEvent *event)                                                                                                                                                                                      \
     {                                                                                                                                                                                                                                          \
-        if (!QWidget::rect().contains(event->localPos().toPoint())) {                                                                                                                                                                          \
+        if (!QWidget::rect().contains(event->position().toPoint())) {                                                                                                                                                                          \
             BaseClass::mouseReleaseEvent(event);                                                                                                                                                                                               \
             return;                                                                                                                                                                                                                            \
         }                                                                                                                                                                                                                                      \
         Okular::Action *act = m_ff->activationAction();                                                                                                                                                                                        \
         if (act && !qobject_cast<CheckBoxEdit *>(this)) {                                                                                                                                                                                      \
-            m_controller->signalAction(act);                                                                                                                                                                                                   \
+            m_controller->signalMouseAction(act, m_ff, Okular::Document::FieldMouseUp);                                                                                                                                                        \
         } else if ((act = m_ff->additionalAction(Okular::Annotation::MouseReleased))) {                                                                                                                                                        \
-            m_controller->signalAction(act);                                                                                                                                                                                                   \
+            m_controller->signalMouseAction(act, m_ff, Okular::Document::FieldMouseUp);                                                                                                                                                        \
         }                                                                                                                                                                                                                                      \
         BaseClass::mouseReleaseEvent(event);                                                                                                                                                                                                   \
     }                                                                                                                                                                                                                                          \
@@ -1237,15 +1452,15 @@ void SignatureEdit::signUnsignedSignature()
     {                                                                                                                                                                                                                                          \
         Okular::Action *act = m_ff->additionalAction(Okular::Annotation::CursorLeaving);                                                                                                                                                       \
         if (act) {                                                                                                                                                                                                                             \
-            m_controller->signalAction(act);                                                                                                                                                                                                   \
+            m_controller->signalMouseAction(act, m_ff, Okular::Document::FieldMouseExit);                                                                                                                                                      \
         }                                                                                                                                                                                                                                      \
         BaseClass::leaveEvent(event);                                                                                                                                                                                                          \
     }                                                                                                                                                                                                                                          \
-    void FormClass::enterEvent(QEvent *event)                                                                                                                                                                                                  \
+    void FormClass::enterEvent(QEnterEvent *event)                                                                                                                                                                                             \
     {                                                                                                                                                                                                                                          \
         Okular::Action *act = m_ff->additionalAction(Okular::Annotation::CursorEntering);                                                                                                                                                      \
         if (act) {                                                                                                                                                                                                                             \
-            m_controller->signalAction(act);                                                                                                                                                                                                   \
+            m_controller->signalMouseAction(act, m_ff, Okular::Document::FieldMouseEnter);                                                                                                                                                     \
         }                                                                                                                                                                                                                                      \
         BaseClass::enterEvent(event);                                                                                                                                                                                                          \
     }

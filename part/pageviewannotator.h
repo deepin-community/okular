@@ -13,7 +13,9 @@
 #include <KActionCollection>
 
 #include "annotationtools.h"
+#include "core/annotations.h"
 #include "pageviewutils.h"
+#include "signaturepartutils.h"
 
 class QKeyEvent;
 class QMouseEvent;
@@ -68,6 +70,8 @@ public:
 
     void setSignatureMode(bool enabled);
     bool signatureMode() const;
+
+    void startSigning(SignaturePartUtils::SigningInformation *info);
 
     // returns the preferred cursor for the current tool. call this only
     // if active() == true
@@ -140,7 +144,12 @@ Q_SIGNALS:
      * This signal is emitted whenever an annotation tool is activated or all the tools get deactivated
      */
     void toolActive(bool active);
-    void requestOpenFile(const QString &filePath, int pageNumber);
+    /**
+     * Requests opening of a newly signed file
+     * \param filePath path to signed file
+     * \param pageNumber page to show (1-indexed)
+     */
+    void requestOpenNewlySignedFile(const QString &filePath, int pageNumber);
 
 private:
     void reparseBuiltinToolsConfig();

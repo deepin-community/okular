@@ -14,9 +14,9 @@ Copyright: 2003-2022, Albert Astals Cid <aacid@kde.org>
            2004, Antti Markus <antti.markus@starman.ee>
            2013, Azat Khuzhin <a3at.mail@gmail.com>
            2003, Benjamin Meyer <benjamin@csh.rit.edu>
-           2002, Bill Janssen
            2006-2009, Brad Hards <bradh@frogmouth.net>
            2019, Bubli <Katarina.Behrens@cib.de>
+           2024, Carl Schwan <carl@carlschwan.eu>
            2018, Chinmoy Ranjan Pradhan <chinmoyrp65@gmail.com
            2018, Chinmoy Ranjan Pradhan <chinmoyrp65@gmail.com>
            2002, Chris Cheney <ccheney@cheney.cx>
@@ -35,8 +35,7 @@ Copyright: 2003-2022, Albert Astals Cid <aacid@kde.org>
            2012-2013, Fabio D 'Urso <fabiodurso@hotmail.it>
            1990-1995, Frank D. Cringle.
            2014, Frederik Gladhorn <gladhorn@kde.org>
-           2005, Georgy Yunaev <tim@krasnogorsk.ru>
-           2004-2007, Georgy Yunaev gyunaev@ulduzsoft.com
+           2002-2025, g10 Code GmbH
            2017, Gilbert Assaf <gassaf@gmx.de>
            2012, Guillermo A. Amaral B. <gamaral@kde.org>
            2008, Harri Porten <porten@kde.org>
@@ -52,6 +51,7 @@ Copyright: 2003-2022, Albert Astals Cid <aacid@kde.org>
            2013, Jon Mease <jon.mease@gmail.com>
            2019, João Netto <joaonetto901@gmail.com>
            2017, Julian Wolff <wolff@julianwolff.de>
+           2004, Klarälvdalens Datakonsult AB
            2017-2018, Klarälvdalens Datakonsult AB a KDAB Group company <info@kdab.com>
            2003, Kurt Pfeifle <kpfeifle@danka.de>
            2003-2015, Laurent Montel <montel@kde.org>
@@ -70,8 +70,7 @@ Copyright: 2003-2022, Albert Astals Cid <aacid@kde.org>
            2006-2010, Pino Toscano <pino@kde.org>
            2006, Pino Toscano <toscano.pino@tiscali.it>
            2005, Piotr Szymanski <niedakh@gmail.com>
-           2005, Piotr Szymański <niedakh@gmail.com>
-           2003, Razvan Cojocaru <razvanco@gmx.net>
+           2024, Pratham Gandhi <ppg.1382@gmail.com>
            2015, Saheb Preet Singh <saheb.preet@gmail.com>
            2019-2020, Simone Gaiarin <simgunz@gmail.com>
            2001-2006, Stefan Kebekus
@@ -85,44 +84,89 @@ Copyright: 2003-2022, Albert Astals Cid <aacid@kde.org>
            2004-2006, Wilfried Huss
 License: GPL-2.0-or-later
 
+Files: po/*
+Copyright: 2007-2024, A S Alam <aalam@users.sf.net>
+           2023-2025, Adrián Chaves (Gallaecio)
+           2023, Agron Selimaj <as9902613@gmail.com>
+           2018-2024, Alexander Yavorsky <kekcuha@gmail.com>
+           2011-2024, Antonis Geralis <capoiosct@gmail.com>
+           2007-2025, Eloy Cuadra <ecuadra@eloihr.net>
+           2022-2025, Emir SARI <emir_sari@icloud.com>
+           2024, Enol P. <enolp@softastur.org>
+           2023-2024, Frank Steinmetzger <dev-kde@felsenfleischer.de>
+           2008-2025, Freek de Kruijf <freek@opensuse.org>
+           2009-2025, Freek de Kruijf <freekdekruijf@kde.nl>
+           2023-2025, Geraldo Simiao <geraldosimiao@fedoraproject.org>
+           2013-2025, Giovanni Sora <g.sora@tiscali.it>
+           2025, Guilherme Marçal Silva <guimarcalsilva@gmail.com>
+           2023-2024, Guðmundur Erlingsson <gudmundure@gmail.com>
+           2013, Javier Viñal <fjvinal@gmail.com>
+           2010-2024, Johannes Obermayr <johannesobermayr@gmx.de>
+           2005-2024, Jure Repinc <jlp@holodeck1.com>
+           2024, kali <shreekantkalwar@gmail.com>
+           2024, kali <skkalwar999@gmail.com>
+           2024, KDE euskaratzeko proiektuaren arduraduna <xalba@ni.eus>
+           2023-2025, KDE euskaratzeko proiektuko arduraduna <xalba@ni.eus>
+           2020-2024, Kheyyam Gojayev <xxmn77@gmail.com>
+           2023-2025, Kisaragi Hiu <mail@kisaragi-hiu.com>
+           2021-2025, Kishore G <kishore96@gmail.com>
+           2021-2024, Kristof Kiszel <kiszel.kristof@gmail.com>
+           2024, Kristof Kiszel <ulysses@fsf.hu>
+           2007-2025, Luigi Toscano <luigi.toscano@tiscali.it>
+           2019-2024, Matej Mrenica <matejm98mthw@gmail.com>
+           2022-2025, Mincho Kondarev <mkondarev@yahoo.de>
+           2021-2025, Olesya Gerasimenko <translation-team@basealt.ru>
+           2007-2024, Shinjo Park <kde@peremen.name>
+           2007-2025, Stefan Asserhäll <stefan.asserhall@gmail.com>
+           2014-2024, Steve Allewell <steve.allewell@gmail.com>
+           2012-2025, Tommi Nieminen <translator@legisign.org>
+           2023-2025, Toms Trasuns <toms.trasuns@posteo.net>
+           2023-2025, Toms Trasūns <toms.trasuns@posteo.net>
+           2021-2024, Vit Pelcak <vit@pelcak.org>
+           2010-2024, Vít Pelčák <vit@pelcak.org>
+           2022-2024, Wantoyèk <wantoyek@gmail.com>
+           2012-2025, Xavier Besnard <xavier.besnard@kde.org>
+           2023-2025, Yaron Shahrabani <sh.yaron@gmail.com>
+           2008-2025, zayed <zayed.alsaidi@gmail.com>
+           2021-2024, Zayed Al-Saidi <zayed.alsaidi@gmail.com>
+           2011-2025, Łukasz Wojniłowicz <lukasz.wojnilowicz@gmail.com>
+License: GPL-2.0-or-later
+
 Files: generators/dvi/dviFile.cpp
        generators/dvi/dviRenderer_draw.cpp
        generators/dvi/TeXFont_PK.cpp
        generators/dvi/util.cpp
        generators/dvi/vf.cpp
-Copyright: 1994, Paul Vojta. All rights reserved.
+       mobile/components/CMakeLists.txt
+Copyright: 2024, Carl Schwan <carl@carlschwan.eu>
+           1994, Paul Vojta. All rights reserved.
 License: BSD-2-Clause
 
-Files: cmake/modules/FindCHM.cmake
-       cmake/modules/FindDiscount.cmake
+Files: cmake/modules/FindDiscount.cmake
        cmake/modules/FindEPub.cmake
        cmake/modules/FindLibSpectre.cmake
-       cmake/modules/FindLibZip.cmake
 Copyright: 2008, Albert Astals Cid <aacid@kde.org>
            2017, Julian Wolff <wolff@julianwolff.de>
            2006-2008, Pino Toscano <pino@kde.org>
-           2006, Pino Toscano <toscano.pino@tiscali.it>
            2018, Sune Vuorela <sune@kde.org>
 License: BSD-3-Clause
 
-Files: generators/chm/org.kde.okular-chm.metainfo.xml
-  generators/comicbook/org.kde.okular-comicbook.metainfo.xml
-  generators/djvu/org.kde.okular-djvu.metainfo.xml
-  generators/dvi/org.kde.okular-dvi.metainfo.xml
-  generators/epub/org.kde.okular-epub.metainfo.xml
-  generators/fax/org.kde.okular-fax.metainfo.xml
-  generators/fictionbook/org.kde.okular-fb.metainfo.xml
-  generators/kimgio/org.kde.okular-kimgio.metainfo.xml
-  generators/markdown/org.kde.okular-md.metainfo.xml
-  generators/mobipocket/org.kde.okular-mobipocket.metainfo.xml
-  generators/plucker/org.kde.okular-plucker.metainfo.xml
-  generators/poppler/org.kde.okular-poppler.metainfo.xml
-  generators/spectre/org.kde.okular-spectre.metainfo.xml
-  generators/tiff/org.kde.okular-tiff.metainfo.xml
-  generators/txt/org.kde.okular-txt.metainfo.xml
-  generators/xps/org.kde.okular-xps.metainfo.xml
-  mobile/app/org.kde.okular.kirigami.appdata.xml
-  shell/org.kde.okular.appdata.xml
+Files: generators/comicbook/org.kde.okular-comicbook.metainfo.xml
+       generators/djvu/org.kde.okular-djvu.metainfo.xml
+       generators/dvi/org.kde.okular-dvi.metainfo.xml
+       generators/epub/org.kde.okular-epub.metainfo.xml
+       generators/fax/org.kde.okular-fax.metainfo.xml
+       generators/fictionbook/org.kde.okular-fb.metainfo.xml
+       generators/kimgio/org.kde.okular-kimgio.metainfo.xml
+       generators/markdown/org.kde.okular-md.metainfo.xml
+       generators/mobipocket/org.kde.okular-mobipocket.metainfo.xml
+       generators/poppler/org.kde.okular-poppler.metainfo.xml
+       generators/spectre/org.kde.okular-spectre.metainfo.xml
+       generators/tiff/org.kde.okular-tiff.metainfo.xml
+       generators/txt/org.kde.okular-txt.metainfo.xml
+       generators/xps/org.kde.okular-xps.metainfo.xml
+       mobile/app/org.kde.okular.kirigami.appdata.xml
+       shell/org.kde.okular.appdata.xml
 Copyright: no-info-found
 License: CC0-1.0
 Comment: Manually collected
@@ -137,29 +181,6 @@ Files: part/magnifierview.cpp
 Copyright: None
 License: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
 
-Files: generators/chm/lib/ebook_chm.cpp
-       generators/chm/lib/ebook_chm_encoding.cpp
-       generators/chm/lib/ebook_chm_encoding.h
-       generators/chm/lib/ebook_chm.h
-       generators/chm/lib/ebook.cpp
-       generators/chm/lib/ebook_epub.cpp
-       generators/chm/lib/ebook_epub.h
-       generators/chm/lib/ebook.h
-       generators/chm/lib/ebook_search.cpp
-       generators/chm/lib/ebook_search.h
-       generators/chm/lib/helper_entitydecoder.cpp
-       generators/chm/lib/helper_entitydecoder.h
-       generators/chm/lib/helper_search_index.cpp
-       generators/chm/lib/helper_search_index.h
-       generators/chm/lib/helperxmlhandler_epubcontainer.cpp
-       generators/chm/lib/helperxmlhandler_epubcontainer.h
-       generators/chm/lib/helperxmlhandler_epubcontent.cpp
-       generators/chm/lib/helperxmlhandler_epubcontent.h
-       generators/chm/lib/helperxmlhandler_epubtoc.cpp
-       generators/chm/lib/helperxmlhandler_epubtoc.h
-Copyright: 2004-2014, George Yunaev gyunaev@ulduzsoft.com
-License: GPL-3.0-or-later
-
 Files: part/ktreeviewsearchline.cpp
        part/ktreeviewsearchline.h
        part/okmenutitle.cpp
@@ -170,18 +191,26 @@ Copyright: 2006, Hamish Rodda <rodda@kde.org>
            2003, Scott Wheeler <wheeler@kde.org>
 License: LGPL-2.0-only
 
-Files: generators/chm/kio-msits/kio_mits_debug.cpp
-       generators/chm/kio-msits/kio_mits_debug.h
-       generators/chm/kio-msits/msits.cpp
-       generators/fax/fax_debug.cpp
+Files: generators/fax/fax_debug.cpp
        generators/fax/fax_debug.h
        generators/spectre/spectre_debug.cpp
        generators/spectre/spectre_debug.h
-       mobile/app/package/contents/ui/TreeItem.qml
-       mobile/app/package/contents/ui/TreeViewDecoration.qml
+       mobile/app/ui/TreeItem.qml
+       mobile/app/ui/TreeViewDecoration.qml
 Copyright: 2014, Laurent Montel <montel@kde.org>
            2020, Marco Martin <mart@kde.org>
 License: LGPL-2.0-or-later
+
+Files: po/ca/*.po
+       po/ca@valencia/*.po
+       po/uk/*.po
+Copyright: 2003-2006, Andriy Rysin <rysin@kde.org>
+           2013-2020, Antoni Bella Pérez <antonibella5@yahoo.com>
+           2004-2005, Eugene Onischenko <oneugene@ukr.net>
+           2004-2008, Ivan Petrouchtchak <fr.ivan@ukrainian-orthodox.org>
+           2007-2025, Josep M. Ferrer <txemaq@gmail.com>
+           2008-2025, Yuri Chornoivan <yurchor@ukr.net>
+License: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
 
 Files: core/synctex/synctex_parser_advanced.h
        core/synctex/synctex_parser.c
@@ -272,10 +301,7 @@ License: GPL-2.0-only
  General Public License for more details.
  .
  You should have received a copy of the GNU General Public License
- along with this program; if not, write to the Free Software
- Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
- 02110-1301, USA. Also add information on how to contact you by
- electronic and paper mail.
+ along with this program. If not, see <http://www.gnu.org/licenses/>.
  .
  On Debian systems, the complete text of the GNU General Public
  License version 2 can be found in
@@ -293,10 +319,7 @@ License: GPL-2.0-or-later
  General Public License for more details.
  .
  You should have received a copy of the GNU General Public License
- along with this program; if not, write to the Free Software
- Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
- 02110-1301, USA. Also add information on how to contact you by
- electronic and paper mail.
+ along with this program. If not, see <http://www.gnu.org/licenses/>.
  .
  On Debian systems, the complete text of the GNU General Public
  License version 2 can be found in
@@ -319,25 +342,6 @@ License: GPL-3.0-only
  License version 3 can be found in
  `/usr/share/common-licenses/GPL-3’.
 
-License: GPL-3.0-or-later
- This program is free software: you can redistribute it and/or modify
- it under the terms of the GNU General Public License as published by
- the Free Software Foundation, either version 3 of the License, or
- (at your option) any later version.
- .
- This program is distributed in the hope that it will be useful, but
- WITHOUT ANY WARRANTY; without even the implied warranty of
- MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
- General Public License for more details.
- .
- You should have received a copy of the GNU General Public License
- along with this program.  If not, see
- <http://www.gnu.org/licenses/>.
- .
- On Debian systems, the complete text of the GNU General Public
- License version 3 can be found in
- `/usr/share/common-licenses/GPL-3’.
-
 License: LGPL-2.0-only
  This library is free software; you can redistribute it and/or modify
  it under the terms of the GNU Library General Public License version
@@ -349,9 +353,8 @@ License: LGPL-2.0-only
  Library General Public License for more details.
  .
  You should have received a copy of the GNU Library General Public
- License along with this library; if not, write to the Free Software
- Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA
- 02110-1301, USA.
+ License along with this library; if not, see
+ <https://www.gnu.org/licenses/>.
  .
  On Debian systems, the complete text of the GNU Library General
  Public License version 2 can be found in
@@ -369,14 +372,49 @@ License: LGPL-2.0-or-later
  Library General Public License for more details.
  .
  You should have received a copy of the GNU Library General Public
- License along with this library; if not, write to the Free Software
- Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA
- 02110-1301, USA.
+ License along with this library; if not, see
+ <https://www.gnu.org/licenses/>.
  .
  On Debian systems, the complete text of the GNU Library General
  Public License version 2 can be found in
  `/usr/share/common-licenses/LGPL-2’.
 
+License: LGPL-2.1-only
+ This library is free software; you can redistribute it and/or modify
+ it under the terms of the GNU Lesser General Public License version
+ 2.1 as published by the Free Software Foundation.
+ .
+ This library is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ Lesser General Public License for more details.
+ .
+ You should have received a copy of the GNU Lesser General Public
+ License along with this library; if not, see
+ <https://www.gnu.org/licenses/>.
+ .
+ On Debian systems, the complete text of the GNU Lesser General
+ Public License version 2.1 can be found in
+ `/usr/share/common-licenses/LGPL-2.1’.
+
+License: LGPL-3.0-only
+ This library is free software; you can redistribute it and/or modify
+ it under the terms of the GNU Lesser General Public License version
+ 3 as published by the Free Software Foundation.
+ .
+ This library is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ Lesser General Public License for more details.
+ .
+ You should have received a copy of the GNU Lesser General Public
+ License along with this library.  If not, see
+ <http://www.gnu.org/licenses/>.
+ .
+ On Debian systems, the complete text of the GNU Lesser General
+ Public License version 3 can be found in
+ `/usr/share/common-licenses/LGPL-3’.
+ 
 License: LicenseRef-KDE-Accepted-GPL
  This library is free software; you can redistribute it and/or modify
  it under the terms of the GNU General Public License as published by
@@ -391,6 +429,20 @@ License: LicenseRef-KDE-Accepted-GPL
  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
  General Public License for more details.
 
+License: LicenseRef-KDE-Accepted-LGPL
+ This library is free software; you can redistribute it and/or modify
+ it under the terms of the GNU Lesser General Public License as
+ published by the Free Software Foundation; either version 3 of the
+ license or (at your option) any later version that is accepted by
+ the membership of KDE e.V. (or its successor approved by the
+ membership of KDE e.V.), which shall act as a proxy as defined in
+ Section 6 of version 3 of the license.
+ .
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+ General Public License for more details.
+ 
 License: X11
  Permission is hereby granted, free of charge, to any person
  obtaining a copy of this software and associated documentation files

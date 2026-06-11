@@ -46,6 +46,12 @@ public:
     enum PublicKeyType { RsaKey, DsaKey, EcKey, OtherKey };
 
     /**
+     * Certificate types
+     * @since 25.04
+     */
+    enum CertificateType { X509 /** X509 standardized certificates */, PGP /** PGP keys (Custom extension) */ };
+
+    /**
      * Certificate key usage extensions.
      */
     enum KeyUsageExtension { KuDigitalSignature = 0x80, KuNonRepudiation = 0x40, KuKeyEncipherment = 0x20, KuDataEncipherment = 0x10, KuKeyAgreement = 0x08, KuKeyCertSign = 0x04, KuClrSign = 0x02, KuEncipherOnly = 0x01, KuNone = 0x00 };
@@ -65,6 +71,21 @@ public:
      * @since 23.08
      */
     enum class EmptyString { /** Empty strings should just be empty*/ Empty, TranslatedNotAvailable /** Empty strings should be a localized version of "Not available" */ };
+
+    /** A signing key can be located in different places
+     * sometimes, for the user, it might be easier to pick
+     * the key located on a card if it have some visual
+     * indicator that it is somehow removable.
+     *
+     * \note a keylocation for a certificate without a private
+     *key (cannot be used for signing) will likely be "Unknown"
+     */
+    enum class KeyLocation {
+        Unknown,      /** We don't know the location */
+        Other,        /** We know the location, but it is somehow not covered by this enum */
+        Computer,     /** The key is on this computer */
+        HardwareToken /** The key is on a dedicated hardware token, either a smartcard or a dedicated usb token (e.g. gnuk, nitrokey or yubikey) */
+    };
 
     /**
      * Destructor
@@ -237,6 +258,21 @@ public:
      * @since 23.08
      */
     void setCertificateData(const QByteArray &certificateData);
+    /*
+     * Sets the location of the certificate
+     *
+     * see \ref KeyLocation enum for details
+     * @since 24.02
+     */
+    void setKeyLocation(KeyLocation location);
+
+    /**
+     * the location of the certificate
+     *
+     * see \ref KeyLocation enum for details
+     * @since 24.02
+     */
+    KeyLocation keyLocation() const;
 
     /**
      * The backend where the certificate originates.
@@ -267,6 +303,23 @@ public:
      * @since 23.08
      */
     void setCheckPasswordFunction(const std::function<bool(const QString &)> &passwordFunction);
+
+    bool isQualified() const;
+    void setQualified(bool qualified);
+
+    /**
+     * @since 25.04
+     * \see also \ref CertificateType
+     * @return certificateType
+     */
+    CertificateType certificateType() const;
+
+    /**
+     * @since 25.04
+     * sets the certificateType
+     * \see also \ref CertificateType
+     */
+    void setCertificateType(CertificateType type);
 
     CertificateInfo();
     CertificateInfo(const CertificateInfo &other);
@@ -303,14 +356,15 @@ public:
      * The verification result of the certificate.
      */
     enum CertificateStatus {
-        CertificateStatusUnknown,   ///< The certificate status is unknown for some reason.
-        CertificateTrusted,         ///< The certificate is considered trusted.
-        CertificateUntrustedIssuer, ///< The issuer of this certificate has been marked as untrusted by the user.
-        CertificateUnknownIssuer,   ///< The certificate trust chain has not finished in a trusted root certificate.
-        CertificateRevoked,         ///< The certificate was revoked by the issuing certificate authority.
-        CertificateExpired,         ///< The signing time is outside the validity bounds of this certificate.
-        CertificateGenericError,    ///< The certificate could not be verified.
-        CertificateNotVerified      ///< The certificate is not yet verified.
+        CertificateStatusUnknown,          ///< The certificate status is unknown for some reason.
+        CertificateTrusted,                ///< The certificate is considered trusted.
+        CertificateUntrustedIssuer,        ///< The issuer of this certificate has been marked as untrusted by the user.
+        CertificateUnknownIssuer,          ///< The certificate trust chain has not finished in a trusted root certificate.
+        CertificateRevoked,                ///< The certificate was revoked by the issuing certificate authority.
+        CertificateExpired,                ///< The signing time is outside the validity bounds of this certificate.
+        CertificateGenericError,           ///< The certificate could not be verified.
+        CertificateNotVerified,            ///< The certificate is not yet verified.
+        CertificateVerificationInProgress, ///< The certification is not yet verified, but in progress \since 24.08
     };
 
     /**
@@ -515,6 +569,28 @@ private:
     Q_DISABLE_COPY(CertificateStore)
 };
 
+/**
+ * \since 24.12
+ */
+enum SigningResult {
+    SigningSuccess,       ///< everything ok
+    FieldAlreadySigned,   ///< couldn't sign because already signed
+    GenericSigningError,  ///< generic (catch-all) error
+    InternalSigningError, ///< Internal signing error. This is likely a application or poppler bug \since 25.04
+    KeyMissing,           ///< requested key not found \since 25.04
+    SignatureWriteFailed, ///< writing error \since 25.04
+    UserCancelled,        ///< user aborted \since 25.04
+    BadPassphrase,        ///< bad passphrase \since 25.04
+};
+
+/**
+ * User strings for signing errors
+ * \param SigningResult
+ * \param possible argument for the signing result
+ * \since 25.04
+ */
+
+OKULARCORE_EXPORT QString errorString(SigningResult result, const QVariant &additionalMessage);
 }
 
 #endif

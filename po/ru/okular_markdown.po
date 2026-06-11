@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2023-08-04 02:24+0000\n"
+"POT-Creation-Date: 2024-04-23 00:37+0000\n"
 "PO-Revision-Date: 2019-08-01 08:54+0300\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -29,27 +29,27 @@ msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr "aspotashev@gmail.com"
 
-#: converter.cpp:62
+#: converter.cpp:83 converter.cpp:117
 #, kde-format
 msgid "Failed to open the document"
 msgstr "Не удалось открыть документ"
 
-#: converter.cpp:105 converter.cpp:123
+#: converter.cpp:130 converter.cpp:148
 #, kde-format
 msgid "Failed to compile the Markdown document."
 msgstr "Не удалось скомпилировать документ Markdown."
 
-#: generator_md.cpp:56
+#: generator_md.cpp:58
 #, kde-format
 msgid "Enable SmartyPants formatting"
 msgstr "Использовать форматирование SmartyPants"
 
-#: generator_md.cpp:58
+#: generator_md.cpp:60
 #, kde-format
 msgid "Markdown"
 msgstr "Markdown"
 
-#: generator_md.cpp:58
+#: generator_md.cpp:60
 #, kde-format
 msgid "Markdown Backend Configuration"
 msgstr "Настройка поддержки формата Markdown"

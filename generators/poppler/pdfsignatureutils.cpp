@@ -56,6 +56,37 @@ static Okular::CertificateInfo::PublicKeyType fromPoppler(Poppler::CertificateIn
     return Okular::CertificateInfo::OtherKey;
 }
 
+#if POPPLER_VERSION_MACRO > QT_VERSION_CHECK(23, 8, 0)
+static Okular::CertificateInfo::KeyLocation fromPoppler(Poppler::CertificateInfo::KeyLocation location)
+{
+    switch (location) {
+    case Poppler::CertificateInfo::KeyLocation::Computer:
+        return Okular::CertificateInfo::KeyLocation::Computer;
+    case Poppler::CertificateInfo::KeyLocation::Unknown:
+        return Okular::CertificateInfo::KeyLocation::Unknown;
+    case Poppler::CertificateInfo::KeyLocation::HardwareToken:
+        return Okular::CertificateInfo::KeyLocation::HardwareToken;
+    case Poppler::CertificateInfo::KeyLocation::Other:
+        return Okular::CertificateInfo::KeyLocation::Other;
+    }
+    return Okular::CertificateInfo::KeyLocation::Unknown;
+}
+#endif
+
+#if POPPLER_VERSION_MACRO >= QT_VERSION_CHECK(25, 2, 90)
+static Okular::CertificateInfo::CertificateType fromPoppler(Poppler::CertificateInfo::CertificateType type)
+{
+    switch (type) {
+    case Poppler::CertificateInfo::CertificateType::PGP:
+        return Okular::CertificateInfo::CertificateType::PGP;
+    case Poppler::CertificateInfo::CertificateType::X509:
+        return Okular::CertificateInfo::CertificateType::X509;
+    }
+    // fallback, it's probably X.509
+    return Okular::CertificateInfo::CertificateType::X509;
+}
+#endif
+
 Okular::CertificateInfo fromPoppler(const Poppler::CertificateInfo &pInfo)
 {
     Okular::CertificateInfo oInfo;
@@ -79,6 +110,9 @@ Okular::CertificateInfo fromPoppler(const Poppler::CertificateInfo &pInfo)
     oInfo.setPublicKeyStrength(pInfo.publicKeyStrength());
     oInfo.setSelfSigned(pInfo.isSelfSigned());
     oInfo.setCertificateData(pInfo.certificateData());
+#if POPPLER_VERSION_MACRO > QT_VERSION_CHECK(23, 8, 0)
+    oInfo.setKeyLocation(fromPoppler(pInfo.keyLocation()));
+#endif
     oInfo.setCheckPasswordFunction([pInfo](const QString &password) {
 #if POPPLER_VERSION_MACRO >= QT_VERSION_CHECK(23, 06, 0)
         auto backend = Poppler::activeCryptoSignBackend();
@@ -96,6 +130,13 @@ Okular::CertificateInfo fromPoppler(const Poppler::CertificateInfo &pInfo)
     if (Poppler::activeCryptoSignBackend() == Poppler::CryptoSignBackend::GPG) {
         oInfo.setBackend(Okular::CertificateInfo::Backend::Gpg);
     }
+#endif
+#if POPPLER_VERSION_MACRO >= QT_VERSION_CHECK(24, 12, 0)
+    oInfo.setQualified(pInfo.isQualified());
+#endif
+
+#if POPPLER_VERSION_MACRO >= QT_VERSION_CHECK(25, 02, 90)
+    oInfo.setCertificateType(fromPoppler(pInfo.certificateType()));
 #endif
     return oInfo;
 }
@@ -117,6 +158,10 @@ Okular::SignatureInfo::CertificateStatus fromPoppler(Poppler::SignatureValidatio
         return Okular::SignatureInfo::CertificateGenericError;
     case Poppler::SignatureValidationInfo::CertificateNotVerified:
         return Okular::SignatureInfo::CertificateNotVerified;
+#if POPPLER_VERSION_MACRO > QT_VERSION_CHECK(24, 04, 0)
+    case Poppler::SignatureValidationInfo::CertificateVerificationInProgress:
+        return Okular::SignatureInfo::CertificateVerificationInProgress;
+#endif
     default:
         return Okular::SignatureInfo::CertificateStatusUnknown;
     }

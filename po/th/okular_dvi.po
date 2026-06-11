@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2022-04-09 00:43+0000\n"
+"POT-Creation-Date: 2024-08-16 00:38+0000\n"
 "PO-Revision-Date: 2010-12-18 14:23+0700\n"
 "Last-Translator: Thanomsub Noppaburana <donga.nb@gmail.com>\n"
 "Language-Team: Thai <thai-l10n@googlegroups.com>\n"
@@ -182,7 +182,7 @@ msgstr ""
 msgid "The DVI code set a character of an unknown font."
 msgstr ""
 
-#: dviRenderer_draw.cpp:270 dviRenderer_prescan.cpp:668
+#: dviRenderer_draw.cpp:270 dviRenderer_prescan.cpp:667
 #, kde-format
 msgid "The DVI code referred to font #%1, which was not previously defined."
 msgstr ""
@@ -261,21 +261,36 @@ msgid ""
 "document might be unreadable.</qt>"
 msgstr ""
 
-#: fontpool.cpp:481
+#: fontpool.cpp:482
 #, fuzzy, kde-format
 #| msgid "Currently generating %1 at %2 dpi"
 msgid "Currently generating %1 at %2 dpi..."
 msgstr "ตอนนี้กำลังทำการสร้าง %1 ที่ความละเอียด %2 จุดต่อนิ้ว (dpi)"
 
-#: generator_dvi.cpp:293
+#: generator_dvi.cpp:287
 #, kde-format
 msgid "Generator/Date"
 msgstr "ตัวสร้าง/วันที่"
 
-#: generator_dvi.cpp:382
+#: generator_dvi.cpp:376
 #, kde-format
 msgid "Font file not found"
 msgstr "ไม่พบแฟ้มแบบอักษร"
+
+#: pageSize.cpp:298
+#, kde-format
+msgid "%1 × %2"
+msgstr ""
+
+#: pageSize.cpp:311
+#, kde-format
+msgid "%1 × %2 mm"
+msgstr ""
+
+#: pageSize.cpp:313
+#, kde-format
+msgid "%1 × %2 in"
+msgstr ""
 
 #: pageSize.cpp:318
 #, kde-format
@@ -287,7 +302,7 @@ msgstr "แนวตั้ง"
 msgid "landscape"
 msgstr "แนวนอน"
 
-#: psgs.cpp:284
+#: psgs.cpp:283
 #, kde-format
 msgid ""
 "The version of Ghostview that is installed on this computer does not contain "

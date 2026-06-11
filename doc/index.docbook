@@ -47,13 +47,11 @@ Context menu actions like Rename Bookmarks etc.)
 			<keyword>tiff</keyword>
 			<keyword>djvu</keyword>
 			<keyword>dvi</keyword>
-			<keyword>chm</keyword>
 			<keyword>xps</keyword>
 			<keyword>comicbook</keyword>
 			<keyword>fictionbook</keyword>
 			<keyword>markdown</keyword>
 			<keyword>mobipocket</keyword>
-			<keyword>plucker</keyword>
 			<keyword>annotation</keyword>
 		</keywordset>
 	</bookinfo>
@@ -64,7 +62,7 @@ Context menu actions like Rename Bookmarks etc.)
 			improved presentation support and annotation support.
 		</para>
 		<para>
-			&okular; supports a lot of different formats like &PDF;, &PostScript;, Tiff, CHM, DjVU, Images (png, jpg, &etc;)
+			&okular; supports a lot of different formats like &PDF;, &PostScript;, Tiff, DjVU, Images (png, jpg, &etc;)
 			XPS, Fiction Books, Comic Book, Plucker, EPub, Fax and Markdown.
 			For all supported formats and their features see <ulink url="https://okular.kde.org/formats.php">
 			&okular; Document Format Handlers</ulink>.
@@ -2665,8 +2663,8 @@ Context menu actions like Rename Bookmarks etc.)
 					<term><guilabel>Default Zoom</guilabel></term>
 					<listitem>
 						<para>
-							This options specifies the default zoom mode for file which were never
-							opened before. For those files which were opened before the previous zoom mode
+							This option specifies the default zoom mode for files which were never
+							opened before. For those files which were opened before, the previous zoom mode
 							is applied.
 						</para>
 					</listitem>

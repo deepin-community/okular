@@ -34,7 +34,7 @@
 extern QPainter foreGroundPaint;
 extern void parse_special_argument(const QString &strg, const char *argument_name, int *variable);
 
-//#define DEBUG_PRESCAN
+// #define DEBUG_PRESCAN
 
 void dviRenderer::prescan_embedPS(char *cp, quint8 *beginningOfSpecialCommand)
 {
@@ -388,7 +388,7 @@ void dviRenderer::prescan_ParsePSSpecial(const QString &cp)
                 }
                 prebookmarks.append(PreBookmark(PDFencodingToQString(cp.section(QLatin1Char('('), 2, 2).section(QLatin1Char(')'), 0, 0)),
                                                 cp.section(QLatin1Char('('), 1, 1).section(QLatin1Char(')'), 0, 0),
-                                                childrenNumberAndMoreStuff.leftRef(indexOfFirstNonDigit).toUInt()));
+                                                QStringView {childrenNumberAndMoreStuff}.left(indexOfFirstNonDigit).toUInt()));
             }
             return;
         }
@@ -513,7 +513,7 @@ void dviRenderer::prescan_ParsePSFileSpecial(const QString &cp)
     return;
 }
 
-void dviRenderer::prescan_ParseSourceSpecial(const QString &cp)
+void dviRenderer::prescan_ParseSourceSpecial(QStringView cp)
 {
     // if no rendering takes place, i.e. when the DVI file is first
     // loaded, generate a DVI_SourceFileAnchor. These anchors are used
@@ -527,9 +527,9 @@ void dviRenderer::prescan_ParseSourceSpecial(const QString &cp)
             break;
         }
     }
-    quint32 sourceLineNumber = cp.leftRef(j).toUInt();
+    quint32 sourceLineNumber = cp.left(j).toUInt();
     QFileInfo fi1(dviFile->filename);
-    QString sourceFileName = QFileInfo(fi1.dir(), cp.mid(j).trimmed()).absoluteFilePath();
+    QString sourceFileName = QFileInfo(fi1.dir(), cp.mid(j).trimmed().toString()).absoluteFilePath();
     Length l;
     l.setLength_in_inch(currinf.data.dvi_v / (resolutionInDPI * shrinkfactor));
     DVI_SourceFileAnchor sfa(sourceFileName, sourceLineNumber, current_page + 1, l);
@@ -611,13 +611,13 @@ void dviRenderer::prescan_parseSpecials(char *cp, quint8 *)
 
 void dviRenderer::prescan_setChar(unsigned int ch)
 {
-    TeXFontDefinition *fontp = currinf.fontp;
+    const TeXFontDefinition *fontp = currinf.fontp;
     if (fontp == nullptr) {
         return;
     }
 
     if (currinf.set_char_p == &dviRenderer::set_char) {
-        glyph *g = ((TeXFont *)(currinf.fontp->font))->getGlyph(ch, true, globalColor);
+        const glyph *g = ((TeXFont *)(currinf.fontp->font))->getGlyph(ch, true, globalColor);
         if (g == nullptr) {
             return;
         }
@@ -626,7 +626,7 @@ void dviRenderer::prescan_setChar(unsigned int ch)
     }
 
     if (currinf.set_char_p == &dviRenderer::set_vf_char) {
-        macro *m = &currinf.fontp->macrotable[ch];
+        const macro *m = &currinf.fontp->macrotable[ch];
         if (m->pos == nullptr) {
             return;
         }
@@ -646,7 +646,6 @@ void dviRenderer::prescan(parseSpecials specialParser)
     }
 
     qint32 RRtmp = 0, WWtmp = 0, XXtmp = 0, YYtmp = 0, ZZtmp = 0;
-    quint8 ch;
     double fontPixelPerDVIunit = dviFile->getCmPerDVIunit() * 1200.0 / 2.54;
 
     stack.clear();
@@ -655,7 +654,7 @@ void dviRenderer::prescan(parseSpecials specialParser)
     currinf.set_char_p = &dviRenderer::set_no_char;
 
     for (;;) {
-        ch = readUINT8();
+        quint8 ch = readUINT8();
 
         if (ch <= (unsigned char)(SETCHAR0 + 127)) {
             prescan_setChar(ch);

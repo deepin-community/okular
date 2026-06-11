@@ -25,18 +25,22 @@
 #include <KLocalizedString>
 #include <KMessageBox>
 #include <KPluginFactory>
-#include <KPluginLoader>
 #include <KRecentFilesAction>
 #include <KSharedConfig>
 #include <KStandardAction>
+#if !defined(Q_OS_WIN) && !defined(Q_OS_OSX) && !defined(Q_OS_HAIKU)
 #include <KStartupInfo>
+#include <KWindowInfo>
+#endif
 #include <KToggleFullScreenAction>
 #include <KToolBar>
 #include <KUrlMimeData>
 #include <KWindowSystem>
 #include <KXMLGUIFactory>
 #include <QApplication>
+#if HAVE_DBUS
 #include <QDBusConnection>
+#endif // HAVE_DBUS
 #include <QDockWidget>
 #include <QDragMoveEvent>
 #include <QFileDialog>
@@ -44,12 +48,13 @@
 #include <QMenuBar>
 #include <QMimeData>
 #include <QObject>
+#include <QPointer>
 #include <QScreen>
 #include <QTabBar>
 #include <QTabWidget>
 #include <QTimer>
 #ifdef WITH_KACTIVITIES
-#include <KActivities/ResourceInstance>
+#include <PlasmaActivities/ResourceInstance>
 #endif
 
 #include <kio_version.h>
@@ -68,6 +73,34 @@ static const char *const SESSION_TAB_KEY = "ActiveTab";
 
 static constexpr char SIDEBAR_LOCKED_KEY[] = "LockSidebar";
 static constexpr char SIDEBAR_VISIBLE_KEY[] = "ShowSidebar";
+
+static inline QString DesktopEntryGroupKey()
+{
+    return QStringLiteral("Desktop Entry");
+}
+static inline QString RecentFilesGroupKey()
+{
+    return QStringLiteral("Recent Files");
+}
+static inline QString GeneralGroupKey()
+{
+    return QStringLiteral("General");
+}
+
+class ResizableStackedWidget : public QStackedWidget
+{
+    Q_OBJECT
+
+public:
+    QSize sizeHint() const override
+    {
+        return currentWidget()->sizeHint();
+    }
+    QSize minimumSizeHint() const override
+    {
+        return currentWidget()->minimumSizeHint();
+    }
+};
 
 /**
  * Groups sidebar containers in a QDockWidget.
@@ -89,6 +122,10 @@ public:
 
         m_stackedWidget = new QStackedWidget;
         setWidget(m_stackedWidget);
+        // It seems that without requesting a specific minimum size, Qt
+        // somehow calculates a (0,-1) minimum size, and then Qt gets angry
+        // that negative sizes is not possible.
+        setMinimumSize(10, 10);
     }
 
     bool isLocked() const
@@ -150,9 +187,6 @@ Shell::Shell(const QString &serializedOptions)
     : KParts::MainWindow()
     , m_menuBarWasShown(true)
     , m_toolBarWasShown(true)
-#ifndef Q_OS_WIN
-    , m_activityResource(nullptr)
-#endif
     , m_isValid(true)
 {
     setObjectName(QStringLiteral("okular::Shell#"));
@@ -166,21 +200,24 @@ Shell::Shell(const QString &serializedOptions)
     // this routine will find and load our Part.  it finds the Part by
     // name which is a bad idea usually.. but it's alright in this
     // case since our Part is made for this Shell
-    KPluginLoader loader(QStringLiteral("okularpart"));
-    m_partFactory = loader.factory();
-    if (!m_partFactory) {
+
+    const auto result = KPluginFactory::loadFactory(KPluginMetaData(QStringLiteral("kf6/parts/okularpart")));
+
+    if (!result) {
         // if we couldn't find our Part, we exit since the Shell by
         // itself can't do anything useful
         m_isValid = false;
-        KMessageBox::error(this, i18n("Unable to find the Okular component: %1", loader.errorString()));
+        KMessageBox::error(this, i18n("Unable to find the Okular component: %1", result.errorString));
         return;
+    } else {
+        m_partFactory = result.plugin;
     }
 
     // now that the Part plugin is loaded, create the part
     KParts::ReadWritePart *const firstPart = m_partFactory->create<KParts::ReadWritePart>(this);
     if (firstPart) {
         // Setup the central widget
-        m_centralStackedWidget = new QStackedWidget();
+        m_centralStackedWidget = new ResizableStackedWidget();
         setCentralWidget(m_centralStackedWidget);
 
         // Setup the welcome screen
@@ -219,6 +256,12 @@ Shell::Shell(const QString &serializedOptions)
             if (m_showSidebarAction && m_centralStackedWidget->currentWidget() != m_welcomeScreen) {
                 m_showSidebarAction->setChecked(visible);
             }
+            if (m_centralStackedWidget->currentWidget() == m_welcomeScreen) {
+                // MainWindow tries hard to make its child dockwidgets shown, but during
+                // welcome screen we don't want to see the sidebar,
+                // so try a bit more to actually hide it.
+                m_sidebar->hide();
+            }
         });
         addDockWidget(Qt::LeftDockWidgetArea, m_sidebar);
 
@@ -239,14 +282,20 @@ Shell::Shell(const QString &serializedOptions)
         readSettings();
 
         m_unique = ShellUtils::unique(serializedOptions);
+#if HAVE_DBUS
         if (m_unique) {
             m_unique = QDBusConnection::sessionBus().registerService(QStringLiteral("org.kde.okular"));
             if (!m_unique) {
                 KMessageBox::information(this, i18n("There is already a unique Okular instance running. This instance won't be the unique one."));
             }
         } else {
+            // TODO When porting to KF7 Remove
+            // PID is not unique in containers and "-" in the name violates D-Bus naming conventions.
+            // Was left for compatibility with 3rd-party scripts.
             QString serviceName = QStringLiteral("org.kde.okular-") + QString::number(qApp->applicationPid());
             QDBusConnection::sessionBus().registerService(serviceName);
+
+            QDBusConnection::sessionBus().registerService(ShellUtils::currentProcessDbusName());
         }
         if (ShellUtils::noRaise(serializedOptions)) {
             setAttribute(Qt::WA_ShowWithoutActivating);
@@ -260,6 +309,7 @@ Shell::Shell(const QString &serializedOptions)
         }
 
         QDBusConnection::sessionBus().registerObject(QStringLiteral("/okularshell"), this, QDBusConnection::ExportScriptableSlots);
+#endif // HAVE_DBUS
 
         // Make sure that the welcome scren is visible on startup.
         showWelcomeScreen();
@@ -273,7 +323,7 @@ Shell::Shell(const QString &serializedOptions)
 
 void Shell::reloadAllXML()
 {
-    for (const TabState &tab : qAsConst(m_tabs)) {
+    for (const TabState &tab : std::as_const(m_tabs)) {
         tab.part->reloadXML();
     }
 }
@@ -330,14 +380,16 @@ Shell::~Shell()
 {
     if (!m_tabs.empty()) {
         writeSettings();
-        for (const TabState &tab : qAsConst(m_tabs)) {
+        for (const TabState &tab : std::as_const(m_tabs)) {
             tab.part->closeUrl(false);
         }
         m_tabs.clear();
     }
+#if HAVE_DBUS
     if (m_unique) {
         QDBusConnection::sessionBus().unregisterService(QStringLiteral("org.kde.okular"));
     }
+#endif // HAVE_DBUS
 
     delete m_tabWidget;
 }
@@ -369,6 +421,23 @@ bool Shell::openDocument(const QString &urlString, const QString &serializedOpti
     return openDocument(QUrl(urlString), serializedOptions);
 }
 
+void Shell::openNewlySignedFile(const QString &path, int pageNumber)
+{
+    // for now, this function just applies the "replace current document"
+    // strategy for opening.
+    // Given signing is slightly closer to annotating and saving, the over
+    // all user experience should not be that different
+    // The fact that we get a different file out of saving is a bit of a
+    // implementation  detail that shouldn't leak that much onto the users
+    QUrl url = QUrl::fromLocalFile(path);
+    url.setFragment(QStringLiteral("page=%1").arg(pageNumber));
+
+    const int activeTab = m_tabWidget->currentIndex();
+    KParts::ReadWritePart *const activePart = m_tabs[activeTab].part;
+    activePart->closeUrl(false);
+    activePart->openUrl(url);
+}
+
 bool Shell::canOpenDocs(int numDocs, int desktop)
 {
     if (m_tabs.size() <= 0 || numDocs <= 0 || m_unique) {
@@ -382,10 +451,12 @@ bool Shell::canOpenDocs(int numDocs, int desktop)
         return false;
     }
 
-    const KWindowInfo winfo(window()->effectiveWinId(), KWindowSystem::WMDesktop);
+#if !defined(Q_OS_WIN) && !defined(Q_OS_OSX) && !defined(Q_OS_HAIKU)
+    const KWindowInfo winfo(window()->effectiveWinId(), NET::WMDesktop);
     if (winfo.desktop() != desktop) {
         return false;
     }
+#endif
 
     return true;
 }
@@ -395,42 +466,36 @@ void Shell::openUrl(const QUrl &url, const QString &serializedOptions)
     hideWelcomeScreen();
 
     const int activeTab = m_tabWidget->currentIndex();
-    if (activeTab < m_tabs.size()) {
-        KParts::ReadWritePart *const activePart = m_tabs[activeTab].part;
-        if (!activePart->url().isEmpty()) {
-            if (m_unique) {
-                applyOptionsToPart(activePart, serializedOptions);
-                activePart->openUrl(url);
-            } else {
-                if (qobject_cast<Okular::ViewerInterface *>(activePart)->openNewFilesInTabs()) {
-                    openNewTab(url, serializedOptions);
-                } else {
-                    Shell *newShell = new Shell(serializedOptions);
-                    newShell->show();
-                    newShell->openUrl(url, serializedOptions);
-                }
-            }
-        } else {
-            m_tabWidget->setTabText(activeTab, url.fileName());
-            m_tabWidget->setTabToolTip(activeTab, url.fileName());
-
+    KParts::ReadWritePart *const activePart = m_tabs[activeTab].part;
+    if (!activePart->url().isEmpty()) {
+        if (m_unique) {
             applyOptionsToPart(activePart, serializedOptions);
-            bool openOk = activePart->openUrl(url);
-            const bool isstdin = url.fileName() == QLatin1String("-") || url.scheme() == QLatin1String("fd");
-            if (!isstdin) {
-                if (openOk) {
-#ifdef WITH_KACTIVITIES
-                    if (!m_activityResource) {
-                        m_activityResource = new KActivities::ResourceInstance(window()->winId(), this);
-                    }
+            activePart->openUrl(url);
+        } else {
+            if (qobject_cast<Okular::ViewerInterface *>(activePart)->openNewFilesInTabs()) {
+                openNewTab(url, serializedOptions);
+            } else {
+                Shell *newShell = new Shell(serializedOptions);
+                newShell->show();
+                newShell->openUrl(url, serializedOptions);
+            }
+        }
+    } else {
+        m_tabWidget->setTabText(activeTab, url.fileName());
+        m_tabWidget->setTabToolTip(activeTab, url.fileName());
 
-                    m_activityResource->setUri(url);
+        applyOptionsToPart(activePart, serializedOptions);
+        bool openOk = activePart->openUrl(url);
+        const bool isstdin = url.fileName() == QLatin1String("-") || url.scheme() == QLatin1String("fd");
+        if (!isstdin) {
+            if (openOk) {
+#ifdef WITH_KACTIVITIES
+                KActivities::ResourceInstance::notifyAccessed(url);
 #endif
-                    m_recent->addUrl(url);
-                } else {
-                    m_recent->removeUrl(url);
-                    closeTab(activeTab);
-                }
+                m_recent->addUrl(url);
+            } else {
+                m_recent->removeUrl(url);
+                closeTab(activeTab);
             }
         }
     }
@@ -455,10 +520,10 @@ void Shell::closeUrl()
 
 void Shell::readSettings()
 {
-    m_recent->loadEntries(KSharedConfig::openConfig()->group("Recent Files"));
+    m_recent->loadEntries(KSharedConfig::openConfig()->group(RecentFilesGroupKey()));
     m_recent->setEnabled(true); // force enabling
 
-    const KConfigGroup group = KSharedConfig::openConfig()->group("Desktop Entry");
+    const KConfigGroup group = KSharedConfig::openConfig()->group(DesktopEntryGroupKey());
     bool fullScreen = group.readEntry("FullScreen", false);
     setFullScreen(fullScreen);
 
@@ -467,7 +532,7 @@ void Shell::readSettings()
         m_toolBarWasShown = group.readEntry(shouldShowToolBarComingFromFullScreen, true);
     }
 
-    const KConfigGroup sidebarGroup = KSharedConfig::openConfig()->group("General");
+    const KConfigGroup sidebarGroup = KSharedConfig::openConfig()->group(GeneralGroupKey());
     m_sidebar->setVisible(sidebarGroup.readEntry(SIDEBAR_VISIBLE_KEY, true));
     m_sidebar->setLocked(sidebarGroup.readEntry(SIDEBAR_LOCKED_KEY, true));
 
@@ -479,13 +544,13 @@ void Shell::writeSettings()
 {
     saveRecents();
 
-    KConfigGroup sidebarGroup = KSharedConfig::openConfig()->group("General");
+    KConfigGroup sidebarGroup = KSharedConfig::openConfig()->group(GeneralGroupKey());
     sidebarGroup.writeEntry(SIDEBAR_LOCKED_KEY, m_sidebar->isLocked());
     // NOTE : Consider whether the m_showSidebarAction is checked, because
     // the sidebar can be forcibly hidden if the welcome screen is displayed
     sidebarGroup.writeEntry(SIDEBAR_VISIBLE_KEY, m_sidebar->isVisibleTo(this) || m_showSidebarAction->isChecked());
 
-    KConfigGroup group = KSharedConfig::openConfig()->group("Desktop Entry");
+    KConfigGroup group = KSharedConfig::openConfig()->group(DesktopEntryGroupKey());
     group.writeEntry("FullScreen", m_fullScreenAction->isChecked());
     if (m_fullScreenAction->isChecked()) {
         group.writeEntry(shouldShowMenuBarComingFromFullScreen, m_menuBarWasShown);
@@ -496,7 +561,7 @@ void Shell::writeSettings()
 
 void Shell::saveRecents()
 {
-    m_recent->saveEntries(KSharedConfig::openConfig()->group("Recent Files"));
+    m_recent->saveEntries(KSharedConfig::openConfig()->group(RecentFilesGroupKey()));
 }
 
 void Shell::setupActions()
@@ -555,7 +620,7 @@ void Shell::saveProperties(KConfigGroup &group)
 
     // Gather lists of settings to preserve
     QStringList urls;
-    for (const TabState &tab : qAsConst(m_tabs)) {
+    for (const TabState &tab : std::as_const(m_tabs)) {
         urls.append(tab.part->url().url());
     }
     group.writePathEntry(SESSION_URL_KEY, urls);
@@ -597,6 +662,9 @@ void Shell::fileOpen()
     if (curPart->url().isLocalFile()) {
         startDir = KIO::upUrl(curPart->url());
     }
+    if (startDir.isEmpty() || (startDir == QUrl::fromLocalFile(QDir::rootPath()))) {
+        startDir = QUrl::fromLocalFile(QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation));
+    }
 
     QPointer<QFileDialog> dlg(new QFileDialog(this));
     dlg->setDirectoryUrl(startDir);
@@ -613,7 +681,7 @@ void Shell::fileOpen()
     const bool useMimeTypeFilters = qgetenv("XDG_CURRENT_DESKTOP").toLower() == "kde";
     if (useMimeTypeFilters) {
         QStringList mimetypes;
-        for (const QString &mimeName : qAsConst(m_fileformats)) {
+        for (const QString &mimeName : std::as_const(m_fileformats)) {
             QMimeType mimeType = mimeDatabase.mimeTypeForName(mimeName);
             mimetypes << mimeType.name();
         }
@@ -622,7 +690,7 @@ void Shell::fileOpen()
     } else {
         QSet<QString> globPatterns;
         QMap<QString, QStringList> namedGlobs;
-        for (const QString &mimeName : qAsConst(m_fileformats)) {
+        for (const QString &mimeName : std::as_const(m_fileformats)) {
             QMimeType mimeType = mimeDatabase.mimeTypeForName(mimeName);
             const QStringList globs(mimeType.globPatterns());
             if (globs.isEmpty()) {
@@ -659,11 +727,15 @@ void Shell::fileOpen()
 
 void Shell::tryRaise(const QString &startupId)
 {
+#if !defined(Q_OS_WIN) && !defined(Q_OS_OSX) && !defined(Q_OS_HAIKU)
     if (KWindowSystem::isPlatformWayland()) {
         KWindowSystem::setCurrentXdgActivationToken(startupId);
     } else if (KWindowSystem::isPlatformX11()) {
         KStartupInfo::setNewStartupId(window()->windowHandle(), startupId.toUtf8());
     }
+#else
+    Q_UNUSED(startupId);
+#endif
 
     KWindowSystem::activateWindow(window()->windowHandle());
 }
@@ -683,7 +755,7 @@ void Shell::setCaption(const QString &caption)
     bool modified = false;
 
     const int activeTab = m_tabWidget->currentIndex();
-    if (activeTab >= 0 && activeTab < m_tabs.size()) {
+    if (activeTab != -1) {
         KParts::ReadWritePart *const activePart = m_tabs[activeTab].part;
         QString tabCaption = activePart->url().fileName();
         if (activePart->isModified()) {
@@ -751,8 +823,8 @@ bool Shell::queryClose()
 {
     if (m_tabs.count() > 1) {
         const QString dontAskAgainName = QStringLiteral("ShowTabWarning");
-        KMessageBox::ButtonCode dummy = KMessageBox::Yes;
-        if (shouldBeShownYesNo(dontAskAgainName, dummy)) {
+        KMessageBox::ButtonCode dummy = KMessageBox::PrimaryAction;
+        if (KMessageBox::shouldBeShownTwoActions(dontAskAgainName, dummy)) {
             QDialog *dialog = new QDialog(this);
             dialog->setWindowTitle(i18n("Confirm Close"));
 
@@ -772,7 +844,7 @@ bool Shell::queryClose()
                                                               KMessageBox::Notify);
 
             if (!checkboxResult) {
-                saveDontShowAgainYesNo(dontAskAgainName, dummy);
+                KMessageBox::saveDontShowAgainTwoActions(dontAskAgainName, dummy);
             }
 
             if (result != QDialogButtonBox::Yes) {
@@ -945,6 +1017,7 @@ void Shell::connectPart(const KParts::ReadWritePart *part)
     connect(part, SIGNAL(mimeTypeChanged(QMimeType)), this, SLOT(setTabIcon(QMimeType)));        // clazy:exclude=old-style-connect
     connect(part, SIGNAL(urlsDropped(QList<QUrl>)), this, SLOT(handleDroppedUrls(QList<QUrl>))); // clazy:exclude=old-style-connect
     // clang-format off
+    connect(part, SIGNAL(requestOpenNewlySignedFile(QString,int)), this, SLOT(openNewlySignedFile(QString,int))); // clazy:exclude=old-style-connect
     // Otherwise the QSize,QSize gets turned into QSize, QSize that is not normalized signals and is slightly slower
     connect(part, SIGNAL(fitWindowToPage(QSize,QSize)), this, SLOT(slotFitWindowToPage(QSize,QSize)));   // clazy:exclude=old-style-connect
     // clang-format on
@@ -1063,8 +1136,8 @@ void Shell::slotFitWindowToPage(const QSize pageViewSize, const QSize pageSize)
 
 void Shell::hideWelcomeScreen()
 {
-    m_sidebar->setVisible(m_showSidebarAction->isChecked());
     m_centralStackedWidget->setCurrentWidget(m_tabWidget);
+    m_sidebar->setVisible(m_showSidebarAction->isChecked());
     m_showSidebarAction->setEnabled(true);
 }
 

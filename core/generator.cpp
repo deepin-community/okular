@@ -37,7 +37,8 @@
 using namespace Okular;
 
 GeneratorPrivate::GeneratorPrivate()
-    : m_document(nullptr)
+    : q_ptr(nullptr)
+    , m_document(nullptr)
     , mPixmapGenerationThread(nullptr)
     , mTextPageGenerationThread(nullptr)
     , mPixmapReady(true)
@@ -362,6 +363,16 @@ const QList<EmbeddedFile *> *Generator::embeddedFiles() const
     return nullptr;
 }
 
+Generator::PageLayout Generator::defaultPageLayout() const
+{
+    return NoLayout;
+}
+
+bool Generator::defaultPageContinuous() const
+{
+    return false;
+}
+
 Generator::PageSizeMetric Generator::pagesSizeMetric() const
 {
     return None;
@@ -390,8 +401,9 @@ Document::PrintError Generator::print(QPrinter &)
     return Document::UnknownPrintError;
 }
 
-void Generator::opaqueAction(const BackendOpaqueAction * /*action*/)
+BackendOpaqueAction::OpaqueActionResult Generator::opaqueAction(const BackendOpaqueAction * /*action*/)
 {
+    return BackendOpaqueAction::DoNothing;
 }
 
 void Generator::freeOpaqueActionContents(const BackendOpaqueAction & /*action*/)
@@ -468,6 +480,11 @@ const Document *Generator::document() const
     if (d->m_document) {
         return d->m_document->m_parent;
     }
+    return nullptr;
+}
+
+Okular::Action *Generator::additionalDocumentAction(Okular::Document::DocumentAdditionalActionType)
+{
     return nullptr;
 }
 
@@ -559,11 +576,6 @@ bool TextRequest::shouldAbortExtraction() const
 TextRequestPrivate *TextRequestPrivate::get(const TextRequest *req)
 {
     return req->d;
-}
-
-PixmapRequest::PixmapRequest(DocumentObserver *observer, int pageNumber, int width, int height, int priority, PixmapRequestFeatures features)
-    : PixmapRequest(observer, pageNumber, width, height, qApp->devicePixelRatio(), priority, features)
-{
 }
 
 PixmapRequest::PixmapRequest(DocumentObserver *observer, int pageNumber, int width, int height, qreal dpr, int priority, PixmapRequestFeatures features)

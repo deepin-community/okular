@@ -12,6 +12,7 @@
 #ifndef _OKULAR_SHELL_H_
 #define _OKULAR_SHELL_H_
 
+#include "config-okular.h"
 #include <QAction>
 #include <QList>
 #include <QMimeDatabase>
@@ -19,7 +20,11 @@
 #include <kparts/mainwindow.h>
 #include <kparts/readwritepart.h>
 
+#if HAVE_DBUS
 #include <QDBusAbstractAdaptor> // for Q_NOREPLY
+#else
+#define Q_NOREPLY
+#endif
 #include <QStackedWidget>
 
 #include "welcomescreen.h"
@@ -29,13 +34,6 @@ class KRecentFilesAction;
 class KToggleAction;
 class QTabWidget;
 class KPluginFactory;
-
-#ifndef Q_OS_WIN
-namespace KActivities
-{
-class ResourceInstance;
-}
-#endif
 
 /**
  * This is the application "Shell".  It has a menubar and a toolbar
@@ -130,6 +128,18 @@ private Q_SLOTS:
     void setCloseEnabled(bool enabled);
     void setTabIcon(const QMimeType &mimeType);
     void handleDroppedUrls(const QList<QUrl> &urls);
+    /**
+     * Opens of a newly signed file
+     *
+     * This is separated out from the "normal" open url
+     * to be allowed to have different rules for this
+     * (rules could be open in tab, open in new window, replace
+     * current document)
+     *
+     * \param filePath path to signed file
+     * \param pageNumber page to show (1-indexed)
+     */
+    void openNewlySignedFile(const QString &path, int pageNumber);
 
     // Tab event handlers
     void setActiveTab(int tab);
@@ -199,9 +209,6 @@ private:
     QAction *m_showSidebarAction = nullptr;
     QAction *m_lockSidebarAction = nullptr;
 
-#ifndef Q_OS_WIN
-    KActivities::ResourceInstance *m_activityResource;
-#endif
     bool m_isValid;
 };
 

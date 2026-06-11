@@ -106,6 +106,7 @@ class DocumentPrivate
 public:
     explicit DocumentPrivate(Document *parent)
         : m_parent(parent)
+        , m_searchCancelled(false)
         , m_tempFile(nullptr)
         , m_docSize(-1)
         , m_allocatedPixmapsTotalMemory(0)
@@ -148,6 +149,12 @@ public:
     bool loadDocumentInfo(LoadDocumentInfoFlags loadWhat);
     bool loadDocumentInfo(QFile &infoFile, LoadDocumentInfoFlags loadWhat);
     void loadViewsInfo(View *view, const QDomElement &e);
+
+    /**
+     * @since 24.12
+     */
+    void setDefaultViewMode(View *view, Generator::PageLayout defaultViewMode);
+
     void saveViewsInfo(View *view, QDomElement &e) const;
     QUrl giveAbsoluteUrl(const QString &fileName) const;
     bool openRelativeFile(const QString &fileName);
@@ -231,7 +238,7 @@ public:
 
     void clearAndWaitForRequests();
 
-    OKULARCORE_EXPORT static QString diff(const QString &oldVal, const QString &newVal);
+    OKULARCORE_EXPORT static QString evaluateKeystrokeEventChange(const QString &oldVal, const QString &newVal, int selStart, int selEnd);
 
     /*
      * Executes a ScriptAction with the event passed as parameter.
@@ -327,7 +334,6 @@ public:
 
     bool m_annotationEditingEnabled;
     bool m_annotationBeingModified; // is an annotation currently being moved or resized?
-    bool m_metadataLoadingCompleted;
 
     QUndoStack *m_undoStack;
     QDomNode m_prevPropsOfAnnotBeingModified;

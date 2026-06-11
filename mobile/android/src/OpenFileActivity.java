@@ -10,7 +10,7 @@ import android.app.Activity;
 
 import java.io.FileNotFoundException;
 
-import org.qtproject.qt5.android.bindings.QtActivity;
+import org.qtproject.qt.android.bindings.QtActivity;
 
 class FileClass
 {
@@ -22,6 +22,10 @@ public class OpenFileActivity extends QtActivity
 
     public String contentUrlToFd(String url)
     {
+        if (Uri.parse(url).getScheme().equals("fd")) {
+            return url;
+        }
+
         try {
             ContentResolver resolver = getBaseContext().getContentResolver();
             ParcelFileDescriptor fdObject = resolver.openFileDescriptor(Uri.parse(url), "r");

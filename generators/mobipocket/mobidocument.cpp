@@ -4,12 +4,9 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 #include "mobidocument.h"
-#include <QApplication> // Because of the HACK
-#include <QColor>
 #include <QDebug>
 #include <QFile>
-#include <QPalette> // Because of the HACK
-#include <QRegExp>
+#include <QRegularExpression>
 #include <qmobipocket/mobipocket.h>
 #include <qmobipocket/qfilestream.h>
 
@@ -23,20 +20,9 @@ MobiDocument::MobiDocument(const QString &fileName)
     if (doc->isValid()) {
         QString text = doc->text();
         QString header = text.left(1024);
-        if (header.contains(QStringLiteral("<html>")) || header.contains(QStringLiteral("<HTML>"))) {
-            // HACK BEGIN Get the links without CSS to be blue
-            //            Remove if Qt ever gets fixed and the code in textdocumentgenerator.cpp works
-            const QPalette orig = qApp->palette();
-            QPalette p = orig;
-            p.setColor(QPalette::Link, Qt::blue);
-            qApp->setPalette(p);
-            // HACK END
-
+        if (header.contains(QStringLiteral("<html")) || header.contains(QStringLiteral("<HTML"))) {
+            setDefaultStyleSheet(QStringLiteral("a { color: %1 }").arg(QColor(Qt::blue).name()));
             setHtml(fixMobiMarkup(text));
-
-            // HACK BEGIN
-            qApp->setPalette(orig);
-            // HACK END
         } else {
             setPlainText(text);
         }
@@ -55,7 +41,7 @@ QVariant MobiDocument::loadResource(int type, const QUrl &name)
         return QVariant();
     }
     bool ok;
-    quint16 recnum = name.path().midRef(1).toUShort(&ok);
+    quint16 recnum = QStringView {name.path()}.mid(1).toUShort(&ok);
     if (!ok || recnum >= doc->imageCount()) {
         return QVariant();
     }
@@ -85,16 +71,16 @@ QString MobiDocument::fixMobiMarkup(const QString &data)
 {
     QString ret = data;
     QMap<int, QString> anchorPositions;
-    static QRegExp anchors(QStringLiteral("<a(?: href=\"[^\"]*\"){0,1}[\\s]+filepos=['\"]{0,1}([\\d]+)[\"']{0,1}"), Qt::CaseInsensitive);
-    int pos = 0;
+    static QRegularExpression anchors(QStringLiteral("<a(?: href=\"[^\"]*\"){0,1}[\\s]+filepos=['\"]{0,1}([\\d]+)[\"']{0,1}"), QRegularExpression::CaseInsensitiveOption);
 
     // find all link destinations
-    while ((pos = anchors.indexIn(data, pos)) != -1) {
-        int filepos = anchors.cap(1).toUInt();
+    auto matcher = anchors.globalMatch(data);
+    while (matcher.hasNext()) {
+        auto match = matcher.next();
+        int filepos = match.captured(1).toUInt();
         if (filepos) {
-            anchorPositions[filepos] = anchors.cap(1);
+            anchorPositions[filepos] = match.captured(1);
         }
-        pos += anchors.matchedLength();
     }
 
     // put HTML anchors in all link destinations
@@ -116,9 +102,8 @@ QString MobiDocument::fixMobiMarkup(const QString &data)
     ret.replace(anchors, QStringLiteral("<a href=\"#\\1\""));
     // Mobipocket uses strange variang of IMG tags: <img recindex="3232"> where recindex is number of
     // record containing image
-    static QRegExp imgs(QStringLiteral("<img.*recindex=\"([\\d]*)\".*>"), Qt::CaseInsensitive);
+    static QRegularExpression imgs(QStringLiteral("<img.*?recindex=\"([\\d]*)\".*?>"), QRegularExpression::CaseInsensitiveOption);
 
-    imgs.setMinimal(true);
     ret.replace(imgs, QStringLiteral("<img src=\"pdbrec:/\\1\">"));
     ret.replace(QStringLiteral("<mbp:pagebreak/>"), QStringLiteral("<p style=\"page-break-after:always\"></p>"));
 

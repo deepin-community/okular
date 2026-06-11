@@ -16,16 +16,19 @@
 #include <KLocalizedString>
 #include <KWindowSystem>
 #include <QApplication>
-#include <QDBusConnectionInterface>
-#include <QDBusInterface>
 #include <QMimeData>
 #include <QTemporaryFile>
 #include <QTextStream>
 
 #include "config-okular.h"
 #if HAVE_X11
-#include <QX11Info>
+#include <KX11Extras>
+#include <private/qtx11extras_p.h>
 #endif
+#if HAVE_DBUS
+#include <QDBusConnectionInterface>
+#include <QDBusInterface>
+#endif // HAVE_DBUS
 
 #include <iostream>
 
@@ -46,6 +49,7 @@ static QString startupId()
 
 static bool attachUniqueInstance(const QStringList &paths, const QString &serializedOptions)
 {
+#if HAVE_DBUS
     if (!ShellUtils::unique(serializedOptions) || paths.count() != 1) {
         return false;
     }
@@ -69,11 +73,15 @@ static bool attachUniqueInstance(const QStringList &paths, const QString &serial
     }
 
     return true;
+#else  // HAVE_DBUS
+    return false;
+#endif // HAVE_DBUS
 }
 
 // Ask an existing non-unique instance to open new tabs
 static bool attachExistingInstance(const QStringList &paths, const QString &serializedOptions)
 {
+#if HAVE_DBUS
     if (paths.count() < 1) {
         return false;
     }
@@ -92,19 +100,21 @@ static bool attachExistingInstance(const QStringList &paths, const QString &seri
 
     const QStringList services = sessionInterface->registeredServiceNames().value();
 
-    // Don't match the service without trailing "-" (unique instance)
-    const QString pattern = QStringLiteral("org.kde.okular-");
-    const QString myPid = QString::number(qApp->applicationPid());
     QScopedPointer<QDBusInterface> bestService;
-    const int desktop = KWindowSystem::currentDesktop();
+#if HAVE_X11
+    const int desktop = KX11Extras::currentDesktop();
+#else
+    const int desktop = 0;
+#endif
 
     // Select the first instance that isn't us (metric may change in future)
+    const QString ownDbus = ShellUtils::currentProcessDbusName();
     for (const QString &service : services) {
-        if (service.startsWith(pattern) && !service.endsWith(myPid)) {
+        if (service.startsWith(ShellUtils::kPerProcessDbusPrefix) && service != ownDbus) {
             bestService.reset(new QDBusInterface(service, QStringLiteral("/okularshell"), QStringLiteral("org.kde.okular")));
 
             // Find a window that can handle our documents
-            const QDBusReply<bool> reply = bestService->call(QStringLiteral("canOpenDocs"), paths.count(), desktop);
+            const QDBusReply<bool> reply = bestService->call(QStringLiteral("canOpenDocs"), (int)paths.count(), desktop);
             if (reply.isValid() && reply.value()) {
                 break;
             }
@@ -162,6 +172,9 @@ static bool attachExistingInstance(const QStringList &paths, const QString &seri
     bestService->call(QStringLiteral("tryRaise"), startupId());
 
     return true;
+#else  // HAVE_DBUS
+    return false;
+#endif // HAVE_DBUS
 }
 
 namespace Okular

@@ -7,6 +7,7 @@
 #include "annotationactionhandler.h"
 
 // qt includes
+#include <QActionGroup>
 #include <QBitmap>
 #include <QColorDialog>
 #include <QFileInfo>
@@ -356,7 +357,7 @@ void AnnotationActionHandlerPrivate::populateQuickAnnotations()
         q->deselectAllAnnotationActions();
     }
 
-    for (QAction *action : qAsConst(quickTools)) {
+    for (QAction *action : std::as_const(quickTools)) {
         aQuickTools->removeAction(action);
         aQuickToolsBar->removeAction(action);
         delete action;
@@ -437,9 +438,9 @@ KSelectAction *AnnotationActionHandlerPrivate::colorPickerAction(AnnotationColor
     aColorPicker->setToolBarMode(KSelectAction::MenuMode);
     for (const auto &colorNameValue : colorList) {
         QColor color(colorNameValue.second);
-        QAction *aColor = new QAction(GuiUtils::createColorIcon({color}, QIcon(), GuiUtils::VisualizeTransparent), colorNameValue.first.toString(), q);
-        aColorPicker->addAction(aColor);
-        QObject::connect(aColor, &QAction::triggered, q, [this, colorType, color]() { slotSetColor(colorType, color); });
+        QAction *colorAction = new QAction(GuiUtils::createColorIcon({color}, QIcon(), GuiUtils::VisualizeTransparent), colorNameValue.first.toString(), q);
+        aColorPicker->addAction(colorAction);
+        QObject::connect(colorAction, &QAction::triggered, q, [this, colorType, color]() { slotSetColor(colorType, color); });
     }
     QAction *aCustomColor = new QAction(QIcon::fromTheme(QStringLiteral("color-picker")), i18nc("@item:inlistbox", "Custom Color..."), q);
     aColorPicker->addAction(aCustomColor);
@@ -748,17 +749,17 @@ AnnotationActionHandler::AnnotationActionHandler(PageViewAnnotator *parent, KAct
     ac->addAction(QStringLiteral("annotation_settings_advanced"), d->aAdvancedSettings);
 
     ac->setDefaultShortcut(d->aToolBarVisibility, Qt::Key_F6);
-    ac->setDefaultShortcut(aHighlighter, Qt::ALT + Qt::Key_1);
-    ac->setDefaultShortcut(aUnderline, Qt::ALT + Qt::Key_2);
-    ac->setDefaultShortcut(aSquiggle, Qt::ALT + Qt::Key_3);
-    ac->setDefaultShortcut(aStrikeout, Qt::ALT + Qt::Key_4);
-    ac->setDefaultShortcut(aTypewriter, Qt::ALT + Qt::Key_5);
-    ac->setDefaultShortcut(aInlineNote, Qt::ALT + Qt::Key_6);
-    ac->setDefaultShortcut(aPopupNote, Qt::ALT + Qt::Key_7);
-    ac->setDefaultShortcut(aFreehandLine, Qt::ALT + Qt::Key_8);
-    ac->setDefaultShortcut(aArrow, Qt::ALT + Qt::Key_9);
-    ac->setDefaultShortcut(aRectangle, Qt::ALT + Qt::Key_0);
-    ac->setDefaultShortcut(d->aAddToQuickTools, QKeySequence(Qt::CTRL + Qt::SHIFT + Qt::Key_B));
+    ac->setDefaultShortcut(aHighlighter, Qt::ALT | Qt::Key_1);
+    ac->setDefaultShortcut(aUnderline, Qt::ALT | Qt::Key_2);
+    ac->setDefaultShortcut(aSquiggle, Qt::ALT | Qt::Key_3);
+    ac->setDefaultShortcut(aStrikeout, Qt::ALT | Qt::Key_4);
+    ac->setDefaultShortcut(aTypewriter, Qt::ALT | Qt::Key_5);
+    ac->setDefaultShortcut(aInlineNote, Qt::ALT | Qt::Key_6);
+    ac->setDefaultShortcut(aPopupNote, Qt::ALT | Qt::Key_7);
+    ac->setDefaultShortcut(aFreehandLine, Qt::ALT | Qt::Key_8);
+    ac->setDefaultShortcut(aArrow, Qt::ALT | Qt::Key_9);
+    ac->setDefaultShortcut(aRectangle, Qt::ALT | Qt::Key_0);
+    ac->setDefaultShortcut(d->aAddToQuickTools, QKeySequence((Qt::CTRL | Qt::SHIFT) | Qt::Key_B));
     d->updateConfigActions();
 
     connect(Okular::Settings::self(), &Okular::Settings::primaryAnnotationToolBarChanged, this, &AnnotationActionHandler::setupAnnotationToolBarVisibilityAction);
@@ -773,9 +774,9 @@ AnnotationActionHandler::~AnnotationActionHandler()
 void AnnotationActionHandler::setupAnnotationToolBarVisibilityAction()
 {
     // find the main window associated to the toggle toolbar action
-    QList<QWidget *> widgets = d->aToolBarVisibility->associatedWidgets();
-    auto itMainWindow = std::find_if(widgets.begin(), widgets.end(), [](const QWidget *widget) { return qobject_cast<const KParts::MainWindow *>(widget) != nullptr; });
-    Q_ASSERT(itMainWindow != widgets.end());
+    QList<QObject *> objects = d->aToolBarVisibility->associatedObjects();
+    auto itMainWindow = std::find_if(objects.begin(), objects.end(), [](const QObject *object) { return qobject_cast<const KParts::MainWindow *>(object) != nullptr; });
+    Q_ASSERT(itMainWindow != objects.end());
     KParts::MainWindow *mw = qobject_cast<KParts::MainWindow *>(*itMainWindow);
 
     // ensure that the annotation toolbars have been created
@@ -826,10 +827,10 @@ void AnnotationActionHandler::setToolsEnabled(bool on)
 void AnnotationActionHandler::setTextToolsEnabled(bool on)
 {
     d->textToolsEnabled = on;
-    for (QAction *ann : qAsConst(d->textTools)) {
+    for (QAction *ann : std::as_const(d->textTools)) {
         ann->setEnabled(on);
     }
-    for (QAction *ann : qAsConst(d->textQuickTools)) {
+    for (QAction *ann : std::as_const(d->textQuickTools)) {
         ann->setEnabled(on);
     }
 }

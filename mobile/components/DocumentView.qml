@@ -7,7 +7,7 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15 as QQC2
 import org.kde.okular 2.0
-import "./private"
+import "private"
 
 /**
  * A touchscreen optimized view for a document
@@ -20,6 +20,8 @@ QQC2.ScrollView {
     property DocumentItem document
     property PageItem page: mouseArea.currPageDelegate.pageItem
     signal clicked
+
+    clip: true
     
     //NOTE: on some themes it tries to set the flickable to interactive
     //but we need it always non interactive as we need to manage
@@ -93,16 +95,16 @@ QQC2.ScrollView {
                 property real startMouseX
                 property real startMouseY
                 property bool incrementing: true
-                property Item currPageDelegate: page1
-                property Item prevPageDelegate: page2
-                property Item nextPageDelegate: page3
+                property PageView currPageDelegate: page1
+                property PageView prevPageDelegate: page2
+                property PageView nextPageDelegate: page3
 
-                onPressed: {
+                onPressed: (mouse) => {
                     var pos = mapToItem(flick, mouse.x, mouse.y);
                     startMouseX = oldMouseX = pos.x;
                     startMouseY = oldMouseY = pos.y;
                 }
-                onPositionChanged: {
+                onPositionChanged: (mouse) => {
                     var pos = mapToItem(flick, mouse.x, mouse.y);
 
                     flick.contentY = Math.max(0, Math.min(flick.contentHeight - flick.height, flick.contentY - (pos.y - oldMouseY)));
@@ -136,14 +138,14 @@ QQC2.ScrollView {
                     flick.contentWidth = flick.width
                     flick.contentHeight = flick.width / mouseArea.currPageDelegate.pageRatio
                 }
-                onClicked: {
+                onClicked: (mouse) => {
                     var pos = mapToItem(flick, mouse.x, mouse.y);
                     if (Math.abs(startMouseX - pos.x) < 20 &&
                         Math.abs(startMouseY - pos.y) < 20) {
                         root.clicked();
                     }
                 }
-                onWheel: {
+                onWheel: (wheel) => {
                     if (wheel.modifiers & Qt.ControlModifier) {
                         //generate factors between 0.8 and 1.2
                         var factor = (((wheel.angleDelta.y / 120)+1) / 5 )+ 0.8;
@@ -185,33 +187,39 @@ QQC2.ScrollView {
                     target: mouseArea.currPageDelegate
                     property: "pageNumber"
                     value: root.document.currentPage
+                    restoreMode: Binding.RestoreNone
                 }
                 Binding {
                     target: mouseArea.currPageDelegate
                     property: "visible"
                     value: true
+                    restoreMode: Binding.RestoreNone
                 }
 
                 Binding {
                     target: mouseArea.prevPageDelegate
                     property: "pageNumber"
                     value: root.document.currentPage - 1
+                    restoreMode: Binding.RestoreNone
                 }
                 Binding {
                     target: mouseArea.prevPageDelegate
                     property: "visible"
                     value: !mouseArea.incrementing && root.document.currentPage > 0
+                    restoreMode: Binding.RestoreNone
                 }
 
                 Binding {
                     target: mouseArea.nextPageDelegate
                     property: "pageNumber"
                     value: root.document.currentPage + 1
+                    restoreMode: Binding.RestoreNone
                 }
                 Binding {
                     target: mouseArea.nextPageDelegate
                     property: "visible"
                     value: mouseArea.incrementing && root.document.currentPage < document.pageCount-1
+                    restoreMode: Binding.RestoreNone
                 }
                 
                 SequentialAnimation {

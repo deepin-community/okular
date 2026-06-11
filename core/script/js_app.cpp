@@ -15,6 +15,7 @@
 #include <KLocalizedString>
 #include <QCheckBox>
 #include <QJSEngine>
+#include <QMenu>
 #include <QMessageBox>
 
 #include "../document_p.h"
@@ -31,6 +32,9 @@ Q_GLOBAL_STATIC(TimerCache, g_timerCache)
 
 // the acrobat version we fake
 static const double fake_acroversion = 8.00;
+
+// The property used to hold the value to return from app.popUpMenuEx
+static const char *kResultProperty = "result";
 
 static const struct FakePluginInfo {
     const char *name;
@@ -50,7 +54,7 @@ QString JSApp::language() const
 {
     QLocale locale;
     QString lang = QLocale::languageToString(locale.language());
-    QString country = QLocale::countryToString(locale.country());
+    QString country = QLocale::territoryToString(locale.territory());
     QString acroLang = QStringLiteral("ENU");
     if (lang == QLatin1String("da")) {
         acroLang = QStringLiteral("DAN"); // Danish
@@ -283,7 +287,7 @@ QJSValue JSApp::setInterval(const QString &cExpr, int nMilliseconds)
 {
     QTimer *timer = new QTimer();
 
-    QObject::connect(timer, &QTimer::timeout, m_doc->m_parent, [=]() { m_doc->executeScript(cExpr); });
+    QObject::connect(timer, &QTimer::timeout, m_doc->m_parent, [=, this]() { m_doc->executeScript(cExpr); });
 
     timer->start(nMilliseconds);
 
@@ -308,7 +312,7 @@ QJSValue JSApp::setTimeOut(const QString &cExpr, int nMilliseconds)
     QTimer *timer = new QTimer();
     timer->setSingleShot(true);
 
-    QObject::connect(timer, &QTimer::timeout, m_doc->m_parent, [=]() { m_doc->executeScript(cExpr); });
+    QObject::connect(timer, &QTimer::timeout, m_doc->m_parent, [=, this]() { m_doc->executeScript(cExpr); });
 
     timer->start(nMilliseconds);
 
@@ -326,6 +330,54 @@ void JSApp::clearTimeOut(const QJSValue &oTime)
         g_timerCache->remove(timerId);
         delete timer;
     }
+}
+
+// app.popUpMenuEx()
+
+bool JSApp::createPopUpMenuTree(int depth, QMenu *rootMenu, const QJSValue &arguments)
+{
+    const int nArgs = arguments.property(QStringLiteral("length")).toInt();
+
+    // If no menu to add or if we got too deep in recursion
+    if (nArgs == 0 || depth > 20) {
+        return false;
+    }
+
+    for (int i = 0; i < nArgs; ++i) {
+        const QJSValue item = arguments.property(i);
+        const QString cName = item.property(QStringLiteral("cName")).toString();
+        const QJSValue cResultProperty = item.property(QStringLiteral("cResult"));
+        const QJSValue oSubMenu = item.property(QStringLiteral("oSubMenu"));
+
+        if (oSubMenu.isArray()) {
+            QMenu *subMenu = rootMenu->addMenu(cName);
+            createPopUpMenuTree(depth + 1, subMenu, oSubMenu);
+        } else {
+            QAction *a = rootMenu->addAction(cName);
+            if (cResultProperty.isUndefined()) {
+                a->setProperty(kResultProperty, cName);
+            } else {
+                a->setProperty(kResultProperty, cResultProperty.toString());
+            }
+        }
+    }
+
+    return true;
+}
+
+QJSValue JSApp::okular_popUpMenuEx(const QJSValue &arguments)
+{
+    QMenu m;
+
+    // Object name is used for tests.
+    m.setObjectName(QStringLiteral("popUpMenuEx"));
+
+    if (!createPopUpMenuTree(0, &m, arguments)) {
+        return {};
+    }
+
+    const QAction *result = m.exec(QCursor::pos());
+    return result ? result->property(kResultProperty).toString() : QString();
 }
 
 JSApp::JSApp(DocumentPrivate *doc, QTimer *watchdogTimer, QObject *parent)
